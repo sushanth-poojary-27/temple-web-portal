@@ -33,11 +33,11 @@ export default function Home() {
         {/* Task 8: Temple Photo Gallery (Level 1 Category Albums) */}
         <GallerySection categories={galleryCategories} />
 
-        {/* Task 9: Location & Contact Section with Google Maps Embed */}
-        <ContactSection />
-
         {/* Task 11 / 12: Seva Booking & Temple Donations Section */}
         <DonationSection />
+
+        {/* Task 9: Location & Contact Section with Google Maps Embed */}
+        <ContactSection />
       </main>
 
       {/* Temple Trust Footer */}
