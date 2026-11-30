@@ -14,6 +14,7 @@ import {
   MapPin,
   Phone,
   RefreshCw,
+  ShieldCheck,
   Sparkles,
   User,
 } from "lucide-react";
@@ -287,7 +288,6 @@ export default function SevaBookingPage() {
         description: `DEMO / TEST Seva Booking: ${selectedSeva.name} (₹${selectedSeva.price})`,
         image: `${window.location.origin}/trust-logo.png`,
         handler: async (response: RazorpaySuccessResponse) => {
-          console.log(response.razorpay_payment_id);
           const now = new Date();
           const receiptData: ReceiptData = {
             type: "seva",
@@ -329,7 +329,7 @@ export default function SevaBookingPage() {
           mode: "DEMO / TEST, not a valid receipt",
         },
         theme: {
-          color: "#d97706",
+          color: "#7A1C1C",
         },
       };
 
@@ -362,48 +362,50 @@ export default function SevaBookingPage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-amber-50 text-amber-900 py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto min-w-0 space-y-8">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAF7F2] text-[#2B1810] py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto min-w-0 space-y-7">
         {/* Top Back to Home Link, Language Switcher & Test Mode Notice */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/#donate"
-            className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-white px-4 py-2 text-sm font-bold text-amber-900 border border-amber-300 shadow-sm hover:bg-amber-600 hover:text-white hover:border-amber-600 hover:brightness-105 active:scale-[0.99] transition duration-200 leading-snug"
+            className="inline-flex items-center gap-2 min-h-[48px] rounded-full bg-[#FFFDF8] px-5 py-2.5 text-sm font-bold text-[#7A1C1C] border-2 border-[#C59B27]/75 shadow-xs hover:bg-[#7A1C1C] hover:text-[#FFFDF7] hover:border-[#7A1C1C] active:scale-[0.99] transition duration-200 leading-snug"
           >
             <span>{t("← Back to Home", "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 max-w-full">
-            <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-amber-200/80 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-900 border border-amber-400 leading-snug break-words">
-              <Sparkles className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-              <span className="min-w-0 break-words">
-                {t(siteData.demoDisclaimer, siteData.demoDisclaimerKn)}
+            {IS_TEST_MODE && (
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/80 leading-snug break-words">
+                <Sparkles className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
+                <span className="min-w-0 break-words">
+                  {t(siteData.demoDisclaimer, siteData.demoDisclaimerKn)}
+                </span>
               </span>
-            </span>
+            )}
 
             <button
               type="button"
               onClick={toggleLanguage}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full border-2 border-amber-600 bg-white px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-600 hover:text-white hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer leading-snug"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-full border-2 border-[#C59B27] bg-[#FFFDF8] px-4 py-2 text-xs sm:text-sm font-bold text-[#7A1C1C] hover:bg-[#7A1C1C] hover:text-[#FFFDF7] active:scale-[0.99] transition duration-200 cursor-pointer leading-snug"
             >
-              <Languages className="w-3.5 h-3.5 shrink-0" />
+              <Languages className="w-4 h-4 shrink-0" />
               <span>{language === "en" ? "ಕನ್ನಡ" : "English"}</span>
             </button>
           </div>
         </div>
 
-        {/* Page Header */}
-        <div className="rounded-3xl bg-amber-900 text-amber-50 p-5 sm:p-8 border-2 border-amber-600 shadow-md space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300 leading-relaxed max-w-full">
-            <Flame className="w-4 h-4 text-amber-400 shrink-0" />
+        {/* Sacred Maroon & Gold Page Header */}
+        <div className="rounded-2xl bg-[#7A1C1C] text-[#FFFDF7] p-6 sm:p-8 border-2 border-[#C59B27] shadow-md space-y-2">
+          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F4D078] leading-relaxed max-w-full">
+            <Flame className="w-4 h-4 shrink-0" />
             <span className="min-w-0 break-words">
               {t(siteData.trustName, siteData.trustNameKn)}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-relaxed break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#FFFDF7] leading-snug break-words">
             {t("Online Seva Booking", "ಆನ್‌ಲೈನ್ ಪೂಜಾ ಸೇವಾ ನೋಂದಣಿ")}
           </h1>
-          <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed break-words">
+          <p className="text-xs sm:text-sm text-[#FAF7F2]/90 leading-relaxed break-words">
             {t(
               "Select your Seva below and fill in your details for Sankalpa and Prasadam postal dispatch.",
               "ಶ್ರೀ ದೇವಿಯ ಸಂಕಲ್ಪ ಪೂಜೆ ಹಾಗೂ ಅಂಚೆ ಮೂಲಕ ಪ್ರಸಾದ ಪಡೆಯಲು ಕೆಳಗೆ ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ."
@@ -412,13 +414,13 @@ export default function SevaBookingPage() {
         </div>
 
         {/* Booking Form Card */}
-        <div className="min-w-0 rounded-3xl bg-white p-5 sm:p-10 border-2 border-amber-200 shadow-sm space-y-6">
+        <div className="min-w-0 rounded-2xl bg-[#FFFDF8] p-5 sm:p-8 md:p-10 border-2 border-[#C59B27]/60 shadow-md space-y-6">
           {/* Payment Failed Alert Banner with Try Again Button */}
           {paymentFailedMessage && (
             <div
               role="alert"
               aria-live="assertive"
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-red-50 p-5 border-2 border-red-400 text-red-900"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-red-50 p-5 border-2 border-red-400 text-red-900"
             >
               <div className="flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
@@ -432,7 +434,7 @@ export default function SevaBookingPage() {
               <button
                 type="button"
                 onClick={openRazorpayGateway}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full bg-red-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-red-700 hover:brightness-105 active:scale-[0.99] transition duration-200 shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-red-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-red-800 active:scale-[0.99] transition duration-200 shrink-0 cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>{t("Try Again", "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ")}</span>
@@ -445,7 +447,7 @@ export default function SevaBookingPage() {
             <div
               role="alert"
               aria-live="assertive"
-              className="flex items-start gap-3 rounded-2xl bg-red-50 p-4 border border-red-300 text-red-900"
+              className="flex items-start gap-3 rounded-xl bg-red-50 p-4 border border-red-300 text-red-900"
             >
               <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
               <div className="text-sm space-y-1">
@@ -463,18 +465,46 @@ export default function SevaBookingPage() {
             noValidate
             className="space-y-6"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* Select Seva Dropdown (Prominent at Top of Form) */}
+            <div className="min-w-0 space-y-2 rounded-xl bg-[#FDF8EE] p-4 sm:p-5 border border-[#C59B27]/55">
+              <label
+                htmlFor="seva-select"
+                className="block text-sm font-extrabold text-[#7A1C1C] leading-relaxed break-words"
+              >
+                {t("Select Seva", "ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ")}{" "}
+                <span className="text-red-600">*</span>
+              </label>
+              <div className="relative">
+                <Flame className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <select
+                  id="seva-select"
+                  name="sevaId"
+                  required
+                  value={formData.sevaId}
+                  onChange={handleChange}
+                  className="w-full max-w-full min-h-[48px] rounded-xl bg-[#FFFDF8] pl-10 pr-4 py-3 text-sm sm:text-base font-bold text-[#2B1810] border-2 border-[#C59B27]/70 focus:border-[#7A1C1C] focus:outline-none focus:ring-2 focus:ring-[#7A1C1C]/30 transition-colors cursor-pointer"
+                >
+                  {sevaList.map((seva) => (
+                    <option key={seva.id} value={seva.id}>
+                      {t(seva.name, seva.nameKn)} — ₹{seva.price}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {/* Full Name */}
               <div className="min-w-0 space-y-2">
                 <label
                   htmlFor="seva-name"
-                  className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                  className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
                 >
                   {t("Full Name", "ಭಕ್ತರ ಪೂರ್ಣ ಹೆಸರು")}{" "}
                   <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="seva-name"
                     name="name"
@@ -486,10 +516,10 @@ export default function SevaBookingPage() {
                       "Enter devotee full name",
                       "ಭಕ್ತರ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"
                     )}
-                    className={`w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                    className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                       errors.name
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                        : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                     }`}
                   />
                 </div>
@@ -505,13 +535,13 @@ export default function SevaBookingPage() {
               <div className="min-w-0 space-y-2">
                 <label
                   htmlFor="seva-phone"
-                  className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                  className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
                 >
                   {t("10-Digit Mobile Number", "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ")}{" "}
                   <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Phone className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="seva-phone"
                     name="phone"
@@ -522,10 +552,10 @@ export default function SevaBookingPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder={t("e.g. 9876543210", "ಉದಾ: 9876543210")}
-                    className={`w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                    className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                       errors.phone
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                        : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                     }`}
                   />
                 </div>
@@ -541,13 +571,13 @@ export default function SevaBookingPage() {
               <div className="min-w-0 space-y-2">
                 <label
                   htmlFor="seva-email"
-                  className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                  className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
                 >
                   {t("Email ID", "ಇಮೇಲ್ ವಿಳಾಸ")}{" "}
                   <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="seva-email"
                     name="email"
@@ -556,10 +586,10 @@ export default function SevaBookingPage() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="devotee@example.com"
-                    className={`w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                    className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                       errors.email
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                        : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                     }`}
                   />
                 </div>
@@ -575,13 +605,13 @@ export default function SevaBookingPage() {
               <div className="min-w-0 space-y-2">
                 <label
                   htmlFor="seva-date"
-                  className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                  className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
                 >
                   {t("Preferred Seva Date", "ಸೇವೆಯ ದಿನಾಂಕ")}{" "}
                   <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Calendar className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="seva-date"
                     name="date"
@@ -589,10 +619,10 @@ export default function SevaBookingPage() {
                     required
                     value={formData.date}
                     onChange={handleChange}
-                    className={`w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                    className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                       errors.date
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                        : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                     }`}
                   />
                 </div>
@@ -605,39 +635,11 @@ export default function SevaBookingPage() {
               </div>
             </div>
 
-            {/* Select Seva Dropdown */}
-            <div className="min-w-0 space-y-2">
-              <label
-                htmlFor="seva-select"
-                className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
-              >
-                {t("Select Seva", "ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ")}{" "}
-                <span className="text-red-600">*</span>
-              </label>
-              <div className="relative">
-                <Flame className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <select
-                  id="seva-select"
-                  name="sevaId"
-                  required
-                  value={formData.sevaId}
-                  onChange={handleChange}
-                  className="w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3.5 text-sm font-bold text-amber-900 border border-amber-300 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600 transition-colors"
-                >
-                  {sevaList.map((seva) => (
-                    <option key={seva.id} value={seva.id}>
-                      {t(seva.name, seva.nameKn)} - ₹{seva.price}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
             {/* Full Postal Address with Pincode (for Prasadam dispatch) */}
             <div className="min-w-0 space-y-2">
               <label
                 htmlFor="seva-address"
-                className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
               >
                 {t(
                   "Full Postal Address with Pincode (for Prasadam dispatch)",
@@ -646,7 +648,7 @@ export default function SevaBookingPage() {
                 <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <MapPin className="w-4 h-4 text-amber-600 absolute left-3.5 top-3.5 pointer-events-none" />
+                <MapPin className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-4 pointer-events-none" />
                 <textarea
                   id="seva-address"
                   name="address"
@@ -658,10 +660,10 @@ export default function SevaBookingPage() {
                     "House/Flat No., Street, Village/Town, District, State & 6-digit Pincode",
                     "ಮನೆ ಸಂಖ್ಯೆ, ರಸ್ತೆ, ಗ್ರಾಮ/ನಗರ, ಜಿಲ್ಲೆ, ರಾಜ್ಯ ಮತ್ತು 6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್"
                   )}
-                  className={`w-full max-w-full rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                  className={`w-full max-w-full rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                     errors.address
                       ? "border-red-500 focus:ring-red-500"
-                      : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                      : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                   }`}
                 />
               </div>
@@ -674,15 +676,18 @@ export default function SevaBookingPage() {
             </div>
 
             {/* Tax Exemption Notice */}
-            <div className="rounded-xl bg-amber-50 p-3.5 border border-amber-200 text-xs font-medium text-amber-900 leading-relaxed">
-              {t(siteData.taxExemptionNote, siteData.taxExemptionNoteKn)}
+            <div className="flex items-start gap-2.5 rounded-xl bg-[#FDF8EE] p-3.5 border border-[#C59B27]/55 text-xs font-semibold text-[#4A2511] leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-[#9A7214] shrink-0 mt-0.5" />
+              <span>
+                {t(siteData.taxExemptionNote, siteData.taxExemptionNoteKn)}
+              </span>
             </div>
 
             {/* Submit Button showing selected Seva rupee amount */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-amber-100">
-              <div className="text-xs text-amber-800 leading-relaxed">
+            <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#C59B27]/35">
+              <div className="text-xs sm:text-sm text-[#4A2511] leading-relaxed">
                 {t("Selected Seva:", "ಆಯ್ಕೆಮಾಡಿದ ಸೇವೆ:")}{" "}
-                <strong className="text-amber-900">
+                <strong className="text-[#7A1C1C]">
                   {t(selectedSeva.name, selectedSeva.nameKn)}
                 </strong>{" "}
                 (₹{selectedSeva.price})
@@ -691,7 +696,7 @@ export default function SevaBookingPage() {
               <button
                 type="submit"
                 disabled={isLoadingGateway}
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-amber-600 px-8 py-3.5 text-sm sm:text-base font-bold text-white shadow-md hover:bg-amber-900 hover:brightness-105 active:scale-[0.99] disabled:opacity-60 transition duration-200 cursor-pointer leading-snug"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] px-8 py-3.5 text-sm sm:text-base font-bold text-[#FFFDF7] border-2 border-[#C59B27]/85 shadow-md active:scale-[0.99] disabled:opacity-60 transition duration-200 cursor-pointer leading-snug"
               >
                 {isLoadingGateway ? (
                   <>
@@ -702,7 +707,7 @@ export default function SevaBookingPage() {
                   </>
                 ) : (
                   <>
-                    <CreditCard className="w-4 h-4" />
+                    <CreditCard className="w-4 h-4 text-[#F4D078]" />
                     <span>
                       {t(
                         `Proceed to Pay ₹${selectedSeva.price}`,
