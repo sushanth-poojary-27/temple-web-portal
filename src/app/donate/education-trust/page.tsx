@@ -14,6 +14,7 @@ import {
   MapPin,
   Phone,
   RefreshCw,
+  ShieldCheck,
   Sparkles,
   User,
 } from "lucide-react";
@@ -87,7 +88,7 @@ interface TrustDonationErrors {
 
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const QUICK_AMOUNTS = [501, 1001, 5001];
+const QUICK_AMOUNTS = [501, 1001, 2501, 5001];
 const VIDYANIDHI_PRESETS = [
   { amount: 3000, label: "₹3,000 (Primary)", labelKn: "₹3,000 (ಪ್ರಾಥಮಿಕ)" },
   { amount: 7000, label: "₹7,000 (PUC)", labelKn: "₹7,000 (PUC)" },
@@ -307,7 +308,6 @@ export default function EducationTrustDonationPage() {
         description: `DEMO / TEST Donation: Education & General Trust Fund (₹${finalAmount})`,
         image: `${window.location.origin}/trust-logo.png`,
         handler: async (response: RazorpaySuccessResponse) => {
-          console.log(response.razorpay_payment_id);
           const now = new Date();
           const receiptData: ReceiptData = {
             type: "donation",
@@ -348,7 +348,7 @@ export default function EducationTrustDonationPage() {
           mode: "DEMO / TEST, not a valid receipt",
         },
         theme: {
-          color: "#d97706",
+          color: "#7A1C1C",
         },
       };
 
@@ -381,51 +381,53 @@ export default function EducationTrustDonationPage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-amber-50 text-amber-900 py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto min-w-0 space-y-8">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAF7F2] text-[#2B1810] py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto min-w-0 space-y-7">
         {/* Top Back to Home Link, Language Switcher & Test Mode Notice */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/#donate"
-            className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-white px-4 py-2 text-sm font-bold text-amber-900 border border-amber-300 shadow-sm hover:bg-amber-600 hover:text-white hover:border-amber-600 hover:brightness-105 active:scale-[0.99] transition duration-200 leading-snug"
+            className="inline-flex items-center gap-2 min-h-[48px] rounded-full bg-[#FFFDF8] px-5 py-2.5 text-sm font-bold text-[#7A1C1C] border-2 border-[#C59B27]/75 shadow-xs hover:bg-[#7A1C1C] hover:text-[#FFFDF7] hover:border-[#7A1C1C] active:scale-[0.99] transition duration-200 leading-snug"
           >
             <span>{t("← Back to Home", "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 max-w-full">
-            <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-amber-200/80 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-900 border border-amber-400 leading-snug break-words">
-              <Sparkles className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-              <span className="min-w-0 break-words">
-                {t(siteData.demoDisclaimer, siteData.demoDisclaimerKn)}
+            {IS_TEST_MODE && (
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/80 leading-snug break-words">
+                <Sparkles className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
+                <span className="min-w-0 break-words">
+                  {t(siteData.demoDisclaimer, siteData.demoDisclaimerKn)}
+                </span>
               </span>
-            </span>
+            )}
 
             <button
               type="button"
               onClick={toggleLanguage}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full border-2 border-amber-600 bg-white px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-600 hover:text-white hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer leading-snug"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-full border-2 border-[#C59B27] bg-[#FFFDF8] px-4 py-2 text-xs sm:text-sm font-bold text-[#7A1C1C] hover:bg-[#7A1C1C] hover:text-[#FFFDF7] active:scale-[0.99] transition duration-200 cursor-pointer leading-snug"
             >
-              <Languages className="w-3.5 h-3.5 shrink-0" />
+              <Languages className="w-4 h-4 shrink-0" />
               <span>{language === "en" ? "ಕನ್ನಡ" : "English"}</span>
             </button>
           </div>
         </div>
 
-        {/* Page Header */}
-        <div className="rounded-3xl bg-amber-900 text-amber-50 p-5 sm:p-8 border-2 border-amber-600 shadow-md space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300 leading-relaxed max-w-full">
-            <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
+        {/* Sacred Maroon & Gold Page Header */}
+        <div className="rounded-2xl bg-[#7A1C1C] text-[#FFFDF7] p-6 sm:p-8 border-2 border-[#C59B27] shadow-md space-y-2">
+          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F4D078] leading-relaxed max-w-full">
+            <BookOpen className="w-4 h-4 shrink-0" />
             <span className="min-w-0 break-words">
               {t(siteData.trustName, siteData.trustNameKn)}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-relaxed break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#FFFDF7] leading-snug break-words">
             {t(
               "Education & General Trust Fund",
               "ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಮಾನ್ಯ ಟ್ರಸ್ಟ್ ನಿಧಿ"
             )}
           </h1>
-          <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed break-words">
+          <p className="text-xs sm:text-sm text-[#FAF7F2]/90 leading-relaxed break-words">
             {t(
               `Support student scholarships, educational assistance, Annadana, and temple preservation initiatives at ${siteData.shortName}.`,
               `${siteData.shortNameKn} ಕ್ಷೇತ್ರದ ವತಿಯಿಂದ ನೀಡಲಾಗುವ ವಿದ್ಯಾರ್ಥಿ ವೇತನ, ಶೈಕ್ಷಣಿಕ ನೆರವು, ನಿತ್ಯ ಅನ್ನದಾನ ಹಾಗೂ ದೇವಸ್ಥಾನದ ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಗಳಿಗೆ ದೇಣಿಗೆ ನೀಡಿ.`
@@ -434,13 +436,13 @@ export default function EducationTrustDonationPage() {
         </div>
 
         {/* Donation Form Card */}
-        <div className="min-w-0 rounded-3xl bg-white p-5 sm:p-10 border-2 border-amber-200 shadow-sm space-y-6">
+        <div className="min-w-0 rounded-2xl bg-[#FFFDF8] p-5 sm:p-8 md:p-10 border-2 border-[#C59B27]/60 shadow-md space-y-6">
           {/* Payment Failed Alert Banner with Try Again Button */}
           {paymentFailedMessage && (
             <div
               role="alert"
               aria-live="assertive"
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-red-50 p-5 border-2 border-red-400 text-red-900"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-red-50 p-5 border-2 border-red-400 text-red-900"
             >
               <div className="flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
@@ -454,7 +456,7 @@ export default function EducationTrustDonationPage() {
               <button
                 type="button"
                 onClick={openRazorpayGateway}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full bg-red-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-red-700 hover:brightness-105 active:scale-[0.99] transition duration-200 shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-red-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-red-800 active:scale-[0.99] transition duration-200 shrink-0 cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>{t("Try Again", "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ")}</span>
@@ -467,7 +469,7 @@ export default function EducationTrustDonationPage() {
             <div
               role="alert"
               aria-live="assertive"
-              className="flex items-start gap-3 rounded-2xl bg-red-50 p-4 border border-red-300 text-red-900"
+              className="flex items-start gap-3 rounded-xl bg-red-50 p-4 border border-red-300 text-red-900"
             >
               <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
               <div className="text-sm space-y-1">
@@ -481,45 +483,28 @@ export default function EducationTrustDonationPage() {
 
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
             {/* Vidyanidhi Education Aid Guidance Note */}
-            <div className="rounded-2xl bg-amber-100/80 border border-amber-300 px-4 py-3 text-xs sm:text-sm font-medium text-amber-900 leading-relaxed break-words">
+            <div className="rounded-xl bg-[#F7F0E2] border border-[#C59B27]/75 px-4 py-3.5 text-xs sm:text-sm font-semibold text-[#4A1C1C] leading-relaxed break-words">
               {t(
                 "Vidyanidhi Education Aid Guide: Primary School Student — ₹3,000 | Higher Secondary (PUC) — ₹7,000 | College Student — ₹10,000 & above (or enter any custom contribution below).",
                 "ವಿದ್ಯಾನಿಧಿ ಶೈಕ್ಷಣಿಕ ನೆರವಿನ ಮಾರ್ಗದರ್ಶಿ: ಪ್ರಾಥಮಿಕ ಶಾಲಾ ವಿದ್ಯಾರ್ಥಿ — ₹3,000 | ಪದವಿಪೂರ್ವ (PUC) — ₹7,000 | ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿ — ₹10,000 ಮತ್ತು ಮೇಲ್ಪಟ್ಟು (ಅಥವಾ ಕೆಳಗೆ ನಿಮ್ಮ ಇಚ್ಛೆಯ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ)."
               )}
             </div>
 
-            {/* Contribution Amount (₹) with Quick-Select Chips */}
-            <div className="space-y-3 rounded-2xl bg-amber-50/80 p-5 border border-amber-200">
+            {/* Contribution Amount (₹) with Senior-Friendly Preset Buttons */}
+            <div className="space-y-3.5 rounded-xl bg-[#FDF8EE] p-4 sm:p-5 border border-[#C59B27]/55">
               <label
                 htmlFor="trust-amount"
-                className="block text-sm font-bold text-amber-900"
+                className="block text-sm font-extrabold text-[#7A1C1C]"
               >
                 {t("Contribution Amount (₹)", "ದೇಣಿಗೆ ಮೊತ್ತ (₹)")}{" "}
                 <span className="text-red-600">*</span>{" "}
-                <span className="text-xs font-medium text-amber-700">
+                <span className="text-xs font-semibold text-[#9A7214]">
                   {t("(Minimum ₹10)", "(ಕನಿಷ್ಠ ₹10)")}
                 </span>
               </label>
 
-              {/* Quick-Select Amount Chips & Vidyanidhi Presets */}
+              {/* Quick-Select Amount Chips & Vidyanidhi Presets (min-h-[48px]) */}
               <div className="flex flex-wrap gap-2">
-                {VIDYANIDHI_PRESETS.map((preset) => {
-                  const isSelected = Number(formData.amount) === preset.amount;
-                  return (
-                    <button
-                      key={preset.amount}
-                      type="button"
-                      onClick={() => handleQuickAmountSelect(preset.amount)}
-                      className={`inline-flex items-center justify-center min-h-[44px] rounded-full px-3.5 py-2 text-xs sm:text-sm font-bold border transition duration-200 hover:brightness-105 active:scale-[0.99] cursor-pointer ${
-                        isSelected
-                          ? "bg-amber-600 text-white border-amber-600 shadow-sm"
-                          : "bg-white text-amber-900 border-amber-300 hover:border-amber-600"
-                      }`}
-                    >
-                      {t(preset.label, preset.labelKn)}
-                    </button>
-                  );
-                })}
                 {QUICK_AMOUNTS.map((chip) => {
                   const isSelected = Number(formData.amount) === chip;
                   return (
@@ -527,20 +512,37 @@ export default function EducationTrustDonationPage() {
                       key={chip}
                       type="button"
                       onClick={() => handleQuickAmountSelect(chip)}
-                      className={`inline-flex items-center justify-center min-h-[44px] rounded-full px-4 py-2 text-xs sm:text-sm font-bold border transition duration-200 hover:brightness-105 active:scale-[0.99] cursor-pointer ${
+                      className={`inline-flex items-center justify-center min-h-[48px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold border-2 transition duration-200 active:scale-[0.99] cursor-pointer ${
                         isSelected
-                          ? "bg-amber-600 text-white border-amber-600 shadow-sm"
-                          : "bg-white text-amber-900 border-amber-300 hover:border-amber-600"
+                          ? "bg-[#7A1C1C] text-[#FFFDF7] border-[#7A1C1C] shadow-xs"
+                          : "bg-[#FFFDF8] text-[#7A1C1C] border-[#C59B27]/70 hover:border-[#7A1C1C] hover:bg-[#F7F0E2]"
                       }`}
                     >
-                      ₹{chip}
+                      ₹{chip.toLocaleString("en-IN")}
+                    </button>
+                  );
+                })}
+                {VIDYANIDHI_PRESETS.map((preset) => {
+                  const isSelected = Number(formData.amount) === preset.amount;
+                  return (
+                    <button
+                      key={preset.amount}
+                      type="button"
+                      onClick={() => handleQuickAmountSelect(preset.amount)}
+                      className={`inline-flex items-center justify-center min-h-[48px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold border-2 transition duration-200 active:scale-[0.99] cursor-pointer ${
+                        isSelected
+                          ? "bg-[#7A1C1C] text-[#FFFDF7] border-[#7A1C1C] shadow-xs"
+                          : "bg-[#FFFDF8] text-[#7A1C1C] border-[#C59B27]/70 hover:border-[#7A1C1C] hover:bg-[#F7F0E2]"
+                      }`}
+                    >
+                      {t(preset.label, preset.labelKn)}
                     </button>
                   );
                 })}
               </div>
 
               <div className="relative">
-                <IndianRupee className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <IndianRupee className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="trust-amount"
                   name="amount"
@@ -551,13 +553,13 @@ export default function EducationTrustDonationPage() {
                   value={formData.amount}
                   onChange={handleChange}
                   placeholder={t(
-                    "Enter amount (e.g. ₹3,000 Primary, ₹7,000 PUC, ₹10,000 College)",
-                    "ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: ₹3,000 ಪ್ರಾಥಮಿಕ, ₹7,000 PUC, ₹10,000 ಕಾಲೇಜು)"
+                    "Enter custom amount (e.g. ₹501, ₹1,001, ₹3,000)",
+                    "ನಿಮ್ಮ ಇಚ್ಛೆಯ ಮೊತ್ತ ನಮೂದಿಸಿ (ಉದಾ: ₹501, ₹1,001, ₹3,000)"
                   )}
-                  className={`w-full max-w-full min-h-[44px] rounded-xl bg-white pl-10 pr-4 py-3 text-base font-bold text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                  className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FFFDF8] pl-10 pr-4 py-3 text-base font-extrabold text-[#2B1810] border-2 focus:outline-none focus:ring-2 transition-colors ${
                     errors.amount
                       ? "border-red-500 focus:ring-red-500"
-                      : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                      : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                   }`}
                 />
               </div>
@@ -569,18 +571,18 @@ export default function EducationTrustDonationPage() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {/* Full Name */}
               <div className="min-w-0 space-y-2">
                 <label
                   htmlFor="trust-name"
-                  className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                  className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
                 >
                   {t("Full Name", "ದಾನಿಗಳ ಪೂರ್ಣ ಹೆಸರು")}{" "}
                   <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="trust-name"
                     name="name"
@@ -592,10 +594,10 @@ export default function EducationTrustDonationPage() {
                       "Enter donor full name",
                       "ದಾನಿಗಳ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"
                     )}
-                    className={`w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                    className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                       errors.name
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                        : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                     }`}
                   />
                 </div>
@@ -611,13 +613,13 @@ export default function EducationTrustDonationPage() {
               <div className="min-w-0 space-y-2">
                 <label
                   htmlFor="trust-phone"
-                  className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                  className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
                 >
                   {t("10-Digit Mobile Number", "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ")}{" "}
                   <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Phone className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="trust-phone"
                     name="phone"
@@ -628,10 +630,10 @@ export default function EducationTrustDonationPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder={t("e.g. 9876543210", "ಉದಾ: 9876543210")}
-                    className={`w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                    className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                       errors.phone
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                        : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                     }`}
                   />
                 </div>
@@ -648,13 +650,13 @@ export default function EducationTrustDonationPage() {
             <div className="min-w-0 space-y-2">
               <label
                 htmlFor="trust-email"
-                className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
               >
                 {t("Email ID", "ಇಮೇಲ್ ವಿಳಾಸ")}{" "}
                 <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="trust-email"
                   name="email"
@@ -663,10 +665,10 @@ export default function EducationTrustDonationPage() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="donor@example.com"
-                  className={`w-full max-w-full min-h-[44px] rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                  className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                     errors.email
                       ? "border-red-500 focus:ring-red-500"
-                      : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                      : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                   }`}
                 />
               </div>
@@ -682,13 +684,13 @@ export default function EducationTrustDonationPage() {
             <div className="min-w-0 space-y-2">
               <label
                 htmlFor="trust-address"
-                className="block text-sm font-bold text-amber-900 leading-relaxed break-words"
+                className="block text-sm font-bold text-[#4A1C1C] leading-relaxed break-words"
               >
                 {t("Full Address", "ಪೂರ್ಣ ವಿಳಾಸ")}{" "}
                 <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <MapPin className="w-4 h-4 text-amber-600 absolute left-3.5 top-3.5 pointer-events-none" />
+                <MapPin className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-4 pointer-events-none" />
                 <textarea
                   id="trust-address"
                   name="address"
@@ -700,10 +702,10 @@ export default function EducationTrustDonationPage() {
                     "Enter your complete postal address with Pincode",
                     "ಪಿನ್ ಕೋಡ್ ಸಹಿತ ನಿಮ್ಮ ಪೂರ್ಣ ಅಂಚೆ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ"
                   )}
-                  className={`w-full max-w-full rounded-xl bg-amber-50/50 pl-10 pr-4 py-3 text-sm text-amber-900 border focus:outline-none focus:ring-2 transition-colors ${
+                  className={`w-full max-w-full rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                     errors.address
                       ? "border-red-500 focus:ring-red-500"
-                      : "border-amber-300 focus:border-amber-600 focus:ring-amber-600"
+                      : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
                   }`}
                 />
               </div>
@@ -716,15 +718,18 @@ export default function EducationTrustDonationPage() {
             </div>
 
             {/* Tax Exemption Notice */}
-            <div className="rounded-xl bg-amber-50 p-3.5 border border-amber-200 text-xs font-medium text-amber-900 leading-relaxed">
-              {t(siteData.taxExemptionNote, siteData.taxExemptionNoteKn)}
+            <div className="flex items-start gap-2.5 rounded-xl bg-[#FDF8EE] p-3.5 border border-[#C59B27]/55 text-xs font-semibold text-[#4A2511] leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-[#9A7214] shrink-0 mt-0.5" />
+              <span>
+                {t(siteData.taxExemptionNote, siteData.taxExemptionNoteKn)}
+              </span>
             </div>
 
             {/* Submit Button showing entered rupee amount */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-amber-100">
-              <div className="text-xs text-amber-800 leading-relaxed">
+            <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#C59B27]/35">
+              <div className="text-xs sm:text-sm text-[#4A2511] leading-relaxed">
                 {t("Fund:", "ನಿಧಿ:")}{" "}
-                <strong className="text-amber-900">
+                <strong className="text-[#7A1C1C]">
                   {t(
                     "Education & General Trust Fund",
                     "ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಮಾನ್ಯ ಟ್ರಸ್ಟ್ ನಿಧಿ"
@@ -735,7 +740,7 @@ export default function EducationTrustDonationPage() {
               <button
                 type="submit"
                 disabled={isLoadingGateway}
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-amber-600 px-8 py-3.5 text-sm sm:text-base font-bold text-white shadow-md hover:bg-amber-900 hover:brightness-105 active:scale-[0.99] disabled:opacity-60 transition duration-200 cursor-pointer leading-snug"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] px-8 py-3.5 text-sm sm:text-base font-bold text-[#FFFDF7] border-2 border-[#C59B27]/85 shadow-md active:scale-[0.99] disabled:opacity-60 transition duration-200 cursor-pointer leading-snug"
               >
                 {isLoadingGateway ? (
                   <>
@@ -746,11 +751,11 @@ export default function EducationTrustDonationPage() {
                   </>
                 ) : (
                   <>
-                    <CreditCard className="w-4 h-4" />
+                    <CreditCard className="w-4 h-4 text-[#F4D078]" />
                     <span>
                       {t(
-                        `Donate ₹${displayAmount > 0 ? displayAmount : "0"}`,
-                        `ದೇಣಿಗೆ ನೀಡಿ ₹${displayAmount > 0 ? displayAmount : "0"}`
+                        `Donate ₹${displayAmount > 0 ? displayAmount.toLocaleString("en-IN") : "0"}`,
+                        `ದೇಣಿಗೆ ನೀಡಿ ₹${displayAmount > 0 ? displayAmount.toLocaleString("en-IN") : "0"}`
                       )}
                     </span>
                   </>
