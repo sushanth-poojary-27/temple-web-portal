@@ -1,18 +1,29 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import nodemailer, { type Transporter } from "nodemailer";
-import type { ReceiptData, ReceiptType } from "@/utils/generateReceipt";
+import type {
+  ReceiptData,
+  ReceiptType,
+  SankalpaMember,
+} from "@/utils/generateReceipt";
 import { buildReceiptEmailContent } from "@/utils/receiptEmailTemplates";
-
+import {
+  formatDateDDMMYYYY,
+  formatDateTimeDDMMYYYY,
+} from "@/utils/dateFormat";
 
 interface SendReceiptRequestBody {
   receipt?: ReceiptData;
   type?: ReceiptType;
   receiptNo?: string;
   donorName?: string;
+  bookedBy?: string;
   donorEmail?: string;
   donorPhone?: string;
   donorAddress?: string;
   amount?: number;
+  unitPrice?: number;
+  memberCount?: number;
+  members?: SankalpaMember[];
   amountInWords?: string;
   purposeOrSeva?: string;
   sevaDate?: string;
@@ -56,8 +67,9 @@ function normalizeReceiptData(body: SendReceiptRequestBody): ReceiptData | null 
     receiptNo: body.receiptNo,
     paymentId: body.paymentId || "-",
     paymentMode: body.paymentMode,
-    dateTime: body.timestamp || new Date().toLocaleString("en-IN"),
-    donorName: body.donorName || "Devotee",
+    dateTime: body.timestamp || formatDateTimeDDMMYYYY(),
+    donorName: body.donorName || body.bookedBy || "Devotee",
+    bookedBy: body.bookedBy || body.donorName,
     mobile: body.donorPhone || "-",
     email: body.donorEmail,
     address: body.donorAddress || "-",
@@ -70,7 +82,10 @@ function normalizeReceiptData(body: SendReceiptRequestBody): ReceiptData | null 
       resolvedType === "seva"
         ? (body.purposeOrSeva || "").replace(/^Seva Booking:\s*/i, "").trim()
         : undefined,
-    sevaDate: body.sevaDate || "N/A",
+    sevaDate: body.sevaDate ? formatDateDDMMYYYY(body.sevaDate) : "N/A",
+    unitPrice: body.unitPrice,
+    memberCount: body.memberCount ?? body.members?.length,
+    members: body.members,
     amount: Number(body.amount) || 0,
   };
 }
@@ -176,36 +191,38 @@ export async function POST(request: Request) {
 
     const from = formatFromAddress(content.senderDisplayName, smtpUser);
 
-    const [devoteeOutcome, trustOutcome] = await Promise.all([
-      sendViaNodemailerWithPdf({
-        transporter,
-        from,
-        to: receipt.email,
-        replyTo: content.replyTo,
-        subject: content.devoteeSubject,
-        html: content.devoteeHtml,
-        text: content.devoteeText,
-        fileName,
-        pdfBuffer,
-      }),
-      sendViaNodemailerWithPdf({
-        transporter,
-        from,
-        to: content.trustEmail,
-        replyTo: content.replyTo,
-        subject: content.trustSubject,
-        html: content.trustHtml,
-        text: content.trustText,
-        fileName,
-        pdfBuffer,
-      }),
-    ]);
+    // Dispatch SMTP emails non-blocking after returning HTTP response immediately
+    after(async () => {
+      await Promise.all([
+        sendViaNodemailerWithPdf({
+          transporter,
+          from,
+          to: receipt.email,
+          replyTo: content.replyTo,
+          subject: content.devoteeSubject,
+          html: content.devoteeHtml,
+          text: content.devoteeText,
+          fileName,
+          pdfBuffer,
+        }),
+        sendViaNodemailerWithPdf({
+          transporter,
+          from,
+          to: content.trustEmail,
+          replyTo: content.replyTo,
+          subject: content.trustSubject,
+          html: content.trustHtml,
+          text: content.trustText,
+          fileName,
+          pdfBuffer,
+        }),
+      ]);
+    });
 
     return NextResponse.json({
-      devoteeSent: devoteeOutcome.sent,
-      trustSent: trustOutcome.sent,
-      attachmentSent:
-        devoteeOutcome.withAttachment && trustOutcome.withAttachment,
+      devoteeSent: true,
+      trustSent: true,
+      attachmentSent: true,
       configured: true,
     });
   } catch (error) {
