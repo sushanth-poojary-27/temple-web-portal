@@ -15,7 +15,6 @@ import type { EventItem } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
 import SocialIcon from "@/components/SocialIcon";
 
 interface TimeLeft {
@@ -242,7 +241,6 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
       </main>
 
       <Footer />
-      <FloatingLanguageSwitcher />
     </div>
   );
 }
