@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { formatDateDDMMYYYY } from "./dateFormat";
 
 export const IS_TEST_MODE = true;
 
@@ -9,6 +10,12 @@ export interface EmailDeliveryStatus {
   trustSent: boolean;
 }
 
+export interface SankalpaMember {
+  name: string;
+  rashi?: string;
+  nakshatra?: string;
+}
+
 export interface ReceiptData {
   type?: ReceiptType;
   receiptNo: string;
@@ -16,12 +23,19 @@ export interface ReceiptData {
   paymentMode?: string;
   dateTime: string;
   donorName: string;
+  bookedBy?: string;
   mobile: string;
   email: string;
   address: string;
   purpose: string;
+  sevaId?: string;
   sevaName?: string;
   sevaDate: string;
+  unitPrice?: number;
+  memberCount?: number;
+  members?: SankalpaMember[];
+  rashi?: string;
+  nakshatra?: string;
   amount: number;
   emailStatus?: EmailDeliveryStatus;
 }
@@ -360,8 +374,25 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
   const entityTitle = isSeva
     ? "SHREE DURGAPARAMESHWARI SANNIDHANA, ULLUR"
     : "SHREE DURGA PARAMESHWARI SANNIDHANA TRUST";
+  const sankalpaMembers: SankalpaMember[] =
+    isSeva && Array.isArray(data.members) && data.members.length > 0
+      ? data.members
+      : isSeva
+        ? [
+            {
+              name: data.donorName,
+              rashi: data.rashi,
+              nakshatra: data.nakshatra,
+            },
+          ]
+        : [];
+  const memberCount =
+    data.memberCount || (sankalpaMembers.length > 0 ? sankalpaMembers.length : 1);
+  const unitPrice =
+    data.unitPrice ||
+    (memberCount > 0 ? Math.round(Number(data.amount) / memberCount) : data.amount);
   const particularsText = isSeva
-    ? `${getCleanSevaName(data)} (Seva Date: ${data.sevaDate})`
+    ? `${getCleanSevaName(data)} (Seva Date: ${formatDateDDMMYYYY(data.sevaDate)}) — Rs. ${Number(unitPrice).toLocaleString("en-IN")} x ${memberCount} ${memberCount === 1 ? "Member" : "Members"}`
     : data.purpose;
   const paymentMode =
     data.paymentMode ||
@@ -553,12 +584,95 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
   doc.text("Total Contribution", x1 + 4, currentY + 7);
   doc.text(formattedAmount, x2 + col2W - 4, currentY + 7, { align: "right" });
 
-  currentY += totalH + 10;
+  const isCompactLayout = sankalpaMembers.length > 6;
+  currentY += totalH + (isCompactLayout ? 5.5 : 8);
+
+  const cleanAscii = (val?: string) =>
+    (val || "").replace(/\s*\([^)]*\)/g, "").trim() || "-";
+
+  // Numbered Family Sankalpa Table on Seva Receipts
+  if (isSeva && sankalpaMembers.length > 0) {
+    doc.setFont("times", "bold");
+    doc.setFontSize(9.5);
+    doc.setTextColor(122, 28, 28);
+    doc.text(
+      `Sankalpa Devotee Details (${sankalpaMembers.length} ${sankalpaMembers.length === 1 ? "Member" : "Members"}):`,
+      contentLeft,
+      currentY
+    );
+    currentY += 2.2;
+
+    const cNo = contentWidth * 0.08;
+    const cName = contentWidth * 0.42;
+    const cRashi = contentWidth * 0.24;
+    const cNak = contentWidth - (cNo + cName + cRashi);
+
+    const sx0 = contentLeft;
+    const sx1 = sx0 + cNo;
+    const sx2 = sx1 + cName;
+    const sx3 = sx2 + cRashi;
+
+    const sHeadH = isCompactLayout ? 6.2 : 7.2;
+    doc.setFillColor(246, 238, 220);
+    doc.setDrawColor(122, 28, 28);
+    doc.setLineWidth(0.28);
+    doc.rect(sx0, currentY, cNo, sHeadH, "FD");
+    doc.rect(sx1, currentY, cName, sHeadH, "FD");
+    doc.rect(sx2, currentY, cRashi, sHeadH, "FD");
+    doc.rect(sx3, currentY, cNak, sHeadH, "FD");
+
+    doc.setFont("times", "bold");
+    doc.setFontSize(isCompactLayout ? 8.3 : 9);
+    doc.setTextColor(122, 28, 28);
+    const headTextY = currentY + (isCompactLayout ? 4.3 : 5);
+    doc.text("#", sx0 + cNo / 2, headTextY, { align: "center" });
+    doc.text("Devotee Name", sx1 + 2.5, headTextY);
+    doc.text("Rashi", sx2 + 2.5, headTextY);
+    doc.text("Nakshatra", sx3 + 2.5, headTextY);
+    currentY += sHeadH;
+
+    const sRowH = isCompactLayout ? 5.0 : 6.2;
+    doc.setFont("times", "normal");
+    doc.setFontSize(isCompactLayout ? 8.2 : 8.8);
+
+    sankalpaMembers.forEach((member, idx) => {
+      doc.setFillColor(255, 253, 247);
+      doc.setDrawColor(122, 28, 28);
+      doc.rect(sx0, currentY, cNo, sRowH, "FD");
+      doc.rect(sx1, currentY, cName, sRowH, "FD");
+      doc.rect(sx2, currentY, cRashi, sRowH, "FD");
+      doc.rect(sx3, currentY, cNak, sRowH, "FD");
+
+      const rowTextY = currentY + (isCompactLayout ? 3.6 : 4.4);
+      doc.setTextColor(30, 20, 15);
+      doc.text(String(idx + 1), sx0 + cNo / 2, rowTextY, { align: "center" });
+
+      const fitCell = (text: string, maxW: number) =>
+        (doc.splitTextToSize(text || "-", maxW)[0] as string) || "-";
+
+      doc.text(fitCell(member.name, cName - 4), sx1 + 2.5, rowTextY);
+      doc.text(
+        fitCell(cleanAscii(member.rashi), cRashi - 4),
+        sx2 + 2.5,
+        rowTextY
+      );
+      doc.text(
+        fitCell(cleanAscii(member.nakshatra), cNak - 4),
+        sx3 + 2.5,
+        rowTextY
+      );
+
+      currentY += sRowH;
+    });
+
+    currentY += isCompactLayout ? 5.5 : 7.5;
+  }
 
   // Formal acknowledgement lines with subtle gold underlines
+  const lineStep = isCompactLayout ? 6.8 : 8.6;
   const drawFormalLine = (label: string, value: string, italic = false) => {
     doc.setFont("times", "bold");
-    doc.setFontSize(10);
+    doc.setFontSize(isCompactLayout ? 9.2 : 9.8);
     doc.setTextColor(122, 28, 28);
     doc.text(label, contentLeft, currentY);
 
@@ -573,14 +687,17 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
     doc.setLineWidth(0.25);
     doc.line(
       contentLeft + labelW,
-      currentY + 1.5,
+      currentY + 1.4,
       contentRight,
-      currentY + 1.5
+      currentY + 1.4
     );
-    currentY += 9.5;
+    currentY += lineStep;
   };
 
-  drawFormalLine("Received with thanks from:", data.donorName);
+  drawFormalLine(
+    isSeva ? "Booked by / Received from:" : "Received with thanks from:",
+    data.bookedBy || data.donorName
+  );
   drawFormalLine("Amount in words:", formatAmountInWords(data.amount), true);
   drawFormalLine("Payment Mode & Ref:", `${paymentMode} • ${data.paymentId}`);
   drawFormalLine("Contact:", `${data.mobile} | ${data.email}`);
