@@ -9,7 +9,6 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
 import CommitteeMemberCard from "@/components/CommitteeMemberCard";
 
 interface CommitteePageClientProps {
@@ -173,7 +172,6 @@ export default function CommitteePageClient({
       </main>
 
       <Footer />
-      <FloatingLanguageSwitcher />
     </div>
   );
 }
