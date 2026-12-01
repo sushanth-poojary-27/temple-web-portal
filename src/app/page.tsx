@@ -6,7 +6,6 @@ import GallerySection from "@/components/GallerySection";
 import ContactSection from "@/components/ContactSection";
 import DonationSection from "@/components/DonationSection";
 import Footer from "@/components/Footer";
-import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
 import { getHomepageCommitteePreview } from "@/lib/committee.server";
 import { getGalleryCategories } from "@/lib/gallery.server";
 
@@ -42,9 +41,6 @@ export default function Home() {
 
       {/* Temple Trust Footer */}
       <Footer />
-
-      {/* Floating Kannada / English Language Switcher */}
-      <FloatingLanguageSwitcher />
     </div>
   );
 }
