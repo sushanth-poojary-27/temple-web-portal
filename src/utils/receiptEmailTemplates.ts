@@ -4,7 +4,9 @@ import {
   getReceiptFileName,
   resolveReceiptType,
   type ReceiptData,
+  type SankalpaMember,
 } from "./generateReceipt";
+import { formatDateDDMMYYYY } from "./dateFormat";
 
 export const TRUST_OFFICIAL_EMAIL = "shridurgaparameshwariullur@gmail.com";
 
@@ -30,23 +32,79 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function renderPlainLetterText(blocks: string[][]): string {
-  return blocks.map((lines) => lines.join("\n")).join("\n\n");
+function renderSankalpaTableHtml(members: SankalpaMember[]): string {
+  if (members.length === 0) return "";
+
+  const rows = members
+    .map((member, idx) => {
+      return [
+        "    <tr>",
+        `      <td style="border: 1px solid #C59B27; padding: 6px 8px; text-align: center;">${idx + 1}</td>`,
+        `      <td style="border: 1px solid #C59B27; padding: 6px 8px; font-weight: 600;">${escapeHtml(member.name || "-")}</td>`,
+        `      <td style="border: 1px solid #C59B27; padding: 6px 8px;">${escapeHtml(member.rashi || "-")}</td>`,
+        `      <td style="border: 1px solid #C59B27; padding: 6px 8px;">${escapeHtml(member.nakshatra || "-")}</td>`,
+        "    </tr>",
+      ].join("\n");
+    })
+    .join("\n");
+
+  return [
+    `<table style="width: 100%; max-width: 640px; border-collapse: collapse; margin: 0 0 14px 0; font-size: 13px; color: #2B1810; background: #FFFDF8;">`,
+    `  <thead>`,
+    `    <tr style="background: #F6EEDC; color: #7A1C1C;">`,
+    `      <th style="border: 1px solid #C59B27; padding: 6px 8px; text-align: center; width: 40px;">#</th>`,
+    `      <th style="border: 1px solid #C59B27; padding: 6px 8px; text-align: left;">Devotee Name</th>`,
+    `      <th style="border: 1px solid #C59B27; padding: 6px 8px; text-align: left;">Rashi</th>`,
+    `      <th style="border: 1px solid #C59B27; padding: 6px 8px; text-align: left;">Nakshatra</th>`,
+    `    </tr>`,
+    `  </thead>`,
+    `  <tbody>`,
+    rows,
+    `  </tbody>`,
+    `</table>`,
+  ].join("\n");
 }
 
-function renderPlainLetterHtml(blocks: string[][]): string {
-  const paragraphs = blocks
-    .map((lines, index) => {
-      const marginStyle =
-        index === blocks.length - 1 ? "margin: 0;" : "margin: 0 0 14px 0;";
-      const body = lines.map((line) => escapeHtml(line)).join("<br />");
+type LetterSection =
+  | { kind: "paragraph"; lines: string[] }
+  | { kind: "sankalpa_table"; members: SankalpaMember[] };
+
+function renderLetterText(sections: LetterSection[]): string {
+  return sections
+    .map((sec) => {
+      if (sec.kind === "paragraph") {
+        return sec.lines.join("\n");
+      }
+      const lines = sec.members.map((m, idx) => {
+        const extras = [
+          m.rashi ? `Rashi: ${m.rashi}` : "",
+          m.nakshatra ? `Nakshatra: ${m.nakshatra}` : "",
+        ]
+          .filter(Boolean)
+          .join(", ");
+        return `${idx + 1}. ${m.name}${extras ? ` (${extras})` : ""}`;
+      });
+      return ["Sankalpa Devotees:", ...lines].join("\n");
+    })
+    .join("\n\n");
+}
+
+function renderLetterHtml(sections: LetterSection[]): string {
+  const rendered = sections
+    .map((sec, index) => {
+      const isLast = index === sections.length - 1;
+      if (sec.kind === "sankalpa_table") {
+        return renderSankalpaTableHtml(sec.members);
+      }
+      const marginStyle = isLast ? "margin: 0;" : "margin: 0 0 14px 0;";
+      const body = sec.lines.map((line) => escapeHtml(line)).join("<br />");
       return `  <p style="${marginStyle}">${body}</p>`;
     })
     .join("\n");
 
   return [
     `<div style="font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #222222;">`,
-    paragraphs,
+    rendered,
     `</div>`,
   ].join("\n");
 }
@@ -60,8 +118,32 @@ export function buildReceiptEmailContent(
   const formattedAmount = Number(data.amount).toLocaleString("en-IN");
   const amountInWords = formatAmountInWords(data.amount);
   const fileName = getReceiptFileName(data);
-  const scheduledDate = data.sevaDate || "N/A";
+  const scheduledDate = data.sevaDate
+    ? formatDateDDMMYYYY(data.sevaDate)
+    : "N/A";
   const purposeDisplay = data.purpose || "Education & General Trust Fund";
+
+  const sankalpaMembers: SankalpaMember[] =
+    isSeva && Array.isArray(data.members) && data.members.length > 0
+      ? data.members
+      : isSeva
+        ? [
+            {
+              name: data.donorName,
+              rashi: data.rashi,
+              nakshatra: data.nakshatra,
+            },
+          ]
+        : [];
+
+  const memberCount =
+    data.memberCount || (sankalpaMembers.length > 0 ? sankalpaMembers.length : 1);
+  const unitPrice =
+    data.unitPrice ||
+    (memberCount > 0
+      ? Math.round(Number(data.amount) / memberCount)
+      : Number(data.amount));
+  const formattedUnitPrice = Number(unitPrice).toLocaleString("en-IN");
 
   const senderDisplayName = isSeva
     ? "Shree Durgaparameshwari Sannidhana, Ullur"
@@ -71,88 +153,146 @@ export function buildReceiptEmailContent(
     ? `Seva Booking Confirmation & Receipt (#${data.receiptNo}) - Shree Durgaparameshwari Sannidhana`
     : `Donation Receipt (#${data.receiptNo}) - Shree Durga Parameshwari Sannidhana Trust`;
 
-  const devoteeBlocks: string[][] = isSeva
+  const devoteeSections: LetterSection[] = isSeva
     ? [
-        [`Namaskara ${data.donorName},`],
-        [
-          `Your sankalpa and booking for ${sevaName} scheduled on ${scheduledDate} have been received and recorded at Shree Durgaparameshwari Sannidhana, Ullur.`,
-        ],
-        [
-          `Please find your official seva booking receipt attached to this email as a PDF (${fileName}).`,
-        ],
-        [
-          "May Goddess Durgaparameshwari bless you and your family with peace, health, and prosperity.",
-        ],
-        [
-          "Shree Durgaparameshwari Sannidhana, Ullur",
-          "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
-        ],
+        { kind: "paragraph", lines: [`Namaskara ${data.donorName},`] },
+        {
+          kind: "paragraph",
+          lines: [
+            `Your sankalpa and booking for ${sevaName} scheduled on ${scheduledDate} (₹ ${formattedUnitPrice} × ${memberCount} ${memberCount === 1 ? "Member" : "Members"} = ₹ ${formattedAmount}) have been received and recorded at Shree Durgaparameshwari Sannidhana, Ullur.`,
+          ],
+        },
+        ...(sankalpaMembers.length > 0
+          ? [
+              {
+                kind: "sankalpa_table" as const,
+                members: sankalpaMembers,
+              },
+            ]
+          : []),
+        {
+          kind: "paragraph",
+          lines: [
+            `Please find your official seva booking receipt attached to this email as a PDF (${fileName}).`,
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            "May Goddess Durgaparameshwari bless you and your family with peace, health, and prosperity.",
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            "Shree Durgaparameshwari Sannidhana, Ullur",
+            "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
+          ],
+        },
       ]
     : [
-        [`Namaskara ${data.donorName},`],
-        [
-          `Thank you for your generous contribution of ₹ ${formattedAmount} (${amountInWords}) towards ${purposeDisplay} at Shree Durga Parameshwari Sannidhana Trust.`,
-        ],
-        [
-          "Your kind support helps needy students, strengthens educational initiatives, and sustains community welfare programs.",
-        ],
-        [
-          `Please find your official donation receipt attached to this email as a PDF (${fileName}).`,
-        ],
-        [
-          "With prayers and blessings of Goddess Durgaparameshwari,",
-          "Shree Durga Parameshwari Sannidhana Trust",
-          "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
-        ],
+        { kind: "paragraph", lines: [`Namaskara ${data.donorName},`] },
+        {
+          kind: "paragraph",
+          lines: [
+            `Thank you for your generous contribution of ₹ ${formattedAmount} (${amountInWords}) towards ${purposeDisplay} at Shree Durga Parameshwari Sannidhana Trust.`,
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            "Your kind support helps needy students, strengthens educational initiatives, and sustains community welfare programs.",
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            `Please find your official donation receipt attached to this email as a PDF (${fileName}).`,
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            "With prayers and blessings of Goddess Durgaparameshwari,",
+            "Shree Durga Parameshwari Sannidhana Trust",
+            "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
+          ],
+        },
       ];
 
   const trustSubject = isSeva
     ? `New Seva Booking (#${data.receiptNo}) - ${data.donorName} (${sevaName})`
     : `New Trust Donation (#${data.receiptNo}) - ${data.donorName} (₹ ${formattedAmount})`;
 
-  const trustBlocks: string[][] = isSeva
+  const trustSections: LetterSection[] = isSeva
     ? [
-        ["Namaskara Trust Office,"],
-        [
-          `A new online seva booking has been recorded for ${data.donorName}. Please find the official PDF receipt attached (${fileName}).`,
-        ],
-        [
-          `Receipt No.: ${data.receiptNo}`,
-          `Date & Time: ${data.dateTime}`,
-          `Seva Booked: ${sevaName}`,
-          `Scheduled Date: ${scheduledDate}`,
-          `Amount: ₹ ${formattedAmount} (${amountInWords})`,
-          `Payment Ref: ${data.paymentId}`,
-          `Devotee Name: ${data.donorName}`,
-          `Email: ${data.email}`,
-          `Mobile: ${data.mobile}`,
-          `Address: ${data.address || "-"}`,
-        ],
-        [
-          "Shree Durgaparameshwari Sannidhana, Ullur",
-          "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
-        ],
+        { kind: "paragraph", lines: ["Namaskara Trust Office,"] },
+        {
+          kind: "paragraph",
+          lines: [
+            `A new online seva booking has been recorded for ${data.donorName}. Please find the official PDF receipt attached (${fileName}).`,
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            `Receipt No.: ${data.receiptNo}`,
+            `Date & Time: ${data.dateTime}`,
+            `Seva Booked: ${sevaName} (₹ ${formattedUnitPrice} × ${memberCount} ${memberCount === 1 ? "Member" : "Members"})`,
+            `Scheduled Date: ${scheduledDate}`,
+            `Total Amount: ₹ ${formattedAmount} (${amountInWords})`,
+            `Payment Ref: ${data.paymentId}`,
+            `Booked By: ${data.bookedBy || data.donorName}`,
+            `Email: ${data.email}`,
+            `Mobile: ${data.mobile}`,
+            `Address: ${data.address || "-"}`,
+          ],
+        },
+        ...(sankalpaMembers.length > 0
+          ? [
+              {
+                kind: "sankalpa_table" as const,
+                members: sankalpaMembers,
+              },
+            ]
+          : []),
+        {
+          kind: "paragraph",
+          lines: [
+            "Shree Durgaparameshwari Sannidhana, Ullur",
+            "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
+          ],
+        },
       ]
     : [
-        ["Namaskara Trust Office,"],
-        [
-          `A new online contribution of ₹ ${formattedAmount} has been received from ${data.donorName}. Please find the official PDF receipt attached (${fileName}).`,
-        ],
-        [
-          `Receipt No.: ${data.receiptNo}`,
-          `Date & Time: ${data.dateTime}`,
-          `Purpose: ${purposeDisplay}`,
-          `Amount: ₹ ${formattedAmount} (${amountInWords})`,
-          `Payment Ref: ${data.paymentId}`,
-          `Donor Name: ${data.donorName}`,
-          `Email: ${data.email}`,
-          `Mobile: ${data.mobile}`,
-          `Address: ${data.address || "-"}`,
-        ],
-        [
-          "Shree Durga Parameshwari Sannidhana Trust",
-          "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
-        ],
+        { kind: "paragraph", lines: ["Namaskara Trust Office,"] },
+        {
+          kind: "paragraph",
+          lines: [
+            `A new online contribution of ₹ ${formattedAmount} has been received from ${data.donorName}. Please find the official PDF receipt attached (${fileName}).`,
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            `Receipt No.: ${data.receiptNo}`,
+            `Date & Time: ${data.dateTime}`,
+            `Purpose: ${purposeDisplay}`,
+            `Amount: ₹ ${formattedAmount} (${amountInWords})`,
+            `Payment Ref: ${data.paymentId}`,
+            `Donor Name: ${data.donorName}`,
+            `Email: ${data.email}`,
+            `Mobile: ${data.mobile}`,
+            `Address: ${data.address || "-"}`,
+          ],
+        },
+        {
+          kind: "paragraph",
+          lines: [
+            "Shree Durga Parameshwari Sannidhana Trust",
+            "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
+          ],
+        },
       ];
 
   return {
@@ -161,10 +301,10 @@ export function buildReceiptEmailContent(
     trustEmail: TRUST_OFFICIAL_EMAIL,
     senderDisplayName,
     devoteeSubject,
-    devoteeText: renderPlainLetterText(devoteeBlocks),
-    devoteeHtml: renderPlainLetterHtml(devoteeBlocks),
+    devoteeText: renderLetterText(devoteeSections),
+    devoteeHtml: renderLetterHtml(devoteeSections),
     trustSubject,
-    trustText: renderPlainLetterText(trustBlocks),
-    trustHtml: renderPlainLetterHtml(trustBlocks),
+    trustText: renderLetterText(trustSections),
+    trustHtml: renderLetterHtml(trustSections),
   };
 }
