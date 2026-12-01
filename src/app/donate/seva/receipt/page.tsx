@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { sevaList, siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 import {
   amountToKannadaWords,
   createReceiptPdf,
@@ -24,6 +25,7 @@ import {
   IS_TEST_MODE,
   resolveReceiptType,
   type ReceiptData,
+  type SankalpaMember,
 } from "@/utils/generateReceipt";
 
 function translateSevaNameKn(sevaName: string): string {
@@ -44,6 +46,47 @@ function translatePurposeKn(purpose: string): string {
   return purpose;
 }
 
+function getSankalpaMembers(receipt: ReceiptData): SankalpaMember[] {
+  if (Array.isArray(receipt.members) && receipt.members.length > 0) {
+    return receipt.members;
+  }
+  if (resolveReceiptType(receipt) === "seva") {
+    return [
+      {
+        name: receipt.donorName,
+        rashi: receipt.rashi,
+        nakshatra: receipt.nakshatra,
+      },
+    ];
+  }
+  return [];
+}
+
+function subscribeSessionReceipt(): () => void {
+  return () => {};
+}
+
+let cachedRawReceipt: string | null | undefined;
+let cachedParsedReceipt: ReceiptData | null = null;
+
+function getSessionReceiptSnapshot(): ReceiptData | null {
+  try {
+    const raw = window.sessionStorage.getItem("latest_receipt");
+    if (raw === cachedRawReceipt) {
+      return cachedParsedReceipt;
+    }
+    cachedRawReceipt = raw;
+    cachedParsedReceipt = raw ? (JSON.parse(raw) as ReceiptData) : null;
+    return cachedParsedReceipt;
+  } catch {
+    return null;
+  }
+}
+
+function getServerReceiptSnapshot(): ReceiptData | null | undefined {
+  return undefined;
+}
+
 interface FullReceiptSlipProps {
   receipt: ReceiptData;
   language: "en" | "kn";
@@ -56,6 +99,15 @@ function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
   const sevaNameEn = getCleanSevaName(receipt);
   const sevaNameKn = translateSevaNameKn(sevaNameEn);
   const formattedAmount = Number(receipt.amount).toLocaleString("en-IN");
+  const sankalpaMembers = getSankalpaMembers(receipt);
+  const memberCount =
+    receipt.memberCount ||
+    (sankalpaMembers.length > 0 ? sankalpaMembers.length : 1);
+  const unitPrice =
+    receipt.unitPrice ||
+    (memberCount > 0
+      ? Math.round(Number(receipt.amount) / memberCount)
+      : Number(receipt.amount));
   const paymentMode =
     receipt.paymentMode ||
     (IS_TEST_MODE ? "Online (Razorpay Test)" : "Online (Razorpay)");
@@ -146,7 +198,7 @@ function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
             </p>
           </div>
 
-          {/* Structured 2-Column Bordered Table (Fits Mobile & Desktop With Zero Clipping) */}
+          {/* Structured 2-Column Particulars Table */}
           <table className="w-full table-fixed border-collapse border border-[#7A1C1C] text-xs sm:text-sm">
             <thead>
               <tr className="bg-[#F6EEDC] text-[#7A1C1C]">
@@ -165,7 +217,7 @@ function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
               <tr>
                 <td className="border border-[#7A1C1C] py-2.5 px-3 font-semibold text-[#2B1810] break-words">
                   {isSeva
-                    ? `${t(sevaNameEn, sevaNameKn)} (${t("Seva Date", "ದಿನಾಂಕ")}: ${receipt.sevaDate})`
+                    ? `${t(sevaNameEn, sevaNameKn)} (${t("Seva Date", "ದಿನಾಂಕ")}: ${formatDateDDMMYYYY(receipt.sevaDate)}) — ₹${Number(unitPrice).toLocaleString("en-IN")} × ${memberCount} ${memberCount === 1 ? t("Member", "ಸದಸ್ಯರು") : t("Members", "ಸದಸ್ಯರು")}`
                     : t(receipt.purpose, translatePurposeKn(receipt.purpose))}
                 </td>
                 <td className="border border-[#7A1C1C] py-2.5 px-3 text-right font-bold text-[#2B1810]">
@@ -183,14 +235,69 @@ function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
             </tbody>
           </table>
 
+          {/* Numbered Sankalpa Table of Family Members */}
+          {isSeva && sankalpaMembers.length > 0 && (
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold text-[#7A1C1C]">
+                {t(
+                  `Sankalpa Devotees (${sankalpaMembers.length} ${sankalpaMembers.length === 1 ? "Member" : "Members"}):`,
+                  `ಸಂಕಲ್ಪ ಭಕ್ತರ ವಿವರ (${sankalpaMembers.length} ಸದಸ್ಯರು):`
+                )}
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse border border-[#7A1C1C] text-[11px] sm:text-xs">
+                  <thead>
+                    <tr className="bg-[#F6EEDC] text-[#7A1C1C]">
+                      <th className="w-8 border border-[#7A1C1C] py-1.5 px-2 text-center font-bold">
+                        #
+                      </th>
+                      <th className="border border-[#7A1C1C] py-1.5 px-2.5 text-left font-bold">
+                        {t("Name", "ಹೆಸರು")}
+                      </th>
+                      <th className="border border-[#7A1C1C] py-1.5 px-2.5 text-left font-bold">
+                        {t("Rashi", "ರಾಶಿ")}
+                      </th>
+                      <th className="border border-[#7A1C1C] py-1.5 px-2.5 text-left font-bold">
+                        {t("Nakshatra", "ನಕ್ಷತ್ರ")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sankalpaMembers.map((member, idx) => (
+                      <tr key={`${member.name}-${idx}`} className="bg-[#FFFDF7]">
+                        <td className="border border-[#7A1C1C] py-1.5 px-2 text-center font-semibold">
+                          {idx + 1}
+                        </td>
+                        <td className="border border-[#7A1C1C] py-1.5 px-2.5 font-semibold break-words">
+                          {member.name}
+                        </td>
+                        <td className="border border-[#7A1C1C] py-1.5 px-2.5 break-words">
+                          {member.rashi || "-"}
+                        </td>
+                        <td className="border border-[#7A1C1C] py-1.5 px-2.5 break-words">
+                          {member.nakshatra || "-"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           {/* Formal Lines */}
           <div className="space-y-2 text-xs sm:text-sm">
             <div className="flex flex-wrap items-baseline gap-1.5 border-b border-[#C59B27]/60 pb-1">
               <span className="font-bold text-[#7A1C1C]">
-                {t("Received with thanks from:", "ಕೃತಜ್ಞತಾಪೂರ್ವಕವಾಗಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ:")}
+                {isSeva
+                  ? t("Booked by / Received from:", "ಬುಕ್ ಮಾಡಿದವರು:")
+                  : t(
+                      "Received with thanks from:",
+                      "ಕೃತಜ್ಞತಾಪೂರ್ವಕವಾಗಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ:"
+                    )}
               </span>
               <span className="font-semibold text-[#2B1810] break-words">
-                {receipt.donorName}
+                {receipt.bookedBy || receipt.donorName}
               </span>
             </div>
 
@@ -231,7 +338,7 @@ function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
             </div>
           </div>
 
-          {/* Clean Centered Computer-Generated Footer (No Signature or Stamp) */}
+          {/* Clean Centered Computer-Generated Footer */}
           <p className="pt-2 text-center text-xs italic text-[#5C3317]">
             {t(
               "Computer-generated acknowledgement • Signature not required",
@@ -256,24 +363,14 @@ function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
 export default function ReceiptPage() {
   const { language, toggleLanguage, t } = useLanguage();
   const receiptRef = useRef<HTMLDivElement>(null);
-  const [receipt, setReceipt] = useState<ReceiptData | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const receipt = useSyncExternalStore(
+    subscribeSessionReceipt,
+    getSessionReceiptSnapshot,
+    getServerReceiptSnapshot
+  );
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem("latest_receipt");
-      if (raw) {
-        setReceipt(JSON.parse(raw) as ReceiptData);
-      }
-    } catch {
-      setReceipt(null);
-    } finally {
-      setIsLoaded(true);
-    }
-  }, []);
 
   useEffect(() => {
     if (!isPreviewOpen) return;
@@ -286,7 +383,7 @@ export default function ReceiptPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isPreviewOpen]);
 
-  if (!isLoaded) {
+  if (receipt === undefined) {
     return (
       <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EFE6] text-[#7A1C1C] flex items-center justify-center p-6">
         <p className="text-sm font-bold animate-pulse">
@@ -337,6 +434,15 @@ export default function ReceiptPage() {
   const sevaNameKn = translateSevaNameKn(sevaNameEn);
   const formattedAmount = Number(receipt.amount).toLocaleString("en-IN");
   const pdfFileName = getReceiptFileName(receipt);
+  const sankalpaMembers = getSankalpaMembers(receipt);
+  const memberCount =
+    receipt.memberCount ||
+    (sankalpaMembers.length > 0 ? sankalpaMembers.length : 1);
+  const unitPrice =
+    receipt.unitPrice ||
+    (memberCount > 0
+      ? Math.round(Number(receipt.amount) / memberCount)
+      : Number(receipt.amount));
 
   const entityHeaderTitle = isSeva
     ? t(
@@ -357,8 +463,8 @@ export default function ReceiptPage() {
 
   const confirmationMessage = isSeva
     ? t(
-        `Namaskara ${receipt.donorName}, your sankalpa for ${sevaNameEn} on ${receipt.sevaDate} has been recorded at Shree Durgaparameshwari Sannidhana, Ullur. May Goddess Durgaparameshwari bless you and your family.`,
-        `ನಮಸ್ಕಾರ ${receipt.donorName}, ದಿನಾಂಕ ${receipt.sevaDate} ರಂದು ನಡೆಯಲಿರುವ ${sevaNameKn} ಸೇವೆಗಾಗಿ ನಿಮ್ಮ ಸಂಕಲ್ಪವು ಉಳ್ಳೂರಿನ ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನದಲ್ಲಿ ದಾಖಲಾಗಿದೆ. ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಅಮ್ಮನವರು ನಿಮಗೂ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೂ ಶುಭವನ್ನು ಅನುಗ್ರಹಿಸಲಿ.`
+        `Namaskara ${receipt.donorName}, your sankalpa for ${sevaNameEn} on ${formatDateDDMMYYYY(receipt.sevaDate)} has been recorded at Shree Durgaparameshwari Sannidhana, Ullur. May Goddess Durgaparameshwari bless you and your family.`,
+        `ನಮಸ್ಕಾರ ${receipt.donorName}, ದಿನಾಂಕ ${formatDateDDMMYYYY(receipt.sevaDate)} ರಂದು ನಡೆಯಲಿರುವ ${sevaNameKn} ಸೇವೆಗಾಗಿ ನಿಮ್ಮ ಸಂಕಲ್ಪವು ಉಳ್ಳೂರಿನ ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನದಲ್ಲಿ ದಾಖಲಾಗಿದೆ. ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಅಮ್ಮನವರು ನಿಮಗೂ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೂ ಶುಭವನ್ನು ಅನುಗ್ರಹಿಸಲಿ.`
       )
     : t(
         `Namaskara ${receipt.donorName}, your generous contribution of ₹ ${formattedAmount} to Shree Durga Parameshwari Sannidhana Trust has been gracefully accepted. Your support helps needy students, educational initiatives, and community welfare.`,
@@ -377,8 +483,8 @@ export default function ReceiptPage() {
 
   const shareText = isSeva
     ? language === "kn"
-      ? `${siteData.trustNameKn}\n${receipt.donorName} ಅವರಿಂದ ${sevaNameKn} (${receipt.sevaDate}) ಸೇವಾ ಸಂಕಲ್ಪ ದೃಢೀಕರಿಸಲ್ಪಟ್ಟಿದೆ.\nಮೊತ್ತ: ₹ ${formattedAmount} | ರಸೀದಿ: ${receipt.receiptNo}${IS_TEST_MODE ? `\n(${siteData.demoDisclaimerKn})` : ""}`
-      : `Shree Durgaparameshwari Sannidhana, Ullur\nSeva Confirmation for ${receipt.donorName}: ${sevaNameEn} on ${receipt.sevaDate}\nAmount: ₹ ${formattedAmount} | Receipt No.: ${receipt.receiptNo}${IS_TEST_MODE ? "\n(DEMO / TEST — NOT A VALID RECEIPT)" : ""}`
+      ? `${siteData.trustNameKn}\n${receipt.donorName} ಅವರಿಂದ ${sevaNameKn} (${formatDateDDMMYYYY(receipt.sevaDate)}) ಸೇವಾ ಸಂಕಲ್ಪ ದೃಢೀಕರಿಸಲ್ಪಟ್ಟಿದೆ.\nಮೊತ್ತ: ₹ ${formattedAmount} | ರಸೀದಿ: ${receipt.receiptNo}${IS_TEST_MODE ? `\n(${siteData.demoDisclaimerKn})` : ""}`
+      : `Shree Durgaparameshwari Sannidhana, Ullur\nSeva Confirmation for ${receipt.donorName}: ${sevaNameEn} on ${formatDateDDMMYYYY(receipt.sevaDate)}\nAmount: ₹ ${formattedAmount} | Receipt No.: ${receipt.receiptNo}${IS_TEST_MODE ? "\n(DEMO / TEST — NOT A VALID RECEIPT)" : ""}`
     : language === "kn"
       ? `${siteData.trustNameKn}\n${receipt.donorName} ಅವರಿಂದ ಟ್ರಸ್ಟ್ ನಿಧಿಗೆ ₹ ${formattedAmount} ದೇಣಿಗೆ ಸಮರ್ಪಿಸಲಾಗಿದೆ.\nರಸೀದಿ: ${receipt.receiptNo}${IS_TEST_MODE ? `\n(${siteData.demoDisclaimerKn})` : ""}`
       : `Shree Durga Parameshwari Sannidhana Trust, Ullur\nDonation Acknowledgement for ${receipt.donorName}: ₹ ${formattedAmount} (${receipt.purpose})\nReceipt No.: ${receipt.receiptNo}${IS_TEST_MODE ? "\n(DEMO / TEST — NOT A VALID RECEIPT)" : ""}`;
@@ -450,8 +556,14 @@ export default function ReceiptPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EFE6] text-[#2B1810] flex flex-col justify-center px-3.5 sm:px-6 py-3 sm:py-5">
-      <div className="max-w-lg w-full mx-auto rounded-3xl bg-[#FDF8EE] border-2 border-[#C59B27]/60 shadow-lg px-4 py-3.5 sm:p-6 space-y-3 sm:space-y-4">
+    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EFE6] print:bg-white text-[#2B1810] flex flex-col justify-center px-3.5 sm:px-6 pt-3 pb-20 sm:py-6 print:p-0">
+      {/* Printable Full Slip (Visible Only When Printing) */}
+      <div className="hidden print:block w-full max-w-2xl mx-auto">
+        <FullReceiptSlip receipt={receipt} language={language} t={t} />
+      </div>
+
+      {/* Interactive Confirmation Card */}
+      <div className="print:hidden max-w-xl w-full mx-auto rounded-3xl bg-[#FDF8EE] border-2 border-[#C59B27]/60 shadow-lg px-4 py-4 sm:p-6 space-y-3.5 sm:space-y-4">
         {/* Top Status Bar */}
         <div className="flex items-center justify-between gap-2">
           {IS_TEST_MODE ? (
@@ -477,7 +589,7 @@ export default function ReceiptPage() {
           </button>
         </div>
 
-        {/* Sacred Header & Emotional Confirmation Message */}
+        {/* Sacred Header & Confirmation Message */}
         <div className="text-center space-y-2">
           <div className="relative w-14 h-14 sm:w-16 sm:h-16 mx-auto">
             <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-[#C59B27] bg-[#FAF7F2] shadow-sm">
@@ -529,6 +641,66 @@ export default function ReceiptPage() {
           </p>
         </div>
 
+        {/* Numbered Family Sankalpa Table (For Seva Bookings) */}
+        {isSeva && sankalpaMembers.length > 0 && (
+          <div className="rounded-xl border border-[#C59B27]/70 bg-[#FFFDF8] p-3 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#7A1C1C]">
+              <span>
+                {t(
+                  `Sankalpa Family Members (${sankalpaMembers.length})`,
+                  `ಸಂಕಲ್ಪ ಕುಟುಂಬ ಸದಸ್ಯರು (${sankalpaMembers.length})`
+                )}
+              </span>
+              <span className="text-[#4A2511]">
+                ₹{Number(unitPrice).toLocaleString("en-IN")} × {memberCount} ={" "}
+                <strong className="text-[#7A1C1C]">₹{formattedAmount}</strong>
+              </span>
+            </div>
+
+            <div className="overflow-x-auto max-h-44 overflow-y-auto rounded-lg border border-[#C59B27]/50">
+              <table className="w-full border-collapse text-xs">
+                <thead>
+                  <tr className="bg-[#F6EEDC] text-[#7A1C1C]">
+                    <th className="py-1.5 px-2 text-center font-bold border-b border-[#C59B27]/50 w-8">
+                      #
+                    </th>
+                    <th className="py-1.5 px-2.5 text-left font-bold border-b border-[#C59B27]/50">
+                      {t("Name", "ಹೆಸರು")}
+                    </th>
+                    <th className="py-1.5 px-2 text-left font-bold border-b border-[#C59B27]/50">
+                      {t("Rashi", "ರಾಶಿ")}
+                    </th>
+                    <th className="py-1.5 px-2 text-left font-bold border-b border-[#C59B27]/50">
+                      {t("Nakshatra", "ನಕ್ಷತ್ರ")}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sankalpaMembers.map((m, idx) => (
+                    <tr
+                      key={`${m.name}-${idx}`}
+                      className="odd:bg-[#FFFDF8] even:bg-[#FAF6ED]/60"
+                    >
+                      <td className="py-1.5 px-2 text-center font-semibold text-[#7A1C1C]">
+                        {idx + 1}
+                      </td>
+                      <td className="py-1.5 px-2.5 font-semibold text-[#2B1810] break-words">
+                        {m.name}
+                      </td>
+                      <td className="py-1.5 px-2 text-[#4A2511] break-words">
+                        {m.rashi || "-"}
+                      </td>
+                      <td className="py-1.5 px-2 text-[#4A2511] break-words">
+                        {m.nakshatra || "-"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         {/* Mini Cropped "Peek" Receipt Card */}
         <div
           role="button"
@@ -558,15 +730,15 @@ export default function ReceiptPage() {
             </p>
             <p className="text-[11px] sm:text-xs text-[#4A2511] truncate">
               {isSeva
-                ? `${t("Seva:", "ಸೇವೆ:")} ${t(sevaNameEn, sevaNameKn)} (${receipt.sevaDate})`
+                ? `${t("Seva:", "ಸೇವೆ:")} ${t(sevaNameEn, sevaNameKn)} (${formatDateDDMMYYYY(receipt.sevaDate)})`
                 : `${t("Purpose:", "ಉದ್ದೇಶ:")} ${t(receipt.purpose, translatePurposeKn(receipt.purpose))}`}
             </p>
             <p className="text-[10px] text-[#5C3317] truncate">
-              {t("Donor:", "ದಾನಿ:")} {receipt.donorName} • {receipt.paymentId}
+              {t("Booked By:", "ದಾನಿ:")} {receipt.bookedBy || receipt.donorName}{" "}
+              • {receipt.paymentId}
             </p>
           </div>
 
-          {/* Bottom Gradient Fade + Clickable Pill */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FAF6ED] via-[#FAF6ED]/90 to-transparent flex items-end justify-center pb-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7A1C1C] text-white px-3 py-1 text-[11px] font-semibold shadow-sm group-hover:bg-[#5E1414] transition-colors">
               <Eye className="w-3.5 h-3.5 shrink-0" />
@@ -580,12 +752,12 @@ export default function ReceiptPage() {
           </div>
         </div>
 
-        {/* Bottom Action Bar (Thumb-Reachable on Single Screen) */}
+        {/* Bottom Action Bar: Download PDF, Share & Back to Home */}
         <div className="space-y-2 pt-0.5">
           <button
             type="button"
             onClick={() => void handleDownloadReceipt()}
-            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] text-white px-5 py-2.5 text-sm font-bold shadow-sm hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer"
+            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-sm hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer"
           >
             <Download className="w-4 h-4 shrink-0" />
             <span>
@@ -637,7 +809,7 @@ export default function ReceiptPage() {
       {/* Off-screen Full Slip for Kannada html-to-image PDF Export */}
       <div
         aria-hidden="true"
-        className="fixed -left-[9999px] top-0 w-[680px] pointer-events-none"
+        className="print:hidden fixed -left-[9999px] top-0 w-[680px] pointer-events-none"
       >
         <div ref={receiptRef}>
           <FullReceiptSlip receipt={receipt} language={language} t={t} />
@@ -651,7 +823,7 @@ export default function ReceiptPage() {
           aria-modal="true"
           aria-label={t("Full Receipt Slip Preview", "ಪೂರ್ಣ ರಸೀದಿ ಪೂರ್ವವೀಕ್ಷಣೆ")}
           onClick={() => setIsPreviewOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5"
+          className="print:hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5"
         >
           <div
             onClick={(e) => e.stopPropagation()}
