@@ -96,8 +96,8 @@ export const eventsData: EventItem[] = [
     badgeKn: "ಪ್ರಮುಖ ವಾರ್ಷಿಕ ಉತ್ಸವ",
     title: "Varshika Utsava (Varshik Pooja)",
     titleKn: "ವಾರ್ಷಿಕ ಉತ್ಸವ (ವಾರ್ಷಿಕ ಪೂಜಾ ಮಹೋತ್ಸವ)",
-    dateLabel: "Friday, 22 January 2027",
-    dateLabelKn: "ಶುಕ್ರವಾರ, 22 ಜನವರಿ 2027",
+    dateLabel: "Friday, 22/01/2027",
+    dateLabelKn: "ಶುಕ್ರವಾರ, 22/01/2027",
     isoDate: "2027-01-22T06:00:00+05:30",
     pastLabel: "Celebration Completed",
     pastLabelKn: "ಉತ್ಸವ ಸಂಪನ್ನಗೊಂಡಿದೆ",
@@ -432,8 +432,6 @@ export interface SiteData {
   registrationNoKn: string;
   announcementBar: string;
   announcementBarKn: string;
-  taxExemptionNote: string;
-  taxExemptionNoteKn: string;
   demoDisclaimer: string;
   demoDisclaimerKn: string;
   assets: {
@@ -485,10 +483,6 @@ export const siteData: SiteData = {
     "🙏 Om Shri Durgayai Namaha • Check Upcoming Festivals, Seva Details, Pre-Seva Bookings & Temple Updates — Thank You 🙏",
   announcementBarKn:
     "🙏 ಓಂ ಶ್ರೀ ದುರ್ಗಾಯೈ ನಮಃ • ಮುಂಬರುವ ಉತ್ಸವಗಳು, ಸೇವೆಗಳ ವಿವರ, ಮುಂಗಡ ಸೇವೆ ಬುಕ್ಕಿಂಗ್ ಮತ್ತು ದೇವಾಲಯದ ಮಾಹಿತಿಯನ್ನು ವೀಕ್ಷಿಸಿ — ಧನ್ಯವಾದಗಳು 🙏",
-  taxExemptionNote:
-    "Note: Contributions to the trust are not eligible for Section 80G tax exemption.",
-  taxExemptionNoteKn:
-    "ಸೂಚನೆ: ಟ್ರಸ್ಟ್ಗೆ ನೀಡುವ ದೇಣಿಗೆಗಳಿಗೆ ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆಯ ಸೆಕ್ಷನ್ 80G ವಿನಾಯಿತಿ ಅನ್ವಯಿಸುವುದಿಲ್ಲ.",
   demoDisclaimer: "DEMO / TEST, not a valid receipt",
   demoDisclaimerKn: "ಡೆಮೊ / ಪರೀಕ್ಷಾ ರಸೀದಿ — ಇದು ಮಾನ್ಯ ರಸೀದಿ ಅಲ್ಲ",
   assets: {
