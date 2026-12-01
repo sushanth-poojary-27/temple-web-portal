@@ -17,7 +17,6 @@ import type { GalleryAlbumPageData } from "@/types/gallery";
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
 
 interface GalleryAlbumGridClientProps {
   data: GalleryAlbumPageData;
@@ -383,7 +382,6 @@ export default function GalleryAlbumGridClient({
       )}
 
       <Footer />
-      <FloatingLanguageSwitcher />
     </div>
   );
 }
