@@ -9,7 +9,7 @@ export default function FloatingLanguageSwitcher() {
   const isEnglish = language === "en";
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 print:hidden">
       <button
         type="button"
         onClick={toggleLanguage}
