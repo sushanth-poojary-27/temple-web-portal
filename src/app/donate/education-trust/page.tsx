@@ -2,6 +2,8 @@
 
 import {
   useCallback,
+  useEffect,
+  useRef,
   useState,
   type ChangeEvent,
   type FormEvent,
@@ -12,6 +14,7 @@ import {
   AlertCircle,
   BookOpen,
   CreditCard,
+  Images,
   IndianRupee,
   Languages,
   Loader2,
@@ -95,6 +98,8 @@ const INITIAL_FORM_DATA: TrustDonationFormData = {
   acknowledgedReceiptWait: false,
 };
 
+const TRUST_DONATION_DRAFT_KEY = "education_trust_donation_draft";
+
 function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
     if (typeof window !== "undefined" && window.Razorpay) {
@@ -130,6 +135,62 @@ export default function EducationTrustDonationPage() {
   const [paymentFailedMessage, setPaymentFailedMessage] = useState<
     string | null
   >(null);
+  const hasHydratedDraftRef = useRef(false);
+
+  // Restore saved draft when returning from impact gallery (deferred tick satisfies React 19 ESLint)
+  useEffect(() => {
+    const timerId = window.setTimeout(() => {
+      try {
+        const raw = sessionStorage.getItem(TRUST_DONATION_DRAFT_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<TrustDonationFormData>;
+          if (parsed && typeof parsed === "object") {
+            setFormData((prev) => ({
+              name: typeof parsed.name === "string" ? parsed.name : prev.name,
+              phone:
+                typeof parsed.phone === "string" ? parsed.phone : prev.phone,
+              email:
+                typeof parsed.email === "string" ? parsed.email : prev.email,
+              amount:
+                typeof parsed.amount === "string" ? parsed.amount : prev.amount,
+              street:
+                typeof parsed.street === "string" ? parsed.street : prev.street,
+              pincode:
+                typeof parsed.pincode === "string"
+                  ? parsed.pincode
+                  : prev.pincode,
+              city: typeof parsed.city === "string" ? parsed.city : prev.city,
+              state:
+                typeof parsed.state === "string" ? parsed.state : prev.state,
+              acknowledgedReceiptWait:
+                typeof parsed.acknowledgedReceiptWait === "boolean"
+                  ? parsed.acknowledgedReceiptWait
+                  : prev.acknowledgedReceiptWait,
+            }));
+          }
+        }
+      } catch {
+        // Ignore storage errors
+      } finally {
+        hasHydratedDraftRef.current = true;
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  // Persist draft after hydration so visiting past impact photos keeps entered fields
+  useEffect(() => {
+    if (!hasHydratedDraftRef.current) return;
+    try {
+      sessionStorage.setItem(
+        TRUST_DONATION_DRAFT_KEY,
+        JSON.stringify(formData)
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [formData]);
 
   const displayAmount = isValidTrustAmount(formData.amount)
     ? Number(formData.amount.trim())
@@ -437,7 +498,7 @@ export default function EducationTrustDonationPage() {
             amount: finalAmount,
           };
 
-          // 2. Persist receipt payload immediately & fire email dispatch non-blocking
+          // 2. Persist receipt payload immediately, clear draft & fire email dispatch non-blocking
           sessionStorage.setItem(
             "latest_receipt",
             JSON.stringify({
@@ -445,6 +506,11 @@ export default function EducationTrustDonationPage() {
               emailStatus: { devoteeSent: true, trustSent: true },
             })
           );
+          try {
+            sessionStorage.removeItem(TRUST_DONATION_DRAFT_KEY);
+          } catch {
+            // Ignore storage errors
+          }
           void sendReceiptEmails(receiptData);
           router.push("/donate/seva/receipt");
         },
@@ -549,6 +615,22 @@ export default function EducationTrustDonationPage() {
               `${siteData.shortNameKn} ಕ್ಷೇತ್ರದ ವತಿಯಿಂದ ನೀಡಲಾಗುವ ವಿದ್ಯಾರ್ಥಿ ವೇತನ, ಶೈಕ್ಷಣಿಕ ನೆರವು, ನಿತ್ಯ ಅನ್ನದಾನ ಹಾಗೂ ದೇವಸ್ಥಾನದ ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಗಳಿಗೆ ದೇಣಿಗೆ ನೀಡಿ.`
             )}
           </p>
+        </div>
+
+        {/* Top Impact Gallery Link Pill */}
+        <div className="flex justify-center sm:justify-start">
+          <Link
+            href="/gallery?category=education-trust&from=education-trust"
+            className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-[44px] rounded-full bg-[#FDF8EE] hover:bg-[#7A1C1C] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#7A1C1C] hover:text-[#FFFDF7] border-2 border-[#C59B27] hover:border-[#7A1C1C] shadow-xs transition-colors"
+          >
+            <Images className="w-4 h-4 text-[#9A7214] group-hover:text-[#F4D078] shrink-0 transition-colors" />
+            <span>
+              {t(
+                "See Past Scholarship & Trust Impact →",
+                "ಹಿಂದಿನ ವಿದ್ಯಾನಿಧಿ ಮತ್ತು ಟ್ರಸ್ಟ್ ಸೇವಾ ಚಿತ್ರಗಳನ್ನು ನೋಡಿ →"
+              )}
+            </span>
+          </Link>
         </div>
 
         {/* Donation Form Card (or Instant Full-Card Receipt Generation State) */}
