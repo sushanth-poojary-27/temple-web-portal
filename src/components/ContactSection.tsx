@@ -139,16 +139,16 @@ export default function ContactSection() {
                     </span>
                   </a>
 
-                  {/* 2. Secondary Gold-Border Email Button */}
+                  {/* 2. Secondary High-Contrast Gold Email Button */}
                   <a
                     href={siteData.contact.emailHref}
                     aria-label={t(
                       `Email Temple Office at ${siteData.contact.emailDisplay}`,
                       `ಟ್ರಸ್ಟ್ ಕಚೇರಿಗೆ ಇಮೇಲ್ ಕಳುಹಿಸಿ ${siteData.contact.emailDisplay}`
                     )}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-[#C59B27]/75 bg-[#FDF8EE] hover:bg-[#F3E9D4] hover:border-[#7A1C1C] active:scale-[0.99] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#7A1C1C] shadow-xs transition"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-[#9A6B16] hover:bg-[#7A1C1C] active:scale-[0.99] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white border border-[#7A1C1C]/20 shadow-sm transition"
                   >
-                    <Mail className="w-4 h-4 text-[#9A7214] shrink-0" />
+                    <Mail className="w-4 h-4 text-white shrink-0" />
                     <span className="whitespace-nowrap">
                       {t("Email Temple Office", "ಟ್ರಸ್ಟ್ ಕಚೇರಿಗೆ ಇಮೇಲ್")}
                     </span>
