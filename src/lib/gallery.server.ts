@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type {
+  FocusedGalleryData,
+  FocusedGalleryGroup,
   GalleryAlbumPageData,
   GalleryCategoryDetail,
   GalleryCategorySlug,
@@ -506,4 +508,123 @@ export function getGalleryAlbumPageData(
     nextAlbumRecommendation,
     nextCategoryRecommendation,
   };
+}
+
+function buildGroupsAndPhotos(subAlbums: ScannedSubAlbum[]): {
+  groups: FocusedGalleryGroup[];
+  photos: GalleryPhoto[];
+} {
+  const groups: FocusedGalleryGroup[] = subAlbums.map((item) => ({
+    slug: item.summary.slug,
+    title: item.summary.title,
+    titleKn: item.summary.titleKn,
+    photos: item.photos,
+  }));
+  const photos = subAlbums.flatMap((item) => item.photos);
+  return { groups, photos };
+}
+
+export function getFocusedGalleryData(
+  rawCategory: string
+): FocusedGalleryData | null {
+  const key = rawCategory.trim().toLowerCase();
+  if (!key) {
+    return null;
+  }
+
+  if (key === "varshik-pooja" || key === "varshika-utsava") {
+    const config = CATEGORY_CONFIGS["varshik-pooja"];
+    const scanned = scanCategory(config);
+    const { groups, photos } = buildGroupsAndPhotos(scanned.subAlbums);
+    if (photos.length === 0) return null;
+    return {
+      slug: "varshik-pooja",
+      title: config.title,
+      titleKn: config.titleKn,
+      subtitle: config.subtitle,
+      subtitleKn: config.subtitleKn,
+      groups,
+      photos,
+    };
+  }
+
+  if (key === "navaratri" || key === "sharannavaratri-mahotsava") {
+    const config = CATEGORY_CONFIGS.navaratri;
+    const scanned = scanCategory(config);
+    const { groups, photos } = buildGroupsAndPhotos(scanned.subAlbums);
+    if (photos.length === 0) return null;
+    return {
+      slug: "navaratri",
+      title: config.title,
+      titleKn: config.titleKn,
+      subtitle: config.subtitle,
+      subtitleKn: config.subtitleKn,
+      groups,
+      photos,
+    };
+  }
+
+  if (
+    key === "monthly-pooname-pooja" ||
+    key === "hunnime" ||
+    key === "monthly-sankranti-hunnime"
+  ) {
+    const scanned = scanCategory(CATEGORY_CONFIGS["temple-moments"]);
+    const subAlbum = scanned.subAlbums.find(
+      (item) => item.summary.slug.toLowerCase() === "monthly-pooname-pooja"
+    );
+    if (!subAlbum || subAlbum.photos.length === 0) return null;
+    const { groups, photos } = buildGroupsAndPhotos([subAlbum]);
+    return {
+      slug: "monthly-pooname-pooja",
+      title: "Monthly Pooname & Hunnime Pooja",
+      titleKn: "ಮಾಸಿಕ ಹುಣ್ಣಿಮೆ ಪೂಜೆ",
+      subtitle: "Sacred monthly Hunnime and Sankranti pooja glimpses",
+      subtitleKn: "ಮಾಸಿಕ ಹುಣ್ಣಿಮೆ ಮತ್ತು ಸಂಕ್ರಮಣ ಪೂಜೆಯ ಪವಿತ್ರ ದೃಶ್ಯಗಳು",
+      groups,
+      photos,
+    };
+  }
+
+  if (
+    key === "education-trust" ||
+    key === "donation-social-help" ||
+    key === "vidyanidhi"
+  ) {
+    const scanned = scanCategory(CATEGORY_CONFIGS["temple-moments"]);
+    const subAlbum = scanned.subAlbums.find(
+      (item) => item.summary.slug.toLowerCase() === "donation-social-help"
+    );
+    if (!subAlbum || subAlbum.photos.length === 0) return null;
+    const { groups, photos } = buildGroupsAndPhotos([subAlbum]);
+    return {
+      slug: "education-trust",
+      title: "Scholarship & Trust Impact",
+      titleKn: "ವಿದ್ಯಾನಿಧಿ ಮತ್ತು ಟ್ರಸ್ಟ್ ಸೇವೆ",
+      subtitle:
+        "Vidyanidhi student scholarships, educational aid, and community service moments",
+      subtitleKn:
+        "ವಿದ್ಯಾನಿಧಿ ವಿದ್ಯಾರ್ಥಿವೇತನ, ಶೈಕ್ಷಣಿಕ ನೆರವು ಹಾಗೂ ಸಮಾಜ ಸೇವೆಯ ದೃಶ್ಯಗಳು",
+      groups,
+      photos,
+    };
+  }
+
+  if (key === "temple-moments") {
+    const config = CATEGORY_CONFIGS["temple-moments"];
+    const scanned = scanCategory(config);
+    const { groups, photos } = buildGroupsAndPhotos(scanned.subAlbums);
+    if (photos.length === 0) return null;
+    return {
+      slug: "temple-moments",
+      title: config.title,
+      titleKn: config.titleKn,
+      subtitle: config.subtitle,
+      subtitleKn: config.subtitleKn,
+      groups,
+      photos,
+    };
+  }
+
+  return null;
 }
