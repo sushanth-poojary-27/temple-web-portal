@@ -9,6 +9,8 @@ import {
   ChevronUp,
   Clock,
   Landmark,
+  MessageCircle,
+  Phone,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -87,9 +89,9 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                 </p>
               </div>
 
-              {/* Compact 2-Box Essential Strip (2-col on Mobile & Desktop) */}
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
-                <div className="min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1">
+              {/* Compact 2-Box Essential Strip (1-col Mobile / 2-col Desktop for Call & WhatsApp buttons) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
+                <div className="min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1 flex flex-col justify-center">
                   <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#9A7214]">
                     <Clock className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">
@@ -104,7 +106,7 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                   </p>
                 </div>
 
-                <div className="min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1 flex flex-col justify-center">
+                <div className="min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1.5 flex flex-col justify-center">
                   <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#9A7214]">
                     <Users className="w-3.5 h-3.5 shrink-0" />
                     <span className="line-clamp-1">
@@ -120,6 +122,36 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                       siteData.trustProfile.founderNameKn
                     )}
                   </p>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A2511] tabular-nums">
+                    <Phone className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
+                    <span>9964147270</span>
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <a
+                      href="tel:+919964147270"
+                      aria-label={t(
+                        "Call Sri Dinesh Shanthi at 9964147270",
+                        "ಶ್ರೀ ದಿನೇಶ್ ಶಾಂತಿ ಅವರಿಗೆ ಕರೆ ಮಾಡಿ 9964147270"
+                      )}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 rounded-full text-xs font-semibold bg-[#7A1C1C] hover:bg-[#5E1414] text-[#FFFDF7] border border-[#C59B27]/80 shadow-xs transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#F4D078] shrink-0" />
+                      <span>{t("Call", "ಕರೆ")}</span>
+                    </a>
+                    <a
+                      href="https://wa.me/919964147270"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t(
+                        "Message Sri Dinesh Shanthi on WhatsApp",
+                        "ಶ್ರೀ ದಿನೇಶ್ ಶಾಂತಿ ಅವರಿಗೆ ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ಕಳುಹಿಸಿ"
+                      )}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 rounded-full text-xs font-semibold bg-[#15803D] hover:bg-[#166534] text-white border border-[#15803D] shadow-xs transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t("WhatsApp", "ವಾಟ್ಸಾಪ್")}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
