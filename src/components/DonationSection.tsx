@@ -120,7 +120,7 @@ export default function DonationSection() {
                   </span>
                 </span>
                 <span className="rounded-full bg-[#FFFDF8]/15 border border-[#C59B27]/70 px-2.5 py-0.5 text-[11px] font-bold text-[#FFFDF7] whitespace-nowrap">
-                  {t("From ₹101", "₹101 ರಿಂದ ಪ್ರಾರಂಭ")}
+                  {t("Custom Amount", "ಇಚ್ಛೆಯ ಮೊತ್ತ")}
                 </span>
               </div>
 
