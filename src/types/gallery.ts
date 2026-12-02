@@ -53,3 +53,20 @@ export interface GalleryAlbumPageData {
   nextAlbumRecommendation: GalleryRecommendation | null;
   nextCategoryRecommendation: GalleryRecommendation;
 }
+
+export interface FocusedGalleryGroup {
+  slug: string;
+  title: string;
+  titleKn: string;
+  photos: GalleryPhoto[];
+}
+
+export interface FocusedGalleryData {
+  slug: string;
+  title: string;
+  titleKn: string;
+  subtitle: string;
+  subtitleKn: string;
+  photos: GalleryPhoto[];
+  groups: FocusedGalleryGroup[];
+}
