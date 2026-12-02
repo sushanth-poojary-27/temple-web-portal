@@ -8,6 +8,7 @@ import {
   Calendar,
   Clock,
   HeartHandshake,
+  Images,
   Info,
   Sparkles,
 } from "lucide-react";
@@ -53,11 +54,16 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
-    setNowMs(Date.now());
+    const initialTickId = window.setTimeout(() => {
+      setNowMs(Date.now());
+    }, 0);
     const timerId = window.setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
-    return () => window.clearInterval(timerId);
+    return () => {
+      window.clearTimeout(initialTickId);
+      window.clearInterval(timerId);
+    };
   }, []);
 
   const countdown = getTimeLeft(event.isoDate, nowMs);
@@ -214,27 +220,42 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
               </ol>
             </div>
 
-            {/* Bottom Offer Seva & WhatsApp Inquire CTAs */}
-            <div className="pt-4 border-t border-amber-200 flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/donate/seva"
-                className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] bg-amber-800 hover:bg-amber-900 text-white font-semibold rounded-xl px-6 py-3 text-sm sm:text-base shadow-sm hover:brightness-105 active:scale-[0.99] transition duration-200 text-center leading-snug"
-              >
-                <HeartHandshake className="w-5 h-5 shrink-0" />
-                <span>{t(event.ctaLabel, event.ctaLabelKn)}</span>
-              </Link>
+            {/* Bottom Offer Seva, WhatsApp Inquire & Previous Year Photos CTAs */}
+            <div className="pt-4 border-t border-amber-200 space-y-3">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/donate/seva"
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] bg-amber-800 hover:bg-amber-900 text-white font-semibold rounded-xl px-6 py-3 text-sm sm:text-base shadow-sm hover:brightness-105 active:scale-[0.99] transition duration-200 text-center leading-snug"
+                >
+                  <HeartHandshake className="w-5 h-5 shrink-0" />
+                  <span>{t(event.ctaLabel, event.ctaLabelKn)}</span>
+                </Link>
 
-              <a
-                href="https://wa.me/919820790032"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-semibold px-5 py-3 text-sm sm:text-base active:scale-[0.99] transition duration-200 text-center leading-snug"
+                <a
+                  href="https://wa.me/919820790032"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-semibold px-5 py-3 text-sm sm:text-base active:scale-[0.99] transition duration-200 text-center leading-snug"
+                >
+                  <SocialIcon platform="whatsapp" className="w-5 h-5 shrink-0" />
+                  <span>
+                    {t("Inquire on WhatsApp", "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ")}
+                  </span>
+                </a>
+              </div>
+
+              <Link
+                href={`/gallery?category=${event.galleryCategory}&from=events`}
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#C59B27] bg-white text-[#7A1C1C] hover:bg-[#FFF8E7] hover:border-[#7A1C1C] font-semibold px-5 py-3 text-sm sm:text-base shadow-xs active:scale-[0.99] transition duration-200 text-center leading-snug"
               >
-                <SocialIcon platform="whatsapp" className="w-5 h-5 shrink-0" />
+                <Images className="w-4 h-4 text-[#9A7214] shrink-0" />
                 <span>
-                  {t("Inquire on WhatsApp", "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ")}
+                  {t(
+                    "View Previous Year Photos →",
+                    "ಹಿಂದಿನ ವರ್ಷದ ಚಿತ್ರಗಳನ್ನು ನೋಡಿ →"
+                  )}
                 </span>
-              </a>
+              </Link>
             </div>
           </article>
         </div>
