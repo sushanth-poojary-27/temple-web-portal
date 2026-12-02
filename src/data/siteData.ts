@@ -85,6 +85,7 @@ export interface EventItem {
   scheduleDisclaimerKn?: string;
   sevaType: string;
   sevaTypeKn: string;
+  galleryCategory: string;
   ctaLabel: string;
   ctaLabelKn: string;
 }
@@ -92,6 +93,7 @@ export interface EventItem {
 export const eventsData: EventItem[] = [
   {
     slug: "varshika-utsava",
+    galleryCategory: "varshik-pooja",
     badge: "Flagship Annual Utsava",
     badgeKn: "ಪ್ರಮುಖ ವಾರ್ಷಿಕ ಉತ್ಸವ",
     title: "Varshika Utsava (Varshik Pooja)",
@@ -157,6 +159,7 @@ export const eventsData: EventItem[] = [
   },
   {
     slug: "sharannavaratri-mahotsava",
+    galleryCategory: "navaratri",
     badge: "9-Day Festival",
     badgeKn: "೯ ದಿನಗಳ ಮಹೋತ್ಸವ",
     title: "Sharannavaratri Mahotsava",
@@ -224,6 +227,7 @@ export const eventsData: EventItem[] = [
   },
   {
     slug: "monthly-sankranti-hunnime",
+    galleryCategory: "monthly-pooname-pooja",
     badge: "Monthly Seva",
     badgeKn: "ಮಾಸಿಕ ವಿಶೇಷ ಸೇವೆ",
     title: "Monthly Sankranti & Hunnime Pooja",
