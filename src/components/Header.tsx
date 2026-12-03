@@ -12,9 +12,9 @@ export default function Header() {
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-amber-50/95 backdrop-blur-md border-b border-amber-200 shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-[#FFFDF8]/95 backdrop-blur-xs border-b border-[#E5D3A3] text-[#6A0D01] shadow-sm">
       {/* Top announcement bar with seamless bilingual marquee */}
-      <div className="w-full max-w-full overflow-hidden bg-amber-900 text-amber-50 text-xs py-1.5 leading-relaxed">
+      <div className="w-full max-w-full overflow-hidden bg-[#6A0D01] text-[#FFFDF8] text-xs py-1.5 leading-relaxed">
         <div className="animate-temple-marquee hover:[animation-play-state:paused]">
           <span className="inline-block whitespace-nowrap px-8 font-medium tracking-wide">
             {t(siteData.announcementBar, siteData.announcementBarKn)}
@@ -28,15 +28,15 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main navigation bar */}
+      {/* Main warm Ivory navigation bar with Maroon typography */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between min-h-[5rem] py-2 gap-2 sm:gap-3">
-          {/* Brand Logo & Trust Name */}
+        <div className="flex items-center justify-between min-h-[4.75rem] sm:min-h-[5rem] py-2 gap-2 sm:gap-3">
+          {/* Gold-ringed Brand Emblem & Trust Name */}
           <Link
             href="/"
-            className="flex items-center gap-2 sm:gap-3 group focus:outline-none flex-1 min-w-0 min-h-[44px]"
+            className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none flex-1 min-w-0 min-h-[44px]"
           >
-            <div className="relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-amber-600 bg-white shrink-0 shadow-sm">
+            <div className="relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#F0AE3B] bg-white shrink-0 shadow-sm">
               <Image
                 src={siteData.assets.logo}
                 alt={t(
@@ -50,10 +50,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-sm sm:text-lg md:text-xl font-bold text-amber-900 leading-snug py-0.5 group-hover:text-amber-600 transition-colors duration-200 truncate">
+              <span className="text-[13px] sm:text-lg md:text-xl font-bold text-[#6A0D01] leading-tight py-0.5 group-hover:text-[#9A6B16] transition-colors duration-200 break-words sm:truncate">
                 {t(siteData.shortName, siteData.shortNameKn)}
               </span>
-              <span className="text-xs sm:text-sm text-amber-800 font-medium leading-snug truncate">
+              <span className="text-[11px] sm:text-sm text-[#7A4B1E] font-medium leading-snug truncate">
                 {t(
                   `Ullur, Karnataka (${siteData.registrationNo})`,
                   `ಉಳ್ಳೂರು, ಕರ್ನಾಟಕ (${siteData.registrationNoKn})`
@@ -62,22 +62,22 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links & Language Switcher */}
+          {/* Desktop Navigation Links & Gold Language Switcher */}
           <nav
             aria-label={t("Main Navigation", "ಮುಖ್ಯ ಸಂಚಾರ ಪಟ್ಟಿ")}
-            className="hidden lg:flex items-center gap-3.5 xl:gap-5"
+            className="hidden lg:flex items-center gap-4 xl:gap-5"
           >
             {siteData.navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-semibold text-amber-900 hover:text-amber-600 transition-colors duration-200 py-2 leading-snug whitespace-nowrap"
+                className="relative text-sm font-semibold text-[#6A0D01] hover:text-[#9A6B16] transition-colors duration-200 py-2 leading-snug whitespace-nowrap after:absolute after:bottom-1 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-[#F0AE3B] after:transition-all"
               >
                 {t(item.label, item.labelKn)}
               </Link>
             ))}
 
-            {/* Language Switcher Pill */}
+            {/* Desktop Kannada / English Pill */}
             <button
               type="button"
               onClick={toggleLanguage}
@@ -85,14 +85,14 @@ export default function Header() {
                 "Switch language to Kannada",
                 "ಭಾಷೆಯನ್ನು ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಾಯಿಸಿ"
               )}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full border-2 border-amber-600 bg-amber-100/80 px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-600 hover:text-white hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer shrink-0 leading-snug"
+              className="btn-temple-pill bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] font-bold shadow-xs shrink-0"
             >
-              <Languages className="w-3.5 h-3.5" />
+              <Languages className="w-3.5 h-3.5 shrink-0" />
               <span>{language === "en" ? "ಕನ್ನಡ" : "English"}</span>
             </button>
           </nav>
 
-          {/* Mobile Controls: Language Toggle + Hamburger Button */}
+          {/* Tablet Toggle (hidden on mobile < 768px) + Mobile Hamburger Button */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <button
               type="button"
@@ -101,7 +101,7 @@ export default function Header() {
                 "Switch language to Kannada",
                 "ಭಾಷೆಯನ್ನು ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಾಯಿಸಿ"
               )}
-              className="inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] rounded-full border-2 border-amber-600 bg-amber-100 px-2.5 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-600 hover:text-white active:scale-[0.99] transition duration-200 cursor-pointer leading-snug"
+              className="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full bg-[#F0AE3B] hover:bg-[#e09d28] px-3.5 py-1.5 text-xs font-bold text-[#1C1C1C] shadow-xs active:scale-[0.98] transition duration-200 cursor-pointer leading-snug"
             >
               <Languages className="w-3.5 h-3.5 shrink-0" />
               <span>{language === "en" ? "ಕನ್ನಡ" : "EN"}</span>
@@ -110,7 +110,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-lg text-amber-900 hover:bg-amber-100 active:scale-[0.99] transition duration-200 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-xl border border-[#E5D3A3] bg-[#FFFDF8] text-[#6A0D01] hover:bg-[#FFF6DC] active:scale-[0.98] transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#F0AE3B] cursor-pointer"
               aria-expanded={mobileMenuOpen}
               aria-label={t(
                 "Toggle navigation menu",
@@ -127,36 +127,22 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu — clean essential links only */}
       {mobileMenuOpen && (
         <nav
           aria-label={t("Mobile Navigation", "ಮೊಬೈಲ್ ಸಂಚಾರ ಪಟ್ಟಿ")}
-          className="lg:hidden bg-amber-50 border-t border-amber-200 px-4 pt-3 pb-6 space-y-1.5 shadow-lg"
+          className="lg:hidden bg-[#FFFDF8] border-t border-[#E5D3A3] px-4 pt-3 pb-5 space-y-1 shadow-lg"
         >
           {siteData.navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-base font-semibold text-amber-900 hover:bg-amber-100 hover:text-amber-600 transition-colors duration-200 leading-relaxed"
+              className="flex items-center min-h-[44px] rounded-xl px-3.5 py-2.5 text-base font-semibold text-[#6A0D01] hover:bg-[#FFF6DC] hover:text-[#1C1C1C] transition-colors duration-200 leading-relaxed"
             >
               {t(item.label, item.labelKn)}
             </Link>
           ))}
-          <div className="pt-2 space-y-2.5">
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              className="flex items-center justify-center gap-2 w-full min-h-[44px] rounded-full border-2 border-amber-600 bg-white px-5 py-2.5 text-sm font-bold text-amber-900 hover:bg-amber-600 hover:text-white active:scale-[0.99] transition duration-200 cursor-pointer leading-snug"
-            >
-              <Languages className="w-4 h-4 shrink-0" />
-              <span>
-                {language === "en"
-                  ? "ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ (Kannada)"
-                  : "Switch to English"}
-              </span>
-            </button>
-          </div>
         </nav>
       )}
     </header>
