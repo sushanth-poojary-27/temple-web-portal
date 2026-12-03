@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Images,
-  Sparkles,
   X,
   ZoomIn,
   ZoomOut,
@@ -16,6 +15,7 @@ import type { FocusedGalleryData } from "@/types/gallery";
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHeader from "@/components/PageHeader";
 
 interface FocusedGalleryClientProps {
   data: FocusedGalleryData;
@@ -170,23 +170,38 @@ export default function FocusedGalleryClient({
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#FAF7F2] text-[#2B1810]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
       <Header />
 
+      <PageHeader
+        eyebrowEn={viewingBadgeEn}
+        eyebrowKn={viewingBadgeKn}
+        titleEn={data.title}
+        titleKn={data.titleKn}
+        subtitleEn={data.subtitle}
+        subtitleKn={data.subtitleKn}
+        badge={
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold text-white border border-[#F0AE3B]/70">
+            <Images className="w-3.5 h-3.5 text-[#F0AE3B]" />
+            <span>{t(photoCountLabelEn, photoCountLabelKn)}</span>
+          </span>
+        }
+      />
+
       {/* Sticky Contextual Return Bar */}
-      <div className="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-sm border-b border-[#C59B27]/50 py-3 px-4 sm:px-6 lg:px-8">
+      <div className="sticky top-0 z-30 bg-[#F5EED1]/95 backdrop-blur-sm border-b border-[#E5D3A3] py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <Link
             href={returnHref}
-            className="inline-flex items-center justify-center gap-2 min-h-[42px] rounded-full bg-[#7A1C1C] hover:bg-[#5E1414] px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold text-[#FFFDF7] border border-[#C59B27]/80 shadow-xs transition-colors"
+            className="btn-temple-pill bg-[#6A0D01] hover:bg-[#520a01] text-white border border-[#F0AE3B]/80 shadow-xs"
           >
-            <ArrowLeft className="w-4 h-4 text-[#F4D078] shrink-0" />
+            <ArrowLeft className="w-4 h-4 text-[#F0AE3B] shrink-0" />
             <span>{t(returnLabelEn, returnLabelKn)}</span>
           </Link>
 
           <Link
             href="/#gallery"
-            className="text-xs sm:text-sm font-semibold text-[#7A1C1C] hover:text-[#9A6B16] underline underline-offset-4 transition-colors"
+            className="text-xs sm:text-sm font-semibold text-[#6A0D01] hover:text-[#1C1C1C] underline underline-offset-4 transition-colors"
           >
             {t("View All Temple Gallery", "ಸಂಪೂರ್ಣ ಕ್ಷೇತ್ರದ ಚಿತ್ರಸಂಗ್ರಹ ವೀಕ್ಷಿಸಿ")}
           </Link>
@@ -195,31 +210,6 @@ export default function FocusedGalleryClient({
 
       <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* Focused Album Header Card */}
-          <div className="rounded-2xl bg-[#FDF8EE] border-2 border-[#C59B27]/60 p-5 sm:p-6 shadow-sm space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#F7F0E2] border border-[#C59B27]/80 px-3.5 py-1 text-xs font-extrabold text-[#7A1C1C] leading-snug">
-                <Sparkles className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
-                <span className="min-w-0 break-words">
-                  {t(viewingBadgeEn, viewingBadgeKn)}
-                </span>
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7A1C1C] px-3 py-1 text-xs font-bold text-[#FFFDF7] border border-[#C59B27]/60">
-                <Images className="w-3.5 h-3.5 text-[#F4D078]" />
-                <span>{t(photoCountLabelEn, photoCountLabelKn)}</span>
-              </span>
-            </div>
-
-            <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#7A1C1C] leading-snug break-words">
-                {t(data.title, data.titleKn)}
-              </h1>
-              <p className="text-sm sm:text-base text-[#4A2511]/90 leading-relaxed break-words">
-                {t(data.subtitle, data.subtitleKn)}
-              </p>
-            </div>
-          </div>
 
           {/* Focused Photo Grid (grouped by year when multiple year folders exist) */}
           {groups.length > 1 ? (
