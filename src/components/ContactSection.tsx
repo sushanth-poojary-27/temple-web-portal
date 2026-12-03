@@ -15,6 +15,7 @@ import {
 import { siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import SocialIcon from "@/components/SocialIcon";
+import SectionDividerBanner from "@/components/SectionDividerBanner";
 
 export default function ContactSection() {
   const { t } = useLanguage();
@@ -32,32 +33,25 @@ export default function ContactSection() {
 
   return (
     <section
-      id="contact"
-      className="scroll-mt-24 py-10 sm:py-14 md:py-18 bg-amber-50 text-[#2B1810]"
+      aria-label={t(
+        "Contact Us & Location",
+        "ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಸ್ಥಳ"
+      )}
+      className="bg-[#F5EED1] text-[#1C1C1C]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9">
-        {/* Compact Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/60">
-            <MapPin className="w-3.5 h-3.5 text-[#9A7214]" />
-            <span>{t("Visit the Sannidhana", "ಶ್ರೀ ಕ್ಷೇತ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ")}</span>
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#7A1C1C] leading-snug break-words">
-            {t(
-              "Location & Contact Details",
-              "ಶ್ರೀ ಕ್ಷೇತ್ರದ ವಿಳಾಸ ಮತ್ತು ಸಂಪರ್ಕ ವಿವರ"
-            )}
-          </h2>
-          <p className="text-xs sm:text-base text-[#4A2511]/90 leading-relaxed break-words">
-            {t(
-              `Plan your visit to ${siteData.trustName} or reach out to the trust office for seva and temple inquiries.`,
-              `${siteData.trustNameKn} ಕ್ಷೇತ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಲು ಹಾಗೂ ಸೇವಾ ವಿವರಗಳಿಗಾಗಿ ಟ್ರಸ್ಟ್ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.`
-            )}
-          </p>
-        </div>
+      <SectionDividerBanner
+        id="contact"
+        eyebrowEn="Visit the Sannidhana"
+        eyebrowKn="ಶ್ರೀ ಕ್ಷೇತ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ"
+        titleEn="Contact Us & Location"
+        titleKn="ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಸ್ಥಳ"
+        subtitleEn={`Plan your visit to ${siteData.trustName} or reach out to the trust office for seva and temple inquiries.`}
+        subtitleKn={`${siteData.trustNameKn} ಕ್ಷೇತ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಲು ಹಾಗೂ ಸೇವಾ ವಿವರಗಳಿಗಾಗಿ ಟ್ರಸ್ಟ್ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.`}
+      />
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Single Unified 2-Column Card */}
-        <div className="rounded-2xl border border-[#C59B27]/40 bg-[#FFFDF8] p-5 sm:p-7 lg:p-8 shadow-sm">
+        <div className="temple-card p-5 sm:p-7 lg:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left Column (lg:col-span-7): Contact, Hours & Social Buttons */}
             <div className="lg:col-span-7 min-w-0 space-y-4">
@@ -131,9 +125,9 @@ export default function ContactSection() {
                       "Call Temple Office at +91 98207 90032",
                       "ಟ್ರಸ್ಟ್ ಕಚೇರಿಗೆ ಕರೆ ಮಾಡಿ +91 98207 90032"
                     )}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] active:scale-[0.99] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FFFDF7] border border-[#C59B27]/75 shadow-xs transition"
+                    className="flex-1 sm:flex-initial btn-temple-maroon text-xs sm:text-sm px-4 py-2.5 border border-[#F0AE3B]/65"
                   >
-                    <Phone className="w-4 h-4 text-[#F4D078] shrink-0" />
+                    <Phone className="w-4 h-4 text-[#F0AE3B] shrink-0" />
                     <span className="whitespace-nowrap">
                       {t("Call +91 98207 90032", "ಕರೆ ಮಾಡಿ +91 98207 90032")}
                     </span>
@@ -235,16 +229,16 @@ export default function ContactSection() {
                   `Get Directions on Google Maps to ${siteData.trustName}`,
                   `${siteData.trustNameKn} ಗೂಗಲ್ ಮ್ಯಾಪ್ ಮಾರ್ಗಸೂಚಿ ಪಡೆಯಿರಿ`
                 )}
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] active:scale-[0.99] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FFFDF7] border border-[#C59B27]/75 shadow-sm transition text-center"
+                className="w-full btn-temple-maroon text-xs sm:text-sm px-4 py-2.5 border border-[#F0AE3B]/65 text-center"
               >
-                <Navigation className="w-4 h-4 text-[#F4D078] shrink-0" />
+                <Navigation className="w-4 h-4 text-[#F0AE3B] shrink-0" />
                 <span>
                   {t(
                     "Get Directions on Google Maps",
                     "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಮಾರ್ಗಸೂಚಿ ಪಡೆಯಿರಿ"
                   )}
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-[#F4D078] shrink-0" />
+                <ArrowUpRight className="w-4 h-4 text-[#F0AE3B] shrink-0" />
               </a>
             </div>
           </div>
