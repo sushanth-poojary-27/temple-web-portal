@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -17,6 +16,7 @@ import type { GalleryAlbumPageData } from "@/types/gallery";
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHeader from "@/components/PageHeader";
 
 interface GalleryAlbumGridClientProps {
   data: GalleryAlbumPageData;
@@ -142,44 +142,36 @@ export default function GalleryAlbumGridClient({
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#FAF7F2] text-[#2B1810]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
       <Header />
+
+      <PageHeader
+        backHref={`/gallery/${category.slug}`}
+        backLabelEn={category.title}
+        backLabelKn={category.titleKn}
+        eyebrowEn={category.subtitle}
+        eyebrowKn={category.subtitleKn}
+        titleEn={`${category.title} — ${album.title}`}
+        titleKn={`${category.titleKn} — ${album.titleKn}`}
+        badge={
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold text-white border border-[#F0AE3B]/70">
+            <Images className="w-3.5 h-3.5 text-[#F0AE3B]" />
+            <span>{t(photoCountLabelEn, photoCountLabelKn)}</span>
+          </span>
+        }
+        actions={
+          <Link
+            href="/"
+            className="btn-temple-pill bg-white/10 hover:bg-[#F0AE3B] text-white hover:text-[#1C1C1C] border border-[#F0AE3B]/75 shadow-xs"
+          >
+            <Home className="w-3.5 h-3.5 shrink-0" />
+            <span>{t("Home", "ಮುಖಪುಟ")}</span>
+          </Link>
+        }
+      />
 
       <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-          {/* Top Bar: 2-Button Escape Row (<- Category | Home) + Album Heading */}
-          <div className="rounded-2xl bg-[#FDF8EE] border border-[#C59B27]/55 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href={`/gallery/${category.slug}`}
-                className="inline-flex items-center gap-2 min-h-[42px] rounded-full bg-[#FAF7F2] border border-[#C59B27]/70 px-4 py-2 text-xs sm:text-sm font-bold text-[#7A1C1C] hover:bg-[#F2E9D8] hover:border-[#7A1C1C]/70 transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4 shrink-0" />
-                <span>{t(category.title, category.titleKn)}</span>
-              </Link>
-
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 min-h-[42px] rounded-full bg-[#FAF7F2] border border-[#C59B27]/70 px-4 py-2 text-xs sm:text-sm font-bold text-[#7A1C1C] hover:bg-[#F2E9D8] hover:border-[#7A1C1C]/70 transition-colors"
-              >
-                <Home className="w-4 h-4 shrink-0" />
-                <span>{t("Home", "ಮುಖಪುಟ")}</span>
-              </Link>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-              <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-[#7A1C1C] leading-snug">
-                {t(
-                  `${category.title} — ${album.title}`,
-                  `${category.titleKn} — ${album.titleKn}`
-                )}
-              </h1>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7A1C1C] px-3 py-1 text-xs font-bold text-[#FFFDF7] border border-[#C59B27]/60">
-                <Images className="w-3.5 h-3.5 text-[#F4D078]" />
-                <span>{t(photoCountLabelEn, photoCountLabelKn)}</span>
-              </span>
-            </div>
-          </div>
 
           {/* Responsive Photo Grid: 2 cols mobile, 3-4 cols desktop */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
