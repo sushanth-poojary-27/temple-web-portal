@@ -12,7 +12,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
-  BookOpen,
   CreditCard,
   Images,
   IndianRupee,
@@ -25,6 +24,7 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 import { siteData } from "@/data/siteData";
 import StructuredAddressFields, {
   formatStructuredAddress,
@@ -559,21 +559,22 @@ export default function EducationTrustDonationPage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAF7F2] text-[#2B1810] pt-5 sm:pt-8 pb-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto min-w-0 space-y-5">
-        {/* Top Bar: Back to Home Link, Test Mode Pill & Consistent Header Language Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <Link
-            href="/#donate"
-            className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-[#FFFDF8] px-4 py-2 text-xs sm:text-sm font-bold text-[#7A1C1C] border-2 border-[#C59B27]/75 shadow-xs hover:bg-[#7A1C1C] hover:text-[#FFFDF7] hover:border-[#7A1C1C] active:scale-[0.99] transition duration-200 leading-snug"
-          >
-            <span>{t("← Back to Home", "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}</span>
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 max-w-full">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F5EED1] text-[#1C1C1C] pb-24">
+      <PageHeader
+        backHref="/#donate"
+        backLabelEn="Back to Home"
+        backLabelKn="ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+        eyebrowEn={siteData.trustName}
+        eyebrowKn={siteData.trustNameKn}
+        titleEn="Education & General Trust Fund"
+        titleKn="ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಮಾನ್ಯ ಟ್ರಸ್ಟ್ ನಿಧಿ"
+        subtitleEn={`Support student scholarships, educational assistance, Annadana, and temple preservation initiatives at ${siteData.shortName}.`}
+        subtitleKn={`${siteData.shortNameKn} ಕ್ಷೇತ್ರದ ವತಿಯಿಂದ ನೀಡಲಾಗುವ ವಿದ್ಯಾರ್ಥಿ ವೇತನ, ಶೈಕ್ಷಣಿಕ ನೆರವು, ನಿತ್ಯ ಅನ್ನದಾನ ಹಾಗೂ ದೇವಸ್ಥಾನದ ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಗಳಿಗೆ ದೇಣಿಗೆ ನೀಡಿ.`}
+        actions={
+          <>
             {IS_TEST_MODE && (
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/80 leading-snug break-words">
-                <Sparkles className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#F0AE3B] border border-[#F0AE3B]/60 leading-snug break-words">
+                <Sparkles className="w-3.5 h-3.5 text-[#F0AE3B] shrink-0" />
                 <span className="min-w-0 break-words">
                   {t(siteData.demoDisclaimer, siteData.demoDisclaimerKn)}
                 </span>
@@ -587,43 +588,23 @@ export default function EducationTrustDonationPage() {
                 "Switch language to Kannada",
                 "ಭಾಷೆಯನ್ನು ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಾಯಿಸಿ"
               )}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full border-2 border-amber-600 bg-amber-100/80 px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-600 hover:text-white hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer shrink-0 leading-snug"
+              className="btn-temple-pill bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] font-bold shadow-xs shrink-0"
             >
               <Languages className="w-3.5 h-3.5 shrink-0" />
               <span>{language === "en" ? "ಕನ್ನಡ" : "English"}</span>
             </button>
-          </div>
-        </div>
+          </>
+        }
+      />
 
-        {/* Compact Sacred Maroon & Gold Page Header */}
-        <div className="rounded-2xl bg-[#7A1C1C] text-[#FFFDF7] py-5 px-6 border-2 border-[#C59B27] shadow-md space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F4D078] leading-relaxed max-w-full">
-            <BookOpen className="w-3.5 h-3.5 shrink-0" />
-            <span className="min-w-0 break-words">
-              {t(siteData.trustName, siteData.trustNameKn)}
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#FFFDF7] leading-snug break-words">
-            {t(
-              "Education & General Trust Fund",
-              "ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಮಾನ್ಯ ಟ್ರಸ್ಟ್ ನಿಧಿ"
-            )}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#FAF7F2]/90 leading-relaxed break-words">
-            {t(
-              `Support student scholarships, educational assistance, Annadana, and temple preservation initiatives at ${siteData.shortName}.`,
-              `${siteData.shortNameKn} ಕ್ಷೇತ್ರದ ವತಿಯಿಂದ ನೀಡಲಾಗುವ ವಿದ್ಯಾರ್ಥಿ ವೇತನ, ಶೈಕ್ಷಣಿಕ ನೆರವು, ನಿತ್ಯ ಅನ್ನದಾನ ಹಾಗೂ ದೇವಸ್ಥಾನದ ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಗಳಿಗೆ ದೇಣಿಗೆ ನೀಡಿ.`
-            )}
-          </p>
-        </div>
-
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 min-w-0 space-y-5">
         {/* Top Impact Gallery Link Pill */}
         <div className="flex justify-center sm:justify-start">
           <Link
             href="/gallery?category=education-trust&from=education-trust"
-            className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-[44px] rounded-full bg-[#FDF8EE] hover:bg-[#7A1C1C] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#7A1C1C] hover:text-[#FFFDF7] border-2 border-[#C59B27] hover:border-[#7A1C1C] shadow-xs transition-colors"
+            className="btn-temple-pill w-full sm:w-auto min-h-[44px] bg-[#FFFDF8] hover:bg-[#6A0D01] text-[#6A0D01] hover:text-white border-2 border-[#F0AE3B] hover:border-[#6A0D01] shadow-xs"
           >
-            <Images className="w-4 h-4 text-[#9A7214] group-hover:text-[#F4D078] shrink-0 transition-colors" />
+            <Images className="w-4 h-4 shrink-0" />
             <span>
               {t(
                 "See Past Scholarship & Trust Impact →",
@@ -634,7 +615,7 @@ export default function EducationTrustDonationPage() {
         </div>
 
         {/* Donation Form Card (or Instant Full-Card Receipt Generation State) */}
-        <div className="min-w-0 rounded-2xl bg-[#FFFDF8] p-5 sm:p-7 md:p-8 border-2 border-[#C59B27]/60 shadow-md">
+        <div className="min-w-0 temple-card p-5 sm:p-7 md:p-8">
           {isGeneratingReceipt ? (
             <div
               role="status"
