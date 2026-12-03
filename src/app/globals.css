@@ -1,19 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  /* Task 2: Saffron / Amber Temple Theme Palette */
-  --background: #fffbeb; /* amber-50: warm ivory temple background */
-  --foreground: #78350f; /* amber-900: deep traditional text & heading tone */
-  --temple-primary: #d97706; /* amber-600: primary saffron/amber accent */
-  --temple-deep: #78350f; /* amber-900: deep header/footer & border accent */
-  --temple-surface: #fffbeb; /* amber-50: soft warm surface */
-  --temple-card: #ffffff;
-  --temple-muted: #92400e; /* amber-800: secondary text */
-  --temple-border: #fde68a; /* amber-200: subtle dividers */
+  /* Sacred Sandalwood & Kumkuma Temple Palette */
+  --background: #f5eed1; /* Sandalwood Parchment canvas */
+  --foreground: #1c1c1c; /* Crisp high-contrast Charcoal ink */
+  --temple-primary: #f0ae3b; /* Turmeric Gold primary accent */
+  --temple-deep: #6a0d01; /* Kumkuma Maroon deep accent */
+  --temple-surface: #f5eed1; /* Parchment surface */
+  --temple-card: #fffdf8; /* Warm Ivory card */
+  --temple-muted: #5c3a21; /* Rich Sandalwood Brown muted text */
+  --temple-border: #e5d3a3; /* Warm gold-beige border */
 }
 
-
- inline {
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-temple-primary: var(--temple-primary);
@@ -24,6 +23,28 @@
   --color-temple-border: var(--temple-border);
   --font-sans: var(--font-geist-sans), var(--font-kannada);
   --font-mono: var(--font-geist-mono);
+}
+
+@layer components {
+  .temple-card {
+    @apply bg-[#FFFDF8] border border-[#E5D3A3] rounded-2xl shadow-[0_8px_24px_-8px_rgba(106,13,1,0.10)];
+  }
+
+  .btn-temple-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] font-bold rounded-xl min-h-[48px] px-6 shadow-sm active:scale-[0.98] transition-all cursor-pointer;
+  }
+
+  .btn-temple-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#FFFDF8] hover:bg-[#FFF6DC] text-[#6A0D01] border-[1.5px] border-[#6A0D01] font-semibold rounded-xl min-h-[46px] px-5 active:scale-[0.98] transition-all cursor-pointer;
+  }
+
+  .btn-temple-maroon {
+    @apply inline-flex items-center justify-center gap-2 bg-[#6A0D01] hover:bg-[#520a01] text-white font-semibold rounded-xl min-h-[46px] px-5 shadow-sm active:scale-[0.98] transition-all cursor-pointer;
+  }
+
+  .btn-temple-pill {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full min-h-[38px] px-4 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-all cursor-pointer;
+  }
 }
 
 html,
@@ -66,4 +87,98 @@ html[lang="kn"] .font-serif {
   display: flex;
   width: max-content;
   animation: temple-marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-temple-marquee {
+    animation: none;
+  }
+}
+
+@keyframes temple-hero-breath {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes temple-ember-pulse {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes temple-bell-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes temple-petal-drift {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.42);
+  }
+  25% {
+    transform: translate3d(calc(var(--petal-sway, 16px) * 0.7), 85px, 0)
+      rotate(90deg);
+    opacity: var(--petal-opacity, 0.42);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 16px), 175px, 0) rotate(180deg);
+    opacity: var(--petal-opacity, 0.42);
+  }
+  75% {
+    transform: translate3d(calc(var(--petal-sway, 16px) * 0.3), 265px, 0)
+      rotate(270deg);
+    opacity: var(--petal-opacity, 0.38);
+  }
+  92% {
+    opacity: var(--petal-opacity, 0.3);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 16px) * -0.5), 350px, 0)
+      rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-temple-hero-breath {
+    animation: temple-hero-breath 22s ease-in-out alternate infinite;
+    will-change: transform;
+  }
+
+  .animate-temple-ember {
+    animation: temple-ember-pulse 5.2s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  .animate-temple-bell {
+    transform-origin: top center;
+    animation: temple-bell-sway 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-temple-petal {
+    animation-name: temple-petal-drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
 }
