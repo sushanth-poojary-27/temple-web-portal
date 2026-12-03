@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${notoSansKannada.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-amber-50 text-amber-900 overflow-x-clip">
+      <body className="min-h-full flex flex-col bg-[#F5EED1] text-[#1C1C1C] overflow-x-clip">
         <LanguageProvider>
           {children}
           <FloatingLanguageSwitcher />
