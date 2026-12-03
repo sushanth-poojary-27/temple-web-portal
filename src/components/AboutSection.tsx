@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
-  Landmark,
   MessageCircle,
   Phone,
   ShieldCheck,
@@ -21,6 +20,7 @@ import {
 import { siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import CommitteeMemberCard from "@/components/CommitteeMemberCard";
+import SectionDividerBanner from "@/components/SectionDividerBanner";
 
 interface AboutSectionProps {
   leaders: ResolvedCommitteeMember[];
@@ -32,16 +32,30 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
 
   return (
     <section
-      id="about"
-      className="scroll-mt-24 py-8 sm:py-12 md:py-18 bg-amber-50 text-amber-900"
+      aria-label={t(
+        "About the Temple, Trust & Managing Committee",
+        "ಶ್ರೀ ಕ್ಷೇತ್ರ, ಟ್ರಸ್ಟ್ ಮತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿ"
+      )}
+      className="bg-[#F5EED1] text-[#1C1C1C]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 md:space-y-16">
+      {/* Full-Width Maroon Section Divider 1: About Temple & Trust */}
+      <SectionDividerBanner
+        id="about"
+        eyebrowEn="ABOUT THE TEMPLE & TRUST"
+        eyebrowKn="ಶ್ರೀ ಕ್ಷೇತ್ರ ಮತ್ತು ಟ್ರಸ್ಟ್ ಪರಿಚಯ"
+        titleEn="About Temple & Trust"
+        titleKn="ಕ್ಷೇತ್ರ ಪರಿಚಯ ಮತ್ತು ಟ್ರಸ್ಟ್"
+        subtitleEn={siteData.trustProfile.legalName}
+        subtitleKn={siteData.trustProfile.legalNameKn}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14">
         {/* Part 1: Compact Temple & Trust Summary Card + Expandable Details */}
-        <div className="rounded-3xl bg-[#FDF8EE] border-2 border-[#C59B27]/55 p-4 sm:p-6 md:p-8 shadow-sm">
+        <div className="temple-card p-4 sm:p-6 md:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center">
             {/* Left / Top: 4:3 Landscape Photo (Zero Grey Letterboxing) + Subtle Caption */}
             <div className="lg:col-span-5 min-w-0 space-y-2">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-[#C59B27]/60 bg-[#EFE6D4] shadow-sm">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-[#E5D3A3] bg-[#EFE6D4] shadow-sm">
                 <Image
                   src="/assets/website-assets/first-temple-2008.png"
                   alt={t(
@@ -53,7 +67,7 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-              <p className="text-[11px] sm:text-xs font-semibold text-[#7A1C1C]/90 text-center tracking-wide">
+              <p className="text-[11px] sm:text-xs font-semibold text-[#6A0D01]/90 text-center tracking-wide">
                 {t(
                   "Original Sannidhana (2007) • Regd. Trust 2008",
                   "ಮೂಲ ಸನ್ನಿಧಾನ (2007) • ನೋಂದಾಯಿತ ಟ್ರಸ್ಟ್ 2008"
@@ -63,23 +77,13 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
 
             {/* Right / Bottom: Concise Scannable Summary + 2-Box Strip + Toggle Button */}
             <div className="lg:col-span-7 min-w-0 space-y-3.5 sm:space-y-4">
-              <div className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/60">
-                <Landmark className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
-                <span className="min-w-0 break-words">
-                  {t(
-                    "ABOUT THE TEMPLE & TRUST",
-                    "ಶ್ರೀ ಕ್ಷೇತ್ರ ಮತ್ತು ಟ್ರಸ್ಟ್ ಪರಿಚಯ"
-                  )}
-                </span>
-              </div>
-
               <div className="space-y-1.5">
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#7A1C1C] leading-snug break-words">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#6A0D01] leading-snug break-words">
                   {t(
                     siteData.trustProfile.legalName,
                     siteData.trustProfile.legalNameKn
                   )}
-                </h2>
+                </h3>
 
                 <p className="text-xs sm:text-sm md:text-base text-[#4A2511]/90 font-medium leading-relaxed break-words">
                   {t(
@@ -91,7 +95,10 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
 
               {/* Compact 2-Box Essential Strip (1-col Mobile / 2-col Desktop for Call & WhatsApp buttons) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
-                <div className="min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1 flex flex-col justify-center">
+                <div
+                  id="timings"
+                  className="scroll-mt-28 min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1 flex flex-col justify-center"
+                >
                   <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#9A7214]">
                     <Clock className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">
@@ -155,14 +162,14 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                 </div>
               </div>
 
-              {/* Interactive Maroon/Gold Toggle Button */}
+              {/* Interactive Maroon Toggle Button */}
               <div className="pt-1">
                 <button
                   type="button"
                   onClick={() => setIsExpanded((prev) => !prev)}
                   aria-expanded={isExpanded}
                   aria-controls="about-heritage-details"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full bg-[#7A1C1C] hover:bg-[#5E1414] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FFFDF7] border-2 border-[#C59B27]/80 shadow-sm transition-colors cursor-pointer"
+                  className="btn-temple-maroon w-full sm:w-auto text-xs sm:text-sm border border-[#F0AE3B]/75"
                 >
                   <span>
                     {isExpanded
@@ -274,52 +281,40 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
           </div>
         </div>
 
-        {/* Part 2: Compact 4-Card Homepage #committee Preview */}
-        <div id="committee" className="scroll-mt-24 space-y-6 sm:space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/65">
-              <Users className="w-3.5 h-3.5 text-[#9A7214]" />
-              <span>
-                {t(
-                  "TRUST MANAGEMENT & CLERGY",
-                  "ಆಡಳಿತ ಮಂಡಳಿ ಮತ್ತು ಅರ್ಚಕ ವೃಂದ"
-                )}
-              </span>
+      </div>
+
+      {/* Full-Width Maroon Section Divider 2: Managing Committee */}
+      <SectionDividerBanner
+        id="committee"
+        eyebrowEn="TRUST MANAGEMENT & CLERGY"
+        eyebrowKn="ಆಡಳಿತ ಮಂಡಳಿ ಮತ್ತು ಅರ್ಚಕ ವೃಂದ"
+        titleEn="Managing Committee & Temple Priests"
+        titleKn="ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿ ಮತ್ತು ಪ್ರಧಾನ ಅರ್ಚಕರು"
+        subtitleEn={COMMITTEE_TERM_META.termShort}
+        subtitleKn={COMMITTEE_TERM_META.termShortKn}
+      />
+
+      {/* Part 2: Compact 4-Card Homepage Committee Preview */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14 space-y-7">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {leaders.map((member) => (
+            <CommitteeMemberCard key={member.id} member={member} />
+          ))}
+        </div>
+
+        <div className="text-center pt-1">
+          <Link
+            href="/committee"
+            className="btn-temple-maroon text-sm sm:text-base border border-[#F0AE3B]/75"
+          >
+            <span>
+              {t(
+                "View Full Committee (23 Members)",
+                "ಸಂಪೂರ್ಣ ಸಮಿತಿ ವೀಕ್ಷಿಸಿ (23 ಸದಸ್ಯರು)"
+              )}
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#7A1C1C] leading-snug break-words">
-              {t(
-                "Managing Committee & Temple Priests",
-                "ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿ ಮತ್ತು ಪ್ರಧಾನ ಅರ್ಚಕರು"
-              )}
-            </h3>
-            <p className="text-xs sm:text-base font-medium text-[#4A2511]/90 leading-relaxed break-words">
-              {t(
-                COMMITTEE_TERM_META.termShort,
-                COMMITTEE_TERM_META.termShortKn
-              )}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-            {leaders.map((member) => (
-              <CommitteeMemberCard key={member.id} member={member} />
-            ))}
-          </div>
-
-          <div className="text-center pt-1">
-            <Link
-              href="/committee"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#7A1C1C] hover:bg-[#5E1414] px-6 py-2.5 text-sm sm:text-base font-bold text-[#FFFDF7] border-2 border-[#C59B27]/80 shadow-sm transition-colors"
-            >
-              <span>
-                {t(
-                  "View Full Committee (23 Members)",
-                  "ಸಂಪೂರ್ಣ ಸಮಿತಿ ವೀಕ್ಷಿಸಿ (23 ಸದಸ್ಯರು)"
-                )}
-              </span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
-          </div>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </Link>
         </div>
       </div>
     </section>
