@@ -7,8 +7,8 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import PageHeader from "@/components/PageHeader";
 import {
   AlertCircle,
   Calendar,
@@ -684,21 +684,22 @@ export default function SevaBookingPage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAF7F2] text-[#2B1810] pt-4 sm:pt-7 pb-24 px-3.5 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto min-w-0 space-y-5">
-        {/* Top Bar: Back to Home + Synced Language Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <Link
-            href="/#donate"
-            className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-[#FFFDF8] px-4 py-2 text-xs sm:text-sm font-bold text-[#7A1C1C] border-2 border-[#C59B27]/75 shadow-xs hover:bg-[#7A1C1C] hover:text-[#FFFDF7] hover:border-[#7A1C1C] active:scale-[0.99] transition duration-200 leading-snug"
-          >
-            <span>{t("← Back to Home", "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}</span>
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 max-w-full">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F5EED1] text-[#1C1C1C] pb-24">
+      <PageHeader
+        backHref="/#donate"
+        backLabelEn="Back to Home"
+        backLabelKn="ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+        eyebrowEn="SHREE DURGAPARAMESHWARI SANNIDHANA (REGD.), ULLUR"
+        eyebrowKn="ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ (ರಿ.), ಉಳ್ಳೂರು"
+        titleEn="Online Seva Booking"
+        titleKn="ಆನ್‌ಲೈನ್ ಪೂಜಾ ಸೇವಾ ನೋಂದಣಿ"
+        subtitleEn="Choose your Seva, add family Sankalpa names, and get an instant digital receipt."
+        subtitleKn="ನಿಮ್ಮ ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಕುಟುಂಬದ ಸಂಕಲ್ಪ ಹೆಸರುಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ರಸೀದಿಯನ್ನು ಪಡೆಯಿರಿ."
+        actions={
+          <>
             {IS_TEST_MODE && (
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/80 leading-snug break-words">
-                <Sparkles className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#F0AE3B] border border-[#F0AE3B]/60 leading-snug break-words">
+                <Sparkles className="w-3.5 h-3.5 text-[#F0AE3B] shrink-0" />
                 <span className="min-w-0 break-words">
                   {t(siteData.demoDisclaimer, siteData.demoDisclaimerKn)}
                 </span>
@@ -712,38 +713,18 @@ export default function SevaBookingPage() {
                 "Switch language to Kannada",
                 "ಭಾಷೆಯನ್ನು ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಾಯಿಸಿ"
               )}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full border-2 border-amber-600 bg-amber-100/80 px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-600 hover:text-white hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer shrink-0 leading-snug"
+              className="btn-temple-pill bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] font-bold shadow-xs shrink-0"
             >
               <Languages className="w-3.5 h-3.5 shrink-0" />
               <span>{language === "en" ? "ಕನ್ನಡ" : "English"}</span>
             </button>
-          </div>
-        </div>
+          </>
+        }
+      />
 
-        {/* Compact Sacred Maroon & Gold Header */}
-        <header className="rounded-2xl bg-[#7A1C1C] text-[#FFFDF7] py-5 px-5 sm:px-6 border-2 border-[#C59B27] shadow-md space-y-1.5">
-          <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#F4D078] leading-relaxed max-w-full">
-            <Flame className="w-3.5 h-3.5 shrink-0" />
-            <span className="min-w-0 break-words">
-              {t(
-                "SHREE DURGAPARAMESHWARI SANNIDHANA (REGD.), ULLUR",
-                "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ (ರಿ.), ಉಳ್ಳೂರು"
-              )}
-            </span>
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#FFFDF7] leading-snug break-words">
-            {t("Online Seva Booking", "ಆನ್‌ಲೈನ್ ಪೂಜಾ ಸೇವಾ ನೋಂದಣಿ")}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#FAF7F2]/90 leading-relaxed break-words">
-            {t(
-              "Choose your Seva, add family Sankalpa names, and get an instant digital receipt.",
-              "ನಿಮ್ಮ ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಕುಟುಂಬದ ಸಂಕಲ್ಪ ಹೆಸರುಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ರಸೀದಿಯನ್ನು ಪಡೆಯಿರಿ."
-            )}
-          </p>
-        </header>
-
+      <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 min-w-0 space-y-5">
         {/* Main 3-Step Family Sankalpa Booking Card */}
-        <div className="min-w-0 bg-[#FFFDF8] border border-[#C59B27]/50 rounded-2xl shadow-md p-4 sm:p-6 md:p-8">
+        <div className="min-w-0 temple-card p-4 sm:p-6 md:p-8">
           {isGeneratingReceipt ? (
             <div
               role="status"
