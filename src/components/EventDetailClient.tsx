@@ -4,18 +4,16 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  Calendar,
   Clock,
   HeartHandshake,
   Images,
   Info,
-  Sparkles,
 } from "lucide-react";
 import type { EventItem } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHeader from "@/components/PageHeader";
 import SocialIcon from "@/components/SocialIcon";
 
 interface TimeLeft {
@@ -69,26 +67,27 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
   const countdown = getTimeLeft(event.isoDate, nowMs);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-amber-50 text-amber-900">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
       <Header />
 
-      <main className="flex-1 min-w-0 max-w-full py-8 sm:py-12 md:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-          {/* Top Back Link */}
-          <div>
-            <Link
-              href="/#festivals"
-              className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-white border border-amber-300 px-4 py-2 text-sm font-semibold text-amber-900 shadow-sm hover:border-amber-600 hover:bg-amber-100 transition-colors duration-200"
-            >
-              <ArrowLeft className="w-4 h-4 text-amber-700 shrink-0" />
-              <span>{t("Back to Festivals", "ಉತ್ಸವಗಳಿಗೆ ಹಿಂತಿರುಗಿ")}</span>
-            </Link>
-          </div>
+      <PageHeader
+        backHref="/#festivals"
+        backLabelEn="Back to Festivals"
+        backLabelKn="ಉತ್ಸವಗಳಿಗೆ ಹಿಂತಿರುಗಿ"
+        eyebrowEn={event.badge}
+        eyebrowKn={event.badgeKn}
+        titleEn={event.title}
+        titleKn={event.titleKn}
+        subtitleEn={event.dateLabel}
+        subtitleKn={event.dateLabelKn}
+      />
 
+      <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           {/* Main Event Detail Card */}
-          <article className="rounded-3xl bg-white border border-amber-200 shadow-sm overflow-hidden p-5 sm:p-8 md:p-10 space-y-8">
+          <article className="temple-card overflow-hidden p-5 sm:p-8 md:p-10 space-y-8">
             {/* Full 4:3 Invitation Banner */}
-            <div className="relative aspect-[4/3] w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-amber-300 bg-amber-100">
+            <div className="relative aspect-[4/3] w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-[#E5D3A3] bg-[#FFF6DC]">
               <Image
                 src={event.image}
                 alt={t(event.title, event.titleKn)}
@@ -97,25 +96,6 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
                 sizes="(max-width: 768px) 100vw, 672px"
                 className="object-cover object-center"
               />
-            </div>
-
-            {/* Title, Badge & Date Header */}
-            <div className="text-center max-w-2xl mx-auto space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-800 border border-amber-200">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span>{t(event.badge, event.badgeKn)}</span>
-              </span>
-
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-900 leading-relaxed sm:leading-snug break-words">
-                {t(event.title, event.titleKn)}
-              </h1>
-
-              <p className="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-bold text-amber-700 leading-relaxed">
-                <Calendar className="w-4 h-4 text-amber-600 shrink-0" />
-                <span className="break-words">
-                  {t(event.dateLabel, event.dateLabelKn)}
-                </span>
-              </p>
             </div>
 
             {/* Live Automatic IST Countdown Timer */}
