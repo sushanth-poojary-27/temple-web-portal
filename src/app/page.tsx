@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import QuickAccessStrip from "@/components/QuickAccessStrip";
 import AboutSection from "@/components/AboutSection";
 import EventsSection from "@/components/EventsSection";
 import GallerySection from "@/components/GallerySection";
@@ -14,7 +15,7 @@ export default function Home() {
   const homepageLeaders = getHomepageCommitteePreview();
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-amber-50 text-amber-900">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
       {/* Sticky Navigation Header */}
       <Header />
 
@@ -22,6 +23,9 @@ export default function Home() {
       <main className="flex-1 min-w-0 max-w-full">
         {/* Hero Banner Section */}
         <Hero />
+
+        {/* Anchored 6-Icon Temple Quick-Access Strip */}
+        <QuickAccessStrip />
 
         {/* Task 5: About, Temple History & Managing Committee Section */}
         <AboutSection leaders={homepageLeaders} />
