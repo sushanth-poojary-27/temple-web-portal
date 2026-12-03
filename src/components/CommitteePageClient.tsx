@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft, CalendarCheck2, Users } from "lucide-react";
 import {
   COMMITTEE_TERM_META,
   type ResolvedCommitteeSection,
@@ -9,6 +7,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHeader from "@/components/PageHeader";
 import CommitteeMemberCard from "@/components/CommitteeMemberCard";
 
 interface CommitteePageClientProps {
@@ -21,51 +20,23 @@ export default function CommitteePageClient({
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#FAF7F2] text-[#2B1810]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
       <Header />
 
-      <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-14">
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-          {/* Top Bar: Single Back to Home Button */}
-          <div>
-            <Link
-              href="/#committee"
-              className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-[#FDF8EE] border border-[#C59B27]/75 px-4 py-2 text-xs sm:text-sm font-bold text-[#7A1C1C] shadow-sm hover:bg-[#F2E9D8] hover:border-[#7A1C1C]/75 transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4 shrink-0" />
-              <span>{t("Back to Home", "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}</span>
-            </Link>
-          </div>
+      <PageHeader
+        backHref="/#committee"
+        backLabelEn="Back to Home"
+        backLabelKn="ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+        eyebrowEn="TRUST MANAGEMENT & CLERGY"
+        eyebrowKn="ಆಡಳಿತ ಮಂಡಳಿ ಮತ್ತು ಅರ್ಚಕ ವೃಂದ"
+        titleEn="Managing Committee & Temple Priests"
+        titleKn="ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿ ಮತ್ತು ಪ್ರಧಾನ ಅರ್ಚಕರು"
+        subtitleEn={COMMITTEE_TERM_META.termFullBadge}
+        subtitleKn={COMMITTEE_TERM_META.termFullBadgeKn}
+      />
 
-          {/* Page Header & Official 2026–2028 Term Badge */}
-          <div className="rounded-3xl bg-[#FDF8EE] border-2 border-[#C59B27]/60 p-5 sm:p-8 text-center shadow-sm space-y-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F0E2] border border-[#C59B27]/70 px-3.5 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#7A1C1C]">
-              <Users className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
-              <span>
-                {t(
-                  "TRUST MANAGEMENT & CLERGY",
-                  "ಆಡಳಿತ ಮಂಡಳಿ ಮತ್ತು ಅರ್ಚಕ ವೃಂದ"
-                )}
-              </span>
-            </span>
-
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#7A1C1C] leading-snug break-words">
-              {t(
-                "Managing Committee & Temple Priests",
-                "ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿ ಮತ್ತು ಪ್ರಧಾನ ಅರ್ಚಕರು"
-              )}
-            </h1>
-
-            <div className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#7A1C1C] text-[#FFFDF7] border border-[#C59B27]/80 px-4 py-2 text-xs sm:text-sm font-semibold leading-relaxed max-w-full">
-              <CalendarCheck2 className="w-4 h-4 text-[#F4D078] shrink-0" />
-              <span className="break-words">
-                {t(
-                  COMMITTEE_TERM_META.termFullBadge,
-                  COMMITTEE_TERM_META.termFullBadgeKn
-                )}
-              </span>
-            </div>
-          </div>
+      <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
 
           {/* 4 Directly Visible Subsections on Scroll */}
           <div className="space-y-10 sm:space-y-12">
