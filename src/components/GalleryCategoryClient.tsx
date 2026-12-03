@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Images } from "lucide-react";
+import { ArrowRight, Images } from "lucide-react";
 import type { GalleryCategoryDetail } from "@/types/gallery";
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHeader from "@/components/PageHeader";
 
 interface GalleryCategoryClientProps {
   category: GalleryCategoryDetail;
@@ -17,31 +18,23 @@ export default function GalleryCategoryClient({
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#FAF7F2] text-[#2B1810]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
       <Header />
 
-      <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-14">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-          {/* Top Navigation: Direct Back to Home (#gallery) */}
-          <div>
-            <Link
-              href="/#gallery"
-              className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-[#FDF8EE] border border-[#C59B27]/70 px-4 py-2 text-sm font-bold text-[#7A1C1C] shadow-sm hover:bg-[#F2E9D8] hover:border-[#7A1C1C]/70 transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4 shrink-0" />
-              <span>{t("Back to Home", "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}</span>
-            </Link>
-          </div>
+      <PageHeader
+        backHref="/#gallery"
+        backLabelEn="Back to Home"
+        backLabelKn="ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+        eyebrowEn="TEMPLE PHOTO ARCHIVE"
+        eyebrowKn="ಶ್ರೀ ಕ್ಷೇತ್ರದ ಚಿತ್ರ ಸಂಗ್ರಹ"
+        titleEn={category.title}
+        titleKn={category.titleKn}
+        subtitleEn={category.description}
+        subtitleKn={category.descriptionKn}
+      />
 
-          {/* Category Title & 1-line Description */}
-          <div className="space-y-1.5 border-b border-[#C59B27]/40 pb-5">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#7A1C1C] leading-snug">
-              {t(category.title, category.titleKn)}
-            </h1>
-            <p className="text-sm sm:text-base text-[#4A2511]/90 leading-relaxed">
-              {t(category.description, category.descriptionKn)}
-            </p>
-          </div>
+      <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
 
           {/* Sub-Album Clickable Cards (Year or Sub-Section) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
