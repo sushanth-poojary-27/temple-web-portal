@@ -6,11 +6,11 @@ import {
   BookOpen,
   CheckCircle2,
   Flame,
-  HeartHandshake,
   ShieldCheck,
 } from "lucide-react";
 import { sevaList, siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
+import SectionDividerBanner from "@/components/SectionDividerBanner";
 
 export default function DonationSection() {
   const { t } = useLanguage();
@@ -19,43 +19,34 @@ export default function DonationSection() {
 
   return (
     <section
-      id="donate"
-      className="scroll-mt-24 py-12 md:py-18 bg-[#FAF7F2] border-y border-[#C59B27]/40 text-[#2B1810]"
+      aria-label={t(
+        "Seva Booking & Temple Donations",
+        "ಆನ್‌ಲೈನ್ ಸೇವಾ ನೋಂದಣಿ ಮತ್ತು ದೇಣಿಗೆ ಸಮರ್ಪಣೆ"
+      )}
+      className="bg-[#F5EED1] border-y border-[#E5D3A3] text-[#1C1C1C]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-        {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F0E2] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#7A1C1C] border border-[#C59B27]/65">
-            <HeartHandshake className="w-3.5 h-3.5 text-[#9A7214]" />
-            <span>
-              {t("SACRED OFFERINGS & SUPPORT", "ಸೇವಾ ಕೈಂಕರ್ಯ ಮತ್ತು ದೇಣಿಗೆ")}
-            </span>
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#7A1C1C] leading-snug break-words">
-            {t(
-              "Seva Booking & Temple Donations",
-              "ಆನ್‌ಲೈನ್ ಸೇವಾ ನೋಂದಣಿ ಮತ್ತು ದೇಣಿಗೆ ಸಮರ್ಪಣೆ"
-            )}
-          </h2>
-          <p className="text-sm sm:text-base text-[#4A2511]/90 leading-relaxed break-words">
-            {t(
-              `Offer sacred Sevas to Goddess Durgaparameshwari or support student education and Annadana at ${siteData.shortName}.`,
-              `${siteData.shortNameKn} ಕ್ಷೇತ್ರದಲ್ಲಿ ಶ್ರೀ ದೇವಿಗೆ ಪೂಜಾ ಸೇವೆ ಸಲ್ಲಿಸಿ ಅಥವಾ ವಿದ್ಯಾನಿಧಿ ಮತ್ತು ಅನ್ನದಾನ ಸೇವೆಗೆ ಕೈಜೋಡಿಸಿ.`
-            )}
-          </p>
-        </div>
+      <SectionDividerBanner
+        id="donate"
+        eyebrowEn="SACRED OFFERINGS & SUPPORT"
+        eyebrowKn="ಸೇವಾ ಕೈಂಕರ್ಯ ಮತ್ತು ದೇಣಿಗೆ"
+        titleEn="Seva Booking & Temple Donations"
+        titleKn="ಆನ್‌ಲೈನ್ ಸೇವಾ ನೋಂದಣಿ ಮತ್ತು ದೇಣಿಗೆ ಸಮರ್ಪಣೆ"
+        subtitleEn={`Offer sacred Sevas to Goddess Durgaparameshwari or support student education and Annadana at ${siteData.shortName}.`}
+        subtitleKn={`${siteData.shortNameKn} ಕ್ಷೇತ್ರದಲ್ಲಿ ಶ್ರೀ ದೇವಿಗೆ ಪೂಜಾ ಸೇವೆ ಸಲ್ಲಿಸಿ ಅಥವಾ ವಿದ್ಯಾನಿಧಿ ಮತ್ತು ಅನ್ನದಾನ ಸೇವೆಗೆ ಕೈಜೋಡಿಸಿ.`}
+      />
 
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-8 sm:space-y-10">
         {/* 2-Column High-Impact Sacred Action Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
           {/* Card 1: Book a Seva -> /donate/seva */}
           <article
             id="seva-form"
-            className="scroll-mt-24 rounded-2xl bg-[#FFFDF8] border-2 border-[#C59B27]/60 shadow-md hover:shadow-xl hover:border-[#7A1C1C]/75 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+            className="scroll-mt-24 temple-card hover:shadow-xl hover:border-[#6A0D01]/70 transition-all duration-300 overflow-hidden flex flex-col justify-between"
           >
             <div>
               {/* Maroon & Gold Ritual Header Strip */}
-              <div className="bg-[#7A1C1C] border-b-2 border-[#C59B27] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F4D078]">
+              <div className="bg-[#6A0D01] border-b-2 border-[#F0AE3B] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F0AE3B]">
                   <Flame className="w-4 h-4 shrink-0" />
                   <span>
                     {t(
@@ -64,7 +55,7 @@ export default function DonationSection() {
                     )}
                   </span>
                 </span>
-                <span className="rounded-full bg-[#FFFDF8]/15 border border-[#C59B27]/70 px-2.5 py-0.5 text-[11px] font-bold text-[#FFFDF7] whitespace-nowrap">
+                <span className="rounded-full bg-[#FFFDF8]/15 border border-[#F0AE3B]/70 px-2.5 py-0.5 text-[11px] font-bold text-[#FFFDF8] whitespace-nowrap">
                   {t(
                     `From ₹${minSevaPrice}`,
                     `₹${minSevaPrice} ರಿಂದ ಪ್ರಾರಂಭ`
@@ -75,7 +66,7 @@ export default function DonationSection() {
               {/* Card Body */}
               <div className="p-5 sm:p-7 space-y-4">
                 <div className="space-y-1.5">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#7A1C1C] leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#6A0D01] leading-snug">
                     {t("Book a Seva", "ಪೂಜಾ ಸೇವೆ ಕಾಯ್ದಿರಿಸಿ")}
                   </h3>
                   <p className="text-sm sm:text-base text-[#4A2511]/90 leading-relaxed">
@@ -92,7 +83,7 @@ export default function DonationSection() {
             <div className="px-5 sm:px-7 pb-6 pt-2">
               <Link
                 href="/donate/seva"
-                className="group w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] active:scale-[0.99] px-6 py-3 text-sm sm:text-base font-bold text-[#FFFDF7] border-2 border-[#C59B27]/85 shadow-sm transition-colors"
+                className="group btn-temple-maroon w-full text-sm sm:text-base border border-[#F0AE3B]/70"
               >
                 <span>
                   {t("Book a Seva Online", "ಆನ್‌ಲೈನ್ ಮೂಲಕ ಸೇವೆ ಕಾಯ್ದಿರಿಸಿ")}
@@ -105,12 +96,12 @@ export default function DonationSection() {
           {/* Card 2: Education & General Trust Fund -> /donate/education-trust */}
           <article
             id="donate-form"
-            className="scroll-mt-24 rounded-2xl bg-[#FFFDF8] border-2 border-[#C59B27]/60 shadow-md hover:shadow-xl hover:border-[#7A1C1C]/75 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+            className="scroll-mt-24 temple-card hover:shadow-xl hover:border-[#6A0D01]/70 transition-all duration-300 overflow-hidden flex flex-col justify-between"
           >
             <div>
               {/* Maroon & Gold Welfare Header Strip */}
-              <div className="bg-[#7A1C1C] border-b-2 border-[#C59B27] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F4D078]">
+              <div className="bg-[#6A0D01] border-b-2 border-[#F0AE3B] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F0AE3B]">
                   <BookOpen className="w-4 h-4 shrink-0" />
                   <span>
                     {t(
@@ -119,7 +110,7 @@ export default function DonationSection() {
                     )}
                   </span>
                 </span>
-                <span className="rounded-full bg-[#FFFDF8]/15 border border-[#C59B27]/70 px-2.5 py-0.5 text-[11px] font-bold text-[#FFFDF7] whitespace-nowrap">
+                <span className="rounded-full bg-[#FFFDF8]/15 border border-[#F0AE3B]/70 px-2.5 py-0.5 text-[11px] font-bold text-[#FFFDF8] whitespace-nowrap">
                   {t("Custom Amount", "ಇಚ್ಛೆಯ ಮೊತ್ತ")}
                 </span>
               </div>
@@ -127,7 +118,7 @@ export default function DonationSection() {
               {/* Card Body */}
               <div className="p-5 sm:p-7 space-y-4">
                 <div className="space-y-1.5">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#7A1C1C] leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#6A0D01] leading-snug">
                     {t(
                       "Education & General Trust Fund",
                       "ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಮಾನ್ಯ ಟ್ರಸ್ಟ್ ನಿಧಿ"
@@ -159,7 +150,7 @@ export default function DonationSection() {
                   ].map((pill) => (
                     <span
                       key={pill.en}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F0E2] border border-[#C59B27]/70 px-3 py-1 text-xs font-bold text-[#7A1C1C]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF6DC] border border-[#E5D3A3] px-3 py-1 text-xs font-bold text-[#6A0D01]"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
                       <span>{t(pill.en, pill.kn)}</span>
@@ -173,7 +164,7 @@ export default function DonationSection() {
             <div className="px-5 sm:px-7 pb-6 pt-2">
               <Link
                 href="/donate/education-trust"
-                className="group w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] active:scale-[0.99] px-6 py-3 text-sm sm:text-base font-bold text-[#FFFDF7] border-2 border-[#C59B27]/85 shadow-sm transition-colors"
+                className="group btn-temple-maroon w-full text-sm sm:text-base border border-[#F0AE3B]/70"
               >
                 <span>
                   {t("Contribute to Trust Fund", "ಟ್ರಸ್ಟ್ ನಿಧಿಗೆ ದೇಣಿಗೆ ನೀಡಿ")}
@@ -185,9 +176,9 @@ export default function DonationSection() {
         </div>
 
         {/* Dignified Trust Transparency Notice Pill */}
-        <div className="rounded-2xl bg-[#FFFDF8] border border-[#C59B27]/60 px-4 sm:px-6 py-3.5 shadow-xs flex items-center justify-center gap-2.5 text-center">
+        <div className="temple-card px-4 sm:px-6 py-3.5 flex items-center justify-center gap-2.5 text-center">
           <ShieldCheck className="w-4 h-4 text-[#9A7214] shrink-0 hidden sm:inline-block" />
-          <p className="text-xs sm:text-sm font-semibold text-[#4A2511] leading-relaxed">
+          <p className="text-xs sm:text-sm font-semibold text-[#1C1C1C] leading-relaxed">
             {t(
               "Registered Public Charitable Trust • Instant Digital Receipt",
               "ನೋಂದಾಯಿತ ಸಾರ್ವಜನಿಕ ಧಾರ್ಮಿಕ ಟ್ರಸ್ಟ್ • ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ರಸೀದಿ"
