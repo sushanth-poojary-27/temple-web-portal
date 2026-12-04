@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getFocusedGalleryData } from "@/lib/gallery.server";
+import { normalizeSafeFromPath } from "@/lib/returnContext";
 import FocusedGalleryClient from "@/components/FocusedGalleryClient";
 
 type GallerySearchParams = Promise<{
@@ -22,7 +23,8 @@ async function FocusedGalleryContent({
 }) {
   const resolved = await searchParams;
   const categoryParam = firstParam(resolved.category);
-  const fromParam = firstParam(resolved.from).toLowerCase();
+  const rawFromParam = firstParam(resolved.from);
+  const lowerFromParam = rawFromParam.toLowerCase();
 
   if (!categoryParam) {
     redirect("/#gallery");
@@ -34,13 +36,27 @@ async function FocusedGalleryContent({
   }
 
   const source =
-    fromParam === "education-trust"
+    lowerFromParam === "education-trust" ||
+    rawFromParam === "/donate/education-trust"
       ? "education-trust"
-      : fromParam === "events"
+      : lowerFromParam === "events" || rawFromParam.startsWith("/events")
         ? "events"
         : "default";
 
-  return <FocusedGalleryClient data={data} source={source} />;
+  const resolvedFromPath =
+    lowerFromParam === "education-trust"
+      ? "/donate/education-trust"
+      : lowerFromParam === "events"
+        ? "/#events"
+        : normalizeSafeFromPath(rawFromParam, "/gallery");
+
+  return (
+    <FocusedGalleryClient
+      data={data}
+      source={source}
+      fromPath={resolvedFromPath}
+    />
+  );
 }
 
 export default function GalleryPage({
