@@ -4,6 +4,8 @@ import "./globals.css";
 import { siteData } from "@/data/siteData";
 import { LanguageProvider } from "@/context/LanguageContext";
 import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
+import MotionProvider from "@/components/MotionProvider";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,13 +43,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${notoSansKannada.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-[#F5EED1] text-[#1C1C1C] overflow-x-clip">
-        <LanguageProvider>
-          {children}
-          <FloatingLanguageSwitcher />
-        </LanguageProvider>
+        <MotionProvider>
+          <LanguageProvider>
+            <ScrollToTop />
+            {children}
+            <FloatingLanguageSwitcher />
+          </LanguageProvider>
+        </MotionProvider>
       </body>
     </html>
   );
