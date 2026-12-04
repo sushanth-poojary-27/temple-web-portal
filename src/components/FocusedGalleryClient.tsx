@@ -13,22 +13,27 @@ import {
 } from "lucide-react";
 import type { FocusedGalleryData } from "@/types/gallery";
 import { useLanguage } from "@/context/LanguageContext";
+import { getSafeReturnTarget } from "@/lib/returnContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
+import Reveal from "@/components/Reveal";
 
 interface FocusedGalleryClientProps {
   data: FocusedGalleryData;
   source: "events" | "education-trust" | "default";
+  fromPath?: string | null;
 }
 
 export default function FocusedGalleryClient({
   data,
   source,
+  fromPath,
 }: FocusedGalleryClientProps) {
   const { t } = useLanguage();
   const { photos, groups } = data;
 
+  const [selectedGroupSlug, setSelectedGroupSlug] = useState<string>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
 
@@ -53,16 +58,24 @@ export default function FocusedGalleryClient({
     photos.length === 1 ? "1 Photo" : `${photos.length} Photos`;
   const photoCountLabelKn = `${photos.length} ಚಿತ್ರಗಳು`;
 
-  const returnHref =
+  const defaultReturnHref =
     source === "education-trust" ? "/donate/education-trust" : "/#events";
-  const returnLabelEn =
+  const defaultReturnLabelEn =
     source === "education-trust"
-      ? "← Return to Trust Donation Form"
-      : "← Back to Festivals & Events";
-  const returnLabelKn =
+      ? "Back to Education Trust"
+      : "Back to Festivals & Events";
+  const defaultReturnLabelKn =
     source === "education-trust"
-      ? "← ಟ್ರಸ್ಟ್ ದೇಣಿಗೆ ಫಾರ್ಮ್‌ಗೆ ಹಿಂತಿರುಗಿ"
-      : "← ಉತ್ಸವಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಹಿಂತಿರುಗಿ";
+      ? "ಶಿಕ್ಷಣ ಟ್ರಸ್ಟ್‌ಗೆ ಹಿಂತಿರುಗಿ"
+      : "ಉತ್ಸವಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಹಿಂತಿರುಗಿ";
+
+  const returnTarget = getSafeReturnTarget(
+    fromPath,
+    defaultReturnHref,
+    defaultReturnLabelEn,
+    defaultReturnLabelKn,
+    "/gallery"
+  );
 
   const viewingBadgeEn =
     source === "education-trust"
@@ -169,6 +182,11 @@ export default function FocusedGalleryClient({
     setActiveIndex(index);
   };
 
+  const visibleGroups =
+    groups.length > 1 && selectedGroupSlug !== "all"
+      ? groups.filter((group) => group.slug === selectedGroupSlug)
+      : groups;
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
       <Header />
@@ -192,11 +210,11 @@ export default function FocusedGalleryClient({
       <div className="sticky top-0 z-30 bg-[#F5EED1]/95 backdrop-blur-sm border-b border-[#E5D3A3] py-3 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <Link
-            href={returnHref}
-            className="btn-temple-pill bg-[#6A0D01] hover:bg-[#520a01] text-white border border-[#F0AE3B]/80 shadow-xs"
+            href={returnTarget.href}
+            className="btn-temple-secondary rounded-full min-h-[42px] px-4 sm:px-5 py-2 text-xs sm:text-sm"
           >
-            <ArrowLeft className="w-4 h-4 text-[#F0AE3B] shrink-0" />
-            <span>{t(returnLabelEn, returnLabelKn)}</span>
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span>{t(returnTarget.labelEn, returnTarget.labelKn)}</span>
           </Link>
 
           <Link
@@ -210,17 +228,50 @@ export default function FocusedGalleryClient({
 
       <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {/* Year Filter Pills when single festival spans multiple years */}
+          {groups.length > 1 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedGroupSlug("all")}
+                className={`btn-temple-pill ${
+                  selectedGroupSlug === "all"
+                    ? "bg-[#6A0D01] text-white border border-[#6A0D01] shadow-xs"
+                    : "bg-[#FFFDF8] text-[#6A0D01] border border-[#E5D3A3] hover:border-[#6A0D01]"
+                }`}
+              >
+                {t("All Years", "ಎಲ್ಲಾ ವರ್ಷಗಳು")}
+              </button>
+              {groups.map((group) => {
+                const isActive = selectedGroupSlug === group.slug;
+                return (
+                  <button
+                    key={group.slug}
+                    type="button"
+                    onClick={() => setSelectedGroupSlug(group.slug)}
+                    className={`btn-temple-pill ${
+                      isActive
+                        ? "bg-[#6A0D01] text-white border border-[#6A0D01] shadow-xs"
+                        : "bg-[#FFFDF8] text-[#6A0D01] border border-[#E5D3A3] hover:border-[#6A0D01]"
+                    }`}
+                  >
+                    {t(group.title, group.titleKn)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Focused Photo Grid (grouped by year when multiple year folders exist) */}
           {groups.length > 1 ? (
             <div className="space-y-9">
-              {groups.map((group) => (
+              {visibleGroups.map((group) => (
                 <section key={group.slug} className="space-y-3.5">
-                  <div className="flex items-center justify-between gap-3 border-b border-[#C59B27]/45 pb-2">
-                    <h2 className="text-lg sm:text-xl font-extrabold text-[#7A1C1C]">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#E5D3A3] pb-2">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-[#6A0D01]">
                       {t(group.title, group.titleKn)}
                     </h2>
-                    <span className="rounded-full bg-[#F7F0E2] border border-[#C59B27]/60 px-3 py-0.5 text-xs font-bold text-[#7A1C1C]">
+                    <span className="rounded-full bg-[#FFFDF8] border border-[#E5D3A3] px-3 py-0.5 text-xs font-bold text-[#6A0D01]">
                       {group.photos.length === 1
                         ? t("1 Photo", "1 ಚಿತ್ರ")
                         : t(
@@ -231,31 +282,32 @@ export default function FocusedGalleryClient({
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
-                    {group.photos.map((photo) => {
+                    {group.photos.map((photo, idx) => {
                       const globalIndex = flatIndexById.get(photo.id) ?? 0;
                       return (
-                        <button
-                          key={photo.id}
-                          type="button"
-                          onClick={() => openPhotoById(photo.id)}
-                          aria-label={t(
-                            `Open photo ${globalIndex + 1} of ${photos.length}: ${photo.alt}`,
-                            `ಚಿತ್ರ ${globalIndex + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
-                          )}
-                          className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EFE6D4] border border-[#C59B27]/55 shadow-sm hover:shadow-lg hover:border-[#7A1C1C] hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#7A1C1C] cursor-pointer text-left"
-                        >
-                          <img
-                            src={photo.src}
-                            alt={t(photo.alt, photo.altKn)}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#2B1810]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
-                          <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FAF7F2]/95 text-[#7A1C1C] border border-[#C59B27]/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
-                            <ZoomIn className="w-4 h-4" />
-                          </span>
-                        </button>
+                        <Reveal key={photo.id} variant="card-open" delay={(idx % 4) * 0.06}>
+                          <button
+                            type="button"
+                            onClick={() => openPhotoById(photo.id)}
+                            aria-label={t(
+                              `Open photo ${globalIndex + 1} of ${photos.length}: ${photo.alt}`,
+                              `ಚಿತ್ರ ${globalIndex + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
+                            )}
+                            className="group relative aspect-[4/3] w-full temple-card-interactive overflow-hidden bg-[#EFE6D4] focus:outline-none focus:ring-2 focus:ring-[#6A0D01] cursor-pointer text-left"
+                          >
+                            <img
+                              src={photo.src}
+                              alt={t(photo.alt, photo.altKn)}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
+                            <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FFFDF8]/95 text-[#6A0D01] border border-[#E5D3A3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
+                              <ZoomIn className="w-4 h-4" />
+                            </span>
+                          </button>
+                        </Reveal>
                       );
                     })}
                   </div>
@@ -265,48 +317,49 @@ export default function FocusedGalleryClient({
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
               {photos.map((photo, index) => (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => {
-                    setIsZoomed(false);
-                    setActiveIndex(index);
-                  }}
-                  aria-label={t(
-                    `Open photo ${index + 1} of ${photos.length}: ${photo.alt}`,
-                    `ಚಿತ್ರ ${index + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
-                  )}
-                  className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EFE6D4] border border-[#C59B27]/55 shadow-sm hover:shadow-lg hover:border-[#7A1C1C] hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#7A1C1C] cursor-pointer text-left"
-                >
-                  <img
-                    src={photo.src}
-                    alt={t(photo.alt, photo.altKn)}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2B1810]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
-                  <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FAF7F2]/95 text-[#7A1C1C] border border-[#C59B27]/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
-                    <ZoomIn className="w-4 h-4" />
-                  </span>
-                </button>
+                <Reveal key={photo.id} variant="card-open" delay={(index % 4) * 0.06}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsZoomed(false);
+                      setActiveIndex(index);
+                    }}
+                    aria-label={t(
+                      `Open photo ${index + 1} of ${photos.length}: ${photo.alt}`,
+                      `ಚಿತ್ರ ${index + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
+                    )}
+                    className="group relative aspect-[4/3] w-full temple-card-interactive overflow-hidden bg-[#EFE6D4] focus:outline-none focus:ring-2 focus:ring-[#6A0D01] cursor-pointer text-left"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={t(photo.alt, photo.altKn)}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
+                    <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FFFDF8]/95 text-[#6A0D01] border border-[#E5D3A3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
+                      <ZoomIn className="w-4 h-4" />
+                    </span>
+                  </button>
+                </Reveal>
               ))}
             </div>
           )}
 
           {/* Bottom Return Action Card */}
-          <div className="rounded-2xl bg-[#FDF8EE] border border-[#C59B27]/55 p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="temple-card p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <Link
-              href={returnHref}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#7A1C1C] hover:bg-[#5E1414] px-6 py-2.5 text-sm font-bold text-[#FFFDF7] border border-[#C59B27]/75 shadow-sm transition-colors"
+              href={returnTarget.href}
+              className="btn-temple-secondary rounded-full w-full sm:w-auto px-6 py-2.5 text-sm"
             >
-              <ArrowLeft className="w-4 h-4 text-[#F4D078] shrink-0" />
-              <span>{t(returnLabelEn, returnLabelKn)}</span>
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span>{t(returnTarget.labelEn, returnTarget.labelKn)}</span>
             </Link>
 
             <Link
               href="/#gallery"
-              className="text-xs sm:text-sm font-semibold text-[#7A1C1C] hover:text-[#9A6B16] underline underline-offset-4 transition-colors"
+              className="text-xs sm:text-sm font-semibold text-[#6A0D01] hover:text-[#1C1C1C] underline underline-offset-4 transition-colors"
             >
               {t("View All Temple Gallery", "ಸಂಪೂರ್ಣ ಕ್ಷೇತ್ರದ ಚಿತ್ರಸಂಗ್ರಹ ವೀಕ್ಷಿಸಿ")}
             </Link>
