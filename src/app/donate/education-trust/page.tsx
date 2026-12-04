@@ -20,12 +20,12 @@ import {
   Mail,
   Phone,
   RefreshCw,
-  ShieldCheck,
   Sparkles,
   User,
 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { siteData } from "@/data/siteData";
+import Reveal from "@/components/Reveal";
 import StructuredAddressFields, {
   formatStructuredAddress,
   type StructuredAddressValues,
@@ -597,12 +597,12 @@ export default function EducationTrustDonationPage() {
         }
       />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 min-w-0 space-y-5">
+      <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 min-w-0 space-y-5">
         {/* Top Impact Gallery Link Pill */}
         <div className="flex justify-center sm:justify-start">
           <Link
-            href="/gallery?category=education-trust&from=education-trust"
-            className="btn-temple-pill w-full sm:w-auto min-h-[44px] bg-[#FFFDF8] hover:bg-[#6A0D01] text-[#6A0D01] hover:text-white border-2 border-[#F0AE3B] hover:border-[#6A0D01] shadow-xs"
+            href="/gallery?category=education-trust&from=/donate/education-trust"
+            className="btn-temple-secondary w-full sm:w-auto rounded-full text-xs sm:text-sm"
           >
             <Images className="w-4 h-4 shrink-0" />
             <span>
@@ -615,7 +615,8 @@ export default function EducationTrustDonationPage() {
         </div>
 
         {/* Donation Form Card (or Instant Full-Card Receipt Generation State) */}
-        <div className="min-w-0 temple-card p-5 sm:p-7 md:p-8">
+        <Reveal variant="card-open" delay={0} amount="some">
+          <div className="min-w-0 temple-card p-4 sm:p-6 md:p-8">
           {isGeneratingReceipt ? (
             <div
               role="status"
@@ -684,29 +685,38 @@ export default function EducationTrustDonationPage() {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                {/* Vidyanidhi Education Aid Guidance Note */}
-                <div className="rounded-xl bg-[#F7F0E2] border border-[#C59B27]/75 px-4 py-3 text-xs sm:text-sm font-semibold text-[#4A1C1C] leading-relaxed break-words">
-                  {t(
-                    "Vidyanidhi Education Aid Guide: Primary School Student — ₹3,000 | Higher Secondary (PUC) — ₹7,000 | College Student — ₹10,000 & above (or enter any custom contribution below).",
-                    "ವಿದ್ಯಾನಿಧಿ ಶೈಕ್ಷಣಿಕ ನೆರವಿನ ಮಾರ್ಗದರ್ಶಿ: ಪ್ರಾಥಮಿಕ ಶಾಲಾ ವಿದ್ಯಾರ್ಥಿ — ₹3,000 | ಪದವಿಪೂರ್ವ (PUC) — ₹7,000 | ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿ — ₹10,000 ಮತ್ತು ಮೇಲ್ಪಟ್ಟು (ಅಥವಾ ಕೆಳಗೆ ನಿಮ್ಮ ಇಚ್ಛೆಯ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ)."
-                  )}
-                </div>
-
-                {/* Contribution Amount (₹) with Senior-Friendly Preset Buttons */}
-                <div className="space-y-3 rounded-xl bg-[#FDF8EE] p-4 border border-[#C59B27]/55">
-                  <label
-                    htmlFor="trust-amount"
-                    className="block text-sm font-extrabold text-[#7A1C1C]"
-                  >
-                    {t("Contribution Amount (₹)", "ದೇಣಿಗೆ ಮೊತ್ತ (₹)")}{" "}
-                    <span className="text-red-600">*</span>{" "}
-                    <span className="text-xs font-semibold text-[#9A7214]">
-                      {t("(Minimum ₹101)", "(ಕನಿಷ್ಠ ₹101)")}
+              <form onSubmit={handleSubmit} noValidate className="space-y-7">
+                {/* ============================================================
+                    SECTION 1. SELECT CONTRIBUTION AMOUNT
+                ============================================================ */}
+                <section
+                  aria-labelledby="trust-step-1-heading"
+                  className="space-y-4 pb-6 border-b border-[#E5D3A3]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0D01] text-xs font-extrabold text-white shrink-0">
+                      1
                     </span>
-                  </label>
+                    <h2
+                      id="trust-step-1-heading"
+                      className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#6A0D01]"
+                    >
+                      {t(
+                        "1. SELECT CONTRIBUTION AMOUNT",
+                        "1. ದೇಣಿಗೆ ಮೊತ್ತವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+                      )}
+                    </h2>
+                  </div>
 
-                  {/* Quick-Select Amount Chips & Vidyanidhi Presets */}
+                  {/* Concise Vidyanidhi Education Aid Guide Note */}
+                  <div className="rounded-xl bg-[#FAF7F2] border border-[#E5D3A3] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#5C3A21] leading-relaxed break-words">
+                    {t(
+                      "Vidyanidhi Education Aid Guide: Primary School: ₹3,000 • PUC: ₹7,000 • College: ₹10,000+",
+                      "ವಿದ್ಯಾನಿಧಿ ಶೈಕ್ಷಣಿಕ ನೆರವಿನ ಮಾರ್ಗದರ್ಶಿ: ಪ್ರಾಥಮಿಕ ಶಾಲೆ: ₹3,000 • PUC: ₹7,000 • ಕಾಲೇಜು: ₹10,000+"
+                    )}
+                  </div>
+
+                  {/* Quick-Select Amount Pills */}
                   <div className="flex flex-wrap gap-2">
                     {QUICK_AMOUNTS.map((chip) => {
                       const isSelected = Number(formData.amount) === chip;
@@ -715,10 +725,10 @@ export default function EducationTrustDonationPage() {
                           key={chip}
                           type="button"
                           onClick={() => handleQuickAmountSelect(chip)}
-                          className={`inline-flex items-center justify-center min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold border-2 transition duration-200 active:scale-[0.99] cursor-pointer ${
+                          className={`inline-flex items-center justify-center min-h-[42px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] cursor-pointer ${
                             isSelected
-                              ? "bg-[#7A1C1C] text-[#FFFDF7] border-[#7A1C1C] shadow-xs"
-                              : "bg-[#FFFDF8] text-[#7A1C1C] border-[#C59B27]/70 hover:border-[#7A1C1C] hover:bg-[#F7F0E2]"
+                              ? "bg-[#6A0D01] text-white border-[#6A0D01] shadow-xs"
+                              : "bg-[#FFFDF8] text-[#6A0D01] border-[#E5D3A3] hover:border-[#6A0D01] hover:bg-[#FFF6DC]"
                           }`}
                         >
                           ₹{chip.toLocaleString("en-IN")}
@@ -733,10 +743,10 @@ export default function EducationTrustDonationPage() {
                           key={preset.amount}
                           type="button"
                           onClick={() => handleQuickAmountSelect(preset.amount)}
-                          className={`inline-flex items-center justify-center min-h-[44px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold border-2 transition duration-200 active:scale-[0.99] cursor-pointer ${
+                          className={`inline-flex items-center justify-center min-h-[42px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] cursor-pointer ${
                             isSelected
-                              ? "bg-[#7A1C1C] text-[#FFFDF7] border-[#7A1C1C] shadow-xs"
-                              : "bg-[#FFFDF8] text-[#7A1C1C] border-[#C59B27]/70 hover:border-[#7A1C1C] hover:bg-[#F7F0E2]"
+                              ? "bg-[#6A0D01] text-white border-[#6A0D01] shadow-xs"
+                              : "bg-[#FFFDF8] text-[#6A0D01] border-[#E5D3A3] hover:border-[#6A0D01] hover:bg-[#FFF6DC]"
                           }`}
                         >
                           {t(preset.label, preset.labelKn)}
@@ -745,264 +755,302 @@ export default function EducationTrustDonationPage() {
                     })}
                   </div>
 
-                  <div className="relative">
-                    <IndianRupee className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      id="trust-amount"
-                      name="amount"
-                      type="number"
-                      min={MIN_TRUST_DONATION}
-                      max={MAX_TRUST_DONATION}
-                      step={1}
-                      required
-                      value={formData.amount}
-                      onChange={handleChange}
-                      placeholder={t(
-                        "Enter custom amount (Minimum ₹101)",
-                        "ನಿಮ್ಮ ಇಚ್ಛೆಯ ಮೊತ್ತ ನಮೂದಿಸಿ (ಕನಿಷ್ಠ ₹101)"
-                      )}
-                      className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FFFDF8] pl-10 pr-4 py-3 text-base font-extrabold text-[#2B1810] border-2 focus:outline-none focus:ring-2 transition-colors ${
-                        errors.amount
-                          ? "border-red-500 focus:ring-red-500"
-                          : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
-                      }`}
-                    />
-                  </div>
-                  {errors.amount && (
-                    <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{errors.amount}</span>
-                    </p>
-                  )}
-                </div>
-
-                {/* Donor Details */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Full Name */}
+                  {/* Custom Contribution Input */}
                   <div className="min-w-0 space-y-1.5">
                     <label
-                      htmlFor="trust-name"
-                      className="block text-sm font-bold text-[#4A1C1C] leading-snug break-words"
+                      htmlFor="trust-amount"
+                      className="block text-sm font-bold text-[#4A1C1C] leading-snug"
                     >
-                      {t("Full Name", "ದಾನಿಗಳ ಪೂರ್ಣ ಹೆಸರು")}{" "}
-                      <span className="text-red-600">*</span>
+                      {t("Contribution Amount (₹)", "ದೇಣಿಗೆ ಮೊತ್ತ (₹)")}{" "}
+                      <span className="text-red-600">*</span>{" "}
+                      <span className="text-xs font-semibold text-[#9A7214]">
+                        {t("(Minimum ₹101)", "(ಕನಿಷ್ಠ ₹101)")}
+                      </span>
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <IndianRupee className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
-                        id="trust-name"
-                        name="name"
-                        type="text"
+                        id="trust-amount"
+                        name="amount"
+                        type="number"
+                        min={MIN_TRUST_DONATION}
+                        max={MAX_TRUST_DONATION}
+                        step={1}
                         required
-                        value={formData.name}
+                        value={formData.amount}
                         onChange={handleChange}
                         placeholder={t(
-                          "Enter donor full name",
-                          "ದಾನಿಗಳ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"
+                          "Enter custom amount (Minimum ₹101)",
+                          "ನಿಮ್ಮ ಇಚ್ಛೆಯ ಮೊತ್ತ ನಮೂದಿಸಿ (ಕನಿಷ್ಠ ₹101)"
                         )}
-                        className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
-                          errors.name
+                        className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-2.5 text-base font-extrabold text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+                          errors.amount
                             ? "border-red-500 focus:ring-red-500"
-                            : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
+                            : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
                         }`}
                       />
                     </div>
-                    {errors.name && (
+                    {errors.amount && (
                       <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>{errors.name}</span>
+                        <span>{errors.amount}</span>
                       </p>
                     )}
                   </div>
+                </section>
 
-                  {/* 10-Digit Indian Mobile Number */}
+                {/* ============================================================
+                    SECTION 2. DONOR & RECEIPT CONTACT DETAILS
+                ============================================================ */}
+                <section
+                  aria-labelledby="trust-step-2-heading"
+                  className="space-y-4 pb-6 border-b border-[#E5D3A3]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0D01] text-xs font-extrabold text-white shrink-0">
+                      2
+                    </span>
+                    <h2
+                      id="trust-step-2-heading"
+                      className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#6A0D01]"
+                    >
+                      {t(
+                        "2. DONOR & RECEIPT CONTACT DETAILS",
+                        "2. ದಾನಿಗಳ ಮತ್ತು ರಸೀದಿ ಸಂಪರ್ಕ ವಿವರಗಳು"
+                      )}
+                    </h2>
+                  </div>
+
+                  {/* Row 1: Full Name * + 10-Digit Mobile Number * */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="min-w-0 space-y-1.5">
+                      <label
+                        htmlFor="trust-name"
+                        className="block text-sm font-bold text-[#4A1C1C] leading-snug"
+                      >
+                        {t("Full Name", "ದಾನಿಗಳ ಪೂರ್ಣ ಹೆಸರು")}{" "}
+                        <span className="text-red-600">*</span>
+                      </label>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          id="trust-name"
+                          name="name"
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={handleChange}
+                          placeholder={t(
+                            "Enter donor full name",
+                            "ದಾನಿಗಳ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"
+                          )}
+                          className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-2.5 text-sm sm:text-base text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+                            errors.name
+                              ? "border-red-500 focus:ring-red-500"
+                              : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
+                          }`}
+                        />
+                      </div>
+                      {errors.name && (
+                        <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.name}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="min-w-0 space-y-1.5">
+                      <label
+                        htmlFor="trust-phone"
+                        className="block text-sm font-bold text-[#4A1C1C] leading-snug"
+                      >
+                        {t("10-Digit Mobile Number", "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ")}{" "}
+                        <span className="text-red-600">*</span>
+                      </label>
+                      <div className="relative">
+                        <Phone className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          id="trust-phone"
+                          name="phone"
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={14}
+                          required
+                          value={formData.phone}
+                          onChange={handleChange}
+                          placeholder={t("e.g. 9876543210", "ಉದಾ: 9876543210")}
+                          className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-2.5 text-sm sm:text-base text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+                            errors.phone
+                              ? "border-red-500 focus:ring-red-500"
+                              : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
+                          }`}
+                        />
+                      </div>
+                      {errors.phone && (
+                        <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.phone}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Row 2: Email ID (For Official Receipt) * */}
                   <div className="min-w-0 space-y-1.5">
                     <label
-                      htmlFor="trust-phone"
-                      className="block text-sm font-bold text-[#4A1C1C] leading-snug break-words"
+                      htmlFor="trust-email"
+                      className="block text-sm font-bold text-[#4A1C1C] leading-snug"
                     >
-                      {t("10-Digit Mobile Number", "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ")}{" "}
+                      {t(
+                        "Email ID (For Official Receipt)",
+                        "ಇಮೇಲ್ ವಿಳಾಸ (ಅಧಿಕೃತ ರಸೀದಿಗಾಗಿ)"
+                      )}{" "}
                       <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Mail className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
-                        id="trust-phone"
-                        name="phone"
-                        type="tel"
-                        inputMode="numeric"
-                        maxLength={14}
+                        id="trust-email"
+                        name="email"
+                        type="email"
                         required
-                        value={formData.phone}
+                        value={formData.email}
                         onChange={handleChange}
-                        placeholder={t("e.g. 9876543210", "ಉದಾ: 9876543210")}
-                        className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
-                          errors.phone
+                        onBlur={() => {
+                          const normalized = normalizeEmail(formData.email);
+                          setFormData((prev) => ({
+                            ...prev,
+                            email: normalized,
+                          }));
+                          setErrors((prev) => ({
+                            ...prev,
+                            email: validateTextField("email", normalized),
+                          }));
+                        }}
+                        placeholder="name@gmail.com"
+                        className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-2.5 text-sm sm:text-base text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+                          errors.email
                             ? "border-red-500 focus:ring-red-500"
-                            : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
+                            : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
                         }`}
                       />
                     </div>
-                    {errors.phone && (
+                    {errors.email && (
                       <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>{errors.phone}</span>
+                        <span>{errors.email}</span>
                       </p>
                     )}
                   </div>
-                </div>
 
-                {/* Email ID */}
-                <div className="min-w-0 space-y-1.5">
-                  <label
-                    htmlFor="trust-email"
-                    className="block text-sm font-bold text-[#4A1C1C] leading-snug break-words"
-                  >
-                    {t("Email ID", "ಇಮೇಲ್ ವಿಳಾಸ")}{" "}
-                    <span className="text-red-600">*</span>
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-[#9A7214] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      id="trust-email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      onBlur={() => {
-                        const normalized = normalizeEmail(formData.email);
-                        setFormData((prev) => ({ ...prev, email: normalized }));
-                        setErrors((prev) => ({
-                          ...prev,
-                          email: validateTextField("email", normalized),
-                        }));
-                      }}
-                      placeholder="name@gmail.com"
-                      className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
-                        errors.email
-                          ? "border-red-500 focus:ring-red-500"
-                          : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
+                  {/* Row 3: 4-Column Desktop Address Row + 6-Digit Pincode Autofill */}
+                  <StructuredAddressFields
+                    idPrefix="trust"
+                    values={{
+                      street: formData.street,
+                      pincode: formData.pincode,
+                      city: formData.city,
+                      state: formData.state,
+                    }}
+                    errors={{
+                      street: errors.street,
+                      pincode: errors.pincode,
+                      city: errors.city,
+                      state: errors.state,
+                    }}
+                    onFieldChange={handleAddressFieldChange}
+                    onAutoFillCityState={handleAutoFillCityState}
+                  />
+                </section>
+
+                {/* ============================================================
+                    MANDATORY WARM-GOLD ACKNOWLEDGMENT BANNER & TOTAL CTA FOOTER
+                ============================================================ */}
+                <div className="space-y-4 pt-1">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="trust-receipt-ack"
+                      className={`rounded-xl bg-[#B47D08] text-white p-4 flex items-start gap-3 cursor-pointer shadow-xs transition-colors ${
+                        errors.acknowledgedReceiptWait
+                          ? "ring-3 ring-red-500"
+                          : "hover:bg-[#9E6D07]"
                       }`}
-                    />
-                  </div>
-                  {errors.email && (
-                    <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{errors.email}</span>
-                    </p>
-                  )}
-                </div>
-
-                {/* Structured Address Fields + 6-Digit Pincode Autofill */}
-                <StructuredAddressFields
-                  idPrefix="trust"
-                  values={{
-                    street: formData.street,
-                    pincode: formData.pincode,
-                    city: formData.city,
-                    state: formData.state,
-                  }}
-                  errors={{
-                    street: errors.street,
-                    pincode: errors.pincode,
-                    city: errors.city,
-                    state: errors.state,
-                  }}
-                  onFieldChange={handleAddressFieldChange}
-                  onAutoFillCityState={handleAutoFillCityState}
-                />
-
-                {/* Registered Trust & Instant Digital Receipt Badge */}
-                <div className="flex items-center gap-2.5 rounded-xl bg-[#FAF7F2] px-3.5 py-2.5 border border-[#C59B27]/45 text-xs font-semibold text-[#4A2511] leading-relaxed">
-                  <ShieldCheck className="w-4 h-4 text-[#9A7214] shrink-0" />
-                  <span>
-                    {t(
-                      "Registered Public Charitable Trust • Instant Digital Receipt",
-                      "ನೋಂದಾಯಿತ ಸಾರ್ವಜನಿಕ ಧಾರ್ಮಿಕ ಟ್ರಸ್ಟ್ • ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ರಸೀದಿ"
+                    >
+                      <input
+                        id="trust-receipt-ack"
+                        name="acknowledgedReceiptWait"
+                        type="checkbox"
+                        required
+                        checked={formData.acknowledgedReceiptWait}
+                        onChange={handleChange}
+                        className="mt-0.5 h-[20px] w-[20px] shrink-0 rounded border-white accent-[#6A0D01] cursor-pointer"
+                      />
+                      <span className="text-xs sm:text-sm font-semibold text-white leading-relaxed">
+                        {t(
+                          "I have entered my correct Email ID and understand that after completing payment, I must wait a few seconds on this screen for my official receipt to generate (also sent to my email).",
+                          "ನಾನು ನನ್ನ ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿದ್ದೇನೆ ಮತ್ತು ಪಾವತಿ ಪೂರ್ಣಗೊಂಡ ನಂತರ ನನ್ನ ಅಧಿಕೃತ ರಸೀದಿ ಸಿದ್ಧವಾಗಲು (ಮತ್ತು ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಲು) ಈ ಪರದೆಯ ಮೇಲೆ ಕೆಲವು ಕ್ಷಣ ಕಾಯಬೇಕೆಂದು ತಿಳಿದಿದ್ದೇನೆ."
+                        )}
+                      </span>
+                    </label>
+                    {errors.acknowledgedReceiptWait && (
+                      <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.acknowledgedReceiptWait}</span>
+                      </p>
                     )}
-                  </span>
-                </div>
+                  </div>
 
-                {/* Mandatory Receipt-Wait Acknowledgment Checkbox */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="trust-receipt-ack"
-                    className={`flex items-start gap-3 rounded-xl bg-[#FDF8EE] p-3.5 sm:p-4 border-2 cursor-pointer transition-colors ${
-                      errors.acknowledgedReceiptWait
-                        ? "border-red-500 bg-red-50/40"
-                        : "border-[#C59B27]/80 hover:border-[#7A1C1C]"
-                    }`}
-                  >
-                    <input
-                      id="trust-receipt-ack"
-                      name="acknowledgedReceiptWait"
-                      type="checkbox"
-                      required
-                      checked={formData.acknowledgedReceiptWait}
-                      onChange={handleChange}
-                      className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#7A1C1C] accent-[#7A1C1C] cursor-pointer"
-                    />
-                    <span className="text-xs sm:text-sm font-semibold text-[#2B1810] leading-relaxed">
-                      {t(
-                        "I have entered my correct Email ID and understand that after completing payment, I must wait a few seconds on this screen for my official receipt to generate (also sent to my email).",
-                        "ನಾನು ನನ್ನ ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿದ್ದೇನೆ ಮತ್ತು ಪಾವತಿ ಪೂರ್ಣಗೊಂಡ ನಂತರ ನನ್ನ ಅಧಿಕೃತ ರಸೀದಿ ಸಿದ್ಧವಾಗಲು (ಮತ್ತು ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಲು) ಈ ಪರದೆಯ ಮೇಲೆ ಕೆಲವು ಕ್ಷಣ ಕಾಯಬೇಕೆಂದು ತಿಳಿದಿದ್ದೇನೆ."
-                      )}{" "}
-                      <span className="text-red-600 font-bold">*</span>
-                    </span>
-                  </label>
-                  {errors.acknowledgedReceiptWait && (
-                    <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{errors.acknowledgedReceiptWait}</span>
-                    </p>
-                  )}
-                </div>
+                  {/* Bottom 2-Line Total Summary & Proceed to Donate CTA */}
+                  <div className="pt-3 border-t border-[#E5D3A3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-0.5">
+                      <p className="text-xs sm:text-sm font-medium text-[#5C3A21] leading-snug">
+                        {t(
+                          "Education & General Trust Fund • Instant Digital Receipt",
+                          "ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಮಾನ್ಯ ಟ್ರಸ್ಟ್ ನಿಧಿ • ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ರಸೀದಿ"
+                        )}
+                      </p>
+                      <p className="text-xl font-bold text-[#6A0D01] leading-snug">
+                        {t("Total:", "ಒಟ್ಟು ಮೊತ್ತ:")} ₹
+                        {displayAmount > 0
+                          ? displayAmount.toLocaleString("en-IN")
+                          : "0"}
+                      </p>
+                    </div>
 
-                {/* Submit Button showing entered rupee amount (Donate ₹501 by default) */}
-                <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#C59B27]/35">
-                  <div className="text-xs sm:text-sm text-[#4A2511] leading-relaxed">
-                    {t("Fund:", "ನಿಧಿ:")}{" "}
-                    <strong className="text-[#7A1C1C]">
-                      {t(
-                        "Education & General Trust Fund",
-                        "ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಮಾನ್ಯ ಟ್ರಸ್ಟ್ ನಿಧಿ"
+                    <button
+                      type="submit"
+                      disabled={isLoadingGateway}
+                      className="btn-temple-primary btn-gold-shimmer w-full sm:w-auto text-sm sm:text-base disabled:opacity-60 leading-snug"
+                    >
+                      {isLoadingGateway ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>
+                            {t(
+                              "Opening Razorpay...",
+                              "ಪಾವತಿ ವಿಂಡೋ ತೆರೆಯುತ್ತಿದೆ..."
+                            )}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <CreditCard className="w-4 h-4 text-[#1C1C1C] shrink-0" />
+                          <span>
+                            {t(
+                              `Proceed to Donate ₹${displayAmount > 0 ? displayAmount.toLocaleString("en-IN") : "0"}`,
+                              `ದೇಣಿಗೆ ಪಾವತಿಸಲು ಮುಂದುವರಿಯಿರಿ ₹${displayAmount > 0 ? displayAmount.toLocaleString("en-IN") : "0"}`
+                            )}
+                          </span>
+                        </>
                       )}
-                    </strong>
+                    </button>
                   </div>
-
-                  <button
-                    type="submit"
-                    disabled={isLoadingGateway}
-                    className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] px-8 py-3.5 text-sm sm:text-base font-bold text-[#FFFDF7] border-2 border-[#C59B27]/85 shadow-md active:scale-[0.99] disabled:opacity-60 transition duration-200 cursor-pointer leading-snug"
-                  >
-                    {isLoadingGateway ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>
-                          {t(
-                            "Opening Razorpay...",
-                            "ಪಾವತಿ ವಿಂಡೋ ತೆರೆಯುತ್ತಿದೆ..."
-                          )}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <CreditCard className="w-4 h-4 text-[#F4D078]" />
-                        <span>
-                          {t(
-                            `Donate ₹${displayAmount > 0 ? displayAmount.toLocaleString("en-IN") : "0"}`,
-                            `ದೇಣಿಗೆ ನೀಡಿ ₹${displayAmount > 0 ? displayAmount.toLocaleString("en-IN") : "0"}`
-                          )}
-                        </span>
-                      </>
-                    )}
-                  </button>
                 </div>
               </form>
             </div>
           )}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </div>
   );
