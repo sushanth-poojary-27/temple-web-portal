@@ -15,6 +15,7 @@ import {
 import { siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import SocialIcon from "@/components/SocialIcon";
+import Reveal from "@/components/Reveal";
 import SectionDividerBanner from "@/components/SectionDividerBanner";
 
 export default function ContactSection() {
@@ -51,10 +52,11 @@ export default function ContactSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Single Unified 2-Column Card */}
-        <div className="temple-card p-5 sm:p-7 lg:p-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Left Column (lg:col-span-7): Contact, Hours & Social Buttons */}
-            <div className="lg:col-span-7 min-w-0 space-y-4">
+        <Reveal variant="left-to-right" delay={0}>
+          <div className="temple-card p-5 sm:p-7 lg:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              {/* Left Column (lg:col-span-7): Contact, Hours & Social Buttons */}
+              <div className="lg:col-span-7 min-w-0 space-y-4">
               {/* Regd. Pill + Temple Title */}
               <div className="space-y-1.5">
                 <span className="inline-block rounded-full bg-[#F7F0E2] px-3 py-0.5 text-xs font-bold text-[#7A1C1C] border border-[#C59B27]/60">
@@ -133,16 +135,16 @@ export default function ContactSection() {
                     </span>
                   </a>
 
-                  {/* 2. Secondary High-Contrast Gold Email Button */}
+                  {/* 2. Primary Gold Email Button */}
                   <a
                     href={siteData.contact.emailHref}
                     aria-label={t(
                       `Email Temple Office at ${siteData.contact.emailDisplay}`,
                       `ಟ್ರಸ್ಟ್ ಕಚೇರಿಗೆ ಇಮೇಲ್ ಕಳುಹಿಸಿ ${siteData.contact.emailDisplay}`
                     )}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-[#9A6B16] hover:bg-[#7A1C1C] active:scale-[0.99] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white border border-[#7A1C1C]/20 shadow-sm transition"
+                    className="flex-1 sm:flex-initial btn-temple-primary text-xs sm:text-sm px-4 py-2.5 min-h-[44px]"
                   >
-                    <Mail className="w-4 h-4 text-white shrink-0" />
+                    <Mail className="w-4 h-4 text-[#1C1C1C] shrink-0" />
                     <span className="whitespace-nowrap">
                       {t("Email Temple Office", "ಟ್ರಸ್ಟ್ ಕಚೇರಿಗೆ ಇಮೇಲ್")}
                     </span>
@@ -180,30 +182,37 @@ export default function ContactSection() {
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {siteData.socialLinks.map((item) => (
-                    <a
-                      key={item.id}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t(
-                        `Follow ${siteData.shortName} on ${item.label}`,
-                        `${siteData.shortNameKn} ${item.labelKn} ಪುಟಕ್ಕೆ ಭೇಟಿ ನೀಡಿ`
-                      )}
-                      className="min-w-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl border border-[#C59B27]/50 bg-[#FDF8EE] text-[#4A1C1C] font-medium text-sm shadow-xs hover:border-[#7A1C1C] hover:bg-[#F5EBDA] active:scale-[0.99] transition"
-                    >
-                      <SocialIcon platform={item.id} className="w-4 h-4 shrink-0" />
-                      <span className="truncate">
-                        {t(item.label, item.labelKn)}
-                      </span>
-                    </a>
-                  ))}
+                  {siteData.socialLinks.map((item) => {
+                    const isWhatsApp = item.id === "whatsapp";
+                    return (
+                      <a
+                        key={item.id}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t(
+                          `Follow ${siteData.shortName} on ${item.label}`,
+                          `${siteData.shortNameKn} ${item.labelKn} ಪುಟಕ್ಕೆ ಭೇಟಿ ನೀಡಿ`
+                        )}
+                        className={`min-w-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl border font-semibold text-sm shadow-xs active:scale-[0.98] transition ${
+                          isWhatsApp
+                            ? "border-[#15803D] bg-[#15803D] text-white hover:bg-[#166534]"
+                            : "border-[#E5D3A3] bg-[#FFFDF8] text-[#6A0D01] hover:border-[#6A0D01] hover:bg-[#FFF6DC]"
+                        }`}
+                      >
+                        <SocialIcon platform={item.id} className="w-4 h-4 shrink-0" />
+                        <span className="truncate">
+                          {t(item.label, item.labelKn)}
+                        </span>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
-            </div>
+              </div>
 
-            {/* Right Column (lg:col-span-5): Compact Map + Attached Directions CTA */}
-            <div className="lg:col-span-5 min-w-0 flex flex-col gap-3">
+              {/* Right Column (lg:col-span-5): Compact Map + Attached Directions CTA */}
+              <div className="lg:col-span-5 min-w-0 flex flex-col gap-3">
               <div className="relative w-full h-[240px] sm:h-[300px] rounded-xl overflow-hidden border border-[#C59B27]/50 bg-[#EFE6D4] shadow-xs">
                 <iframe
                   title={t(
@@ -240,9 +249,10 @@ export default function ContactSection() {
                 </span>
                 <ArrowUpRight className="w-4 h-4 text-[#F0AE3B] shrink-0" />
               </a>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
