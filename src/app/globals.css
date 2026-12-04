@@ -30,20 +30,29 @@
     @apply bg-[#FFFDF8] border border-[#E5D3A3] rounded-2xl shadow-[0_8px_24px_-8px_rgba(106,13,1,0.10)];
   }
 
+  .temple-card-interactive {
+    @apply bg-[#FFFDF8] border border-[#E5D3A3] rounded-2xl shadow-[0_8px_24px_-8px_rgba(106,13,1,0.10)] transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_14px_28px_-8px_rgba(106,13,1,0.18)] hover:border-[#F0AE3B] active:scale-[0.985] motion-reduce:transition-none motion-reduce:transform-none;
+  }
+
+  .btn-gold-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
   .btn-temple-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] font-bold rounded-xl min-h-[48px] px-6 shadow-sm active:scale-[0.98] transition-all cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] font-bold rounded-xl min-h-[48px] px-6 shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none cursor-pointer;
   }
 
   .btn-temple-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-[#FFFDF8] hover:bg-[#FFF6DC] text-[#6A0D01] border-[1.5px] border-[#6A0D01] font-semibold rounded-xl min-h-[46px] px-5 active:scale-[0.98] transition-all cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 bg-[#FFFDF8] hover:bg-[#FFF6DC] text-[#6A0D01] border-[1.5px] border-[#6A0D01] font-semibold rounded-xl min-h-[46px] px-5 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none cursor-pointer;
   }
 
   .btn-temple-maroon {
-    @apply inline-flex items-center justify-center gap-2 bg-[#6A0D01] hover:bg-[#520a01] text-white font-semibold rounded-xl min-h-[46px] px-5 shadow-sm active:scale-[0.98] transition-all cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 bg-[#6A0D01] hover:bg-[#520a01] text-white font-semibold rounded-xl min-h-[46px] px-5 shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none cursor-pointer;
   }
 
   .btn-temple-pill {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full min-h-[38px] px-4 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-all cursor-pointer;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full min-h-[38px] px-4 text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none cursor-pointer;
   }
 }
 
@@ -158,7 +167,49 @@ html[lang="kn"] .font-serif {
   }
 }
 
+@keyframes temple-gold-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes temple-member-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .animate-member-enter {
+    animation: temple-member-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+  }
+
+  .btn-gold-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 253, 248, 0) 0%,
+      rgba(255, 253, 248, 0.36) 50%,
+      rgba(255, 253, 248, 0) 100%
+    );
+    pointer-events: none;
+    animation: temple-gold-shimmer 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
   .animate-temple-hero-breath {
     animation: temple-hero-breath 22s ease-in-out alternate infinite;
     will-change: transform;
