@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { AlertCircle, CheckCircle2, Loader2, MapPin } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   INDIAN_PINCODE_REGEX,
@@ -150,166 +150,153 @@ export default function StructuredAddressFields({
   };
 
   return (
-    <div className="space-y-4 rounded-xl bg-[#FDF8EE]/70 p-4 sm:p-5 border border-[#C59B27]/50">
-      <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#7A1C1C]">
-        <MapPin className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
-        <span>{t("Address Details", "ವಿಳಾಸದ ವಿವರಗಳು")}</span>
+    <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+      {/* 1. Street / Village / Locality * (sm:col-span-5) */}
+      <div className="sm:col-span-5 min-w-0 space-y-1.5">
+        <label
+          htmlFor={`${idPrefix}-street`}
+          className="block text-xs sm:text-sm font-bold text-[#4A1C1C] leading-snug"
+        >
+          {t("Street / Village / Locality", "ರಸ್ತೆ / ಗ್ರಾಮ / ಬಡಾವಣೆ")}{" "}
+          <span className="text-red-600">*</span>
+        </label>
+        <input
+          id={`${idPrefix}-street`}
+          name="street"
+          type="text"
+          required
+          value={values.street}
+          onChange={handleInputChange}
+          placeholder={t(
+            "House No., Village / Street",
+            "ಮನೆ ಸಂಖ್ಯೆ, ಗ್ರಾಮ / ರಸ್ತೆ"
+          )}
+          className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+            errors.street
+              ? "border-red-500 focus:ring-red-500"
+              : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
+          }`}
+        />
+        {errors.street && (
+          <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{errors.street}</span>
+          </p>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-        {/* 1. Street / Village / Locality */}
-        <div className="sm:col-span-8 min-w-0 space-y-1.5">
-          <label
-            htmlFor={`${idPrefix}-street`}
-            className="block text-sm font-bold text-[#4A1C1C] leading-snug break-words"
-          >
-            {t("Street / Village / Locality", "ರಸ್ತೆ / ಗ್ರಾಮ / ಬಡಾವಣೆ")}{" "}
-            <span className="text-red-600">*</span>
-          </label>
+      {/* 2. 6-Digit Pincode * (sm:col-span-2) */}
+      <div className="sm:col-span-2 min-w-0 space-y-1.5">
+        <label
+          htmlFor={`${idPrefix}-pincode`}
+          className="block text-xs sm:text-sm font-bold text-[#4A1C1C] leading-snug truncate"
+        >
+          {t("6-Digit Pincode", "ಪಿನ್ ಕೋಡ್")}{" "}
+          <span className="text-red-600">*</span>
+        </label>
+        <div className="relative">
           <input
-            id={`${idPrefix}-street`}
-            name="street"
-            type="text"
+            id={`${idPrefix}-pincode`}
+            name="pincode"
+            type="tel"
+            inputMode="numeric"
+            maxLength={6}
             required
-            value={values.street}
+            value={values.pincode}
             onChange={handleInputChange}
-            placeholder={t(
-              "e.g. House No., Post Kemundel, Ulluru Village",
-              "ಉದಾ: ಮನೆ ಸಂಖ್ಯೆ, ಪೋಸ್ಟ್ ಕೆಮುಂಡೇಲ್, ಉಳ್ಳೂರು ಗ್ರಾಮ"
-            )}
-            className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FFFDF8] px-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
-              errors.street
+            placeholder="574119"
+            className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] pl-3 pr-7 py-2.5 text-sm font-semibold text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+              errors.pincode
                 ? "border-red-500 focus:ring-red-500"
-                : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
+                : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
             }`}
           />
-          {errors.street && (
-            <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{errors.street}</span>
-            </p>
-          )}
-        </div>
-
-        {/* 2. 6-Digit Pincode */}
-        <div className="sm:col-span-4 min-w-0 space-y-1.5">
-          <label
-            htmlFor={`${idPrefix}-pincode`}
-            className="block text-sm font-bold text-[#4A1C1C] leading-snug break-words"
-          >
-            {t("6-Digit Pincode", "6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್")}{" "}
-            <span className="text-red-600">*</span>
-          </label>
-          <div className="relative">
-            <input
-              id={`${idPrefix}-pincode`}
-              name="pincode"
-              type="tel"
-              inputMode="numeric"
-              maxLength={6}
-              required
-              value={values.pincode}
-              onChange={handleInputChange}
-              placeholder={t("e.g. 574119", "ಉದಾ: 574119")}
-              className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FFFDF8] pl-4 pr-9 py-3 text-sm sm:text-base font-semibold text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
-                errors.pincode
-                  ? "border-red-500 focus:ring-red-500"
-                  : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
-              }`}
+          {lookupStatus === "loading" && (
+            <Loader2
+              aria-hidden="true"
+              className="w-3.5 h-3.5 text-[#6A0D01] animate-spin absolute right-2 top-1/2 -translate-y-1/2"
             />
-            {lookupStatus === "loading" && (
-              <Loader2
-                aria-hidden="true"
-                className="w-4 h-4 text-[#7A1C1C] animate-spin absolute right-3 top-1/2 -translate-y-1/2"
-              />
-            )}
-            {lookupStatus === "resolved" && !errors.pincode && (
-              <CheckCircle2
-                aria-hidden="true"
-                className="w-4 h-4 text-emerald-600 absolute right-3 top-1/2 -translate-y-1/2"
-              />
-            )}
-          </div>
-          {errors.pincode ? (
-            <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{errors.pincode}</span>
-            </p>
-          ) : lookupStatus === "resolved" ? (
-            <p className="text-[11px] font-semibold text-emerald-700">
-              {t("City & State auto-filled", "ಜಿಲ್ಲೆ ಮತ್ತು ರಾಜ್ಯ ಸ್ವಯಂ ಭರ್ತಿಯಾಗಿದೆ")}
-            </p>
-          ) : lookupStatus === "manual" ? (
-            <p className="text-[11px] font-medium text-[#7A5420]">
-              {t(
-                "Please verify or enter City & State below",
-                "ದಯವಿಟ್ಟು ಕೆಳಗೆ ಜಿಲ್ಲೆ ಮತ್ತು ರಾಜ್ಯವನ್ನು ನಮೂದಿಸಿ"
-              )}
-            </p>
-          ) : null}
+          )}
+          {lookupStatus === "resolved" && !errors.pincode && (
+            <CheckCircle2
+              aria-hidden="true"
+              className="w-3.5 h-3.5 text-emerald-600 absolute right-2 top-1/2 -translate-y-1/2"
+            />
+          )}
         </div>
+        {errors.pincode ? (
+          <p className="text-[11px] font-semibold text-red-600 leading-tight">
+            {errors.pincode}
+          </p>
+        ) : lookupStatus === "resolved" ? (
+          <p className="text-[11px] font-semibold text-emerald-700 leading-tight">
+            {t("Auto-filled", "ಸ್ವಯಂ ಭರ್ತಿ")}
+          </p>
+        ) : lookupStatus === "manual" ? (
+          <p className="text-[11px] font-medium text-[#7A5420] leading-tight">
+            {t("Enter City & State", "ನಗರ / ರಾಜ್ಯ ನಮೂದಿಸಿ")}
+          </p>
+        ) : null}
       </div>
 
-      {/* 3. City / District & State in a 2-column row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="min-w-0 space-y-1.5">
-          <label
-            htmlFor={`${idPrefix}-city`}
-            className="block text-sm font-bold text-[#4A1C1C] leading-snug break-words"
-          >
-            {t("City / District", "ನಗರ / ಜಿಲ್ಲೆ")}{" "}
-            <span className="text-red-600">*</span>
-          </label>
-          <input
-            id={`${idPrefix}-city`}
-            name="city"
-            type="text"
-            required
-            value={values.city}
-            onChange={handleInputChange}
-            placeholder={t("e.g. Udupi", "ಉದಾ: ಉಡುಪಿ")}
-            className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FFFDF8] px-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
-              errors.city
-                ? "border-red-500 focus:ring-red-500"
-                : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
-            }`}
-          />
-          {errors.city && (
-            <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{errors.city}</span>
-            </p>
-          )}
-        </div>
+      {/* 3. City / District * (sm:col-span-3) */}
+      <div className="sm:col-span-3 min-w-0 space-y-1.5">
+        <label
+          htmlFor={`${idPrefix}-city`}
+          className="block text-xs sm:text-sm font-bold text-[#4A1C1C] leading-snug truncate"
+        >
+          {t("City / District", "ನಗರ / ಜಿಲ್ಲೆ")}{" "}
+          <span className="text-red-600">*</span>
+        </label>
+        <input
+          id={`${idPrefix}-city`}
+          name="city"
+          type="text"
+          required
+          value={values.city}
+          onChange={handleInputChange}
+          placeholder={t("e.g. Udupi", "ಉದಾ: ಉಡುಪಿ")}
+          className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+            errors.city
+              ? "border-red-500 focus:ring-red-500"
+              : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
+          }`}
+        />
+        {errors.city && (
+          <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{errors.city}</span>
+          </p>
+        )}
+      </div>
 
-        <div className="min-w-0 space-y-1.5">
-          <label
-            htmlFor={`${idPrefix}-state`}
-            className="block text-sm font-bold text-[#4A1C1C] leading-snug break-words"
-          >
-            {t("State", "ರಾಜ್ಯ")} <span className="text-red-600">*</span>
-          </label>
-          <input
-            id={`${idPrefix}-state`}
-            name="state"
-            type="text"
-            required
-            value={values.state}
-            onChange={handleInputChange}
-            placeholder={t("e.g. Karnataka", "ಉದಾ: ಕರ್ನಾಟಕ")}
-            className={`w-full max-w-full min-h-[48px] rounded-xl bg-[#FFFDF8] px-4 py-3 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
-              errors.state
-                ? "border-red-500 focus:ring-red-500"
-                : "border-[#C59B27]/70 focus:border-[#7A1C1C] focus:ring-[#7A1C1C]/30"
-            }`}
-          />
-          {errors.state && (
-            <p className="text-xs font-semibold text-red-600 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{errors.state}</span>
-            </p>
-          )}
-        </div>
+      {/* 4. State * (sm:col-span-2) */}
+      <div className="sm:col-span-2 min-w-0 space-y-1.5">
+        <label
+          htmlFor={`${idPrefix}-state`}
+          className="block text-xs sm:text-sm font-bold text-[#4A1C1C] leading-snug truncate"
+        >
+          {t("State", "ರಾಜ್ಯ")} <span className="text-red-600">*</span>
+        </label>
+        <input
+          id={`${idPrefix}-state`}
+          name="state"
+          type="text"
+          required
+          value={values.state}
+          onChange={handleInputChange}
+          placeholder={t("Karnataka", "ಕರ್ನಾಟಕ")}
+          className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
+            errors.state
+              ? "border-red-500 focus:ring-red-500"
+              : "border-[#E5D3A3] focus:border-[#6A0D01] focus:ring-[#6A0D01]/25"
+          }`}
+        />
+        {errors.state && (
+          <p className="text-[11px] font-semibold text-red-600 leading-tight">
+            {errors.state}
+          </p>
+        )}
       </div>
     </div>
   );
