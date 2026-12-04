@@ -8,6 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
+import Reveal from "@/components/Reveal";
 import CommitteeMemberCard from "@/components/CommitteeMemberCard";
 
 interface CommitteePageClientProps {
@@ -78,12 +79,15 @@ export default function CommitteePageClient({
                         </span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                        {womensWingMembers.map((member) => (
-                          <CommitteeMemberCard
+                        {womensWingMembers.map((member, idx) => (
+                          <Reveal
                             key={member.id}
-                            member={member}
-                            showSubGroupLabel
-                          />
+                            variant="up"
+                            delay={(idx % 4) * 0.08}
+                            className="h-full"
+                          >
+                            <CommitteeMemberCard member={member} showSubGroupLabel />
+                          </Reveal>
                         ))}
                       </div>
                     </div>
@@ -99,12 +103,15 @@ export default function CommitteePageClient({
                         </span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                        {advisoryMembers.map((member) => (
-                          <CommitteeMemberCard
+                        {advisoryMembers.map((member, idx) => (
+                          <Reveal
                             key={member.id}
-                            member={member}
-                            showSubGroupLabel
-                          />
+                            variant="up"
+                            delay={(idx % 4) * 0.08}
+                            className="h-full"
+                          >
+                            <CommitteeMemberCard member={member} showSubGroupLabel />
+                          </Reveal>
                         ))}
                       </div>
                     </div>
@@ -131,8 +138,15 @@ export default function CommitteePageClient({
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                    {section.members.map((member) => (
-                      <CommitteeMemberCard key={member.id} member={member} />
+                    {section.members.map((member, idx) => (
+                      <Reveal
+                        key={member.id}
+                        variant="up"
+                        delay={(idx % 4) * 0.08}
+                        className="h-full"
+                      >
+                        <CommitteeMemberCard member={member} />
+                      </Reveal>
                     ))}
                   </div>
                 </section>
