@@ -14,6 +14,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
+import Reveal from "@/components/Reveal";
 import SocialIcon from "@/components/SocialIcon";
 
 interface TimeLeft {
@@ -65,6 +66,14 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
   }, []);
 
   const countdown = getTimeLeft(event.isoDate, nowMs);
+  const eventOrigin = `/events/${event.slug}`;
+  const isCategoryRoute =
+    event.galleryCategory === "varshik-pooja" ||
+    event.galleryCategory === "navaratri" ||
+    event.galleryCategory === "temple-moments";
+  const galleryPhotosHref = isCategoryRoute
+    ? `/gallery/${event.galleryCategory}?from=${eventOrigin}`
+    : `/gallery?category=${event.galleryCategory}&from=${eventOrigin}`;
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F5EED1] text-[#1C1C1C]">
@@ -72,7 +81,7 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
 
       <PageHeader
         backHref="/#festivals"
-        backLabelEn="Back to Festivals"
+        backLabelEn="Back to Events"
         backLabelKn="ಉತ್ಸವಗಳಿಗೆ ಹಿಂತಿರುಗಿ"
         eyebrowEn={event.badge}
         eyebrowKn={event.badgeKn}
@@ -83,115 +92,121 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
       />
 
       <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-          {/* Main Event Detail Card */}
-          <article className="temple-card overflow-hidden p-5 sm:p-8 md:p-10 space-y-8">
-            {/* Full 4:3 Invitation Banner */}
-            <div className="relative aspect-[4/3] w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-[#E5D3A3] bg-[#FFF6DC]">
-              <Image
-                src={event.image}
-                alt={t(event.title, event.titleKn)}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 672px"
-                className="object-cover object-center"
-              />
-            </div>
-
-            {/* Live Automatic IST Countdown Timer */}
-            <div className="max-w-xl mx-auto rounded-2xl bg-amber-900 text-amber-50 p-4 sm:p-6 border-2 border-amber-600 shadow-md space-y-3">
-              <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200">
-                <Clock className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>
-                  {t("Live Countdown (IST)", "ನೇರ ಕ್ಷಣಗಣನೆ (ಭಾರತೀಯ ಸಮಯ)")}
-                </span>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+          {/* Card 1: Invitation Banner + Live IST Countdown */}
+          <Reveal variant="card-open" delay={0}>
+            <div className="temple-card overflow-hidden p-5 sm:p-8 space-y-6">
+              {/* Full 4:3 Invitation Banner */}
+              <div className="group relative aspect-[4/3] w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-[#E5D3A3] bg-[#FFF6DC]">
+                <Image
+                  src={event.image}
+                  alt={t(event.title, event.titleKn)}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 672px"
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 group-hover:translate-x-1"
+                />
               </div>
 
-              {countdown?.isPast ? (
-                <div className="rounded-xl bg-amber-950/70 border border-amber-700/80 py-3 px-4 text-center text-sm sm:text-base font-bold text-amber-200">
-                  {t(event.pastLabel, event.pastLabelKn)}
+              {/* Live Automatic IST Countdown Timer */}
+              <div className="max-w-xl mx-auto rounded-2xl bg-[#6A0D01] text-[#FFFDF8] p-4 sm:p-6 border-2 border-[#F0AE3B]/80 shadow-md space-y-3">
+                <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#F0AE3B]">
+                  <Clock className="w-4 h-4 text-[#F0AE3B] shrink-0" />
+                  <span>
+                    {t("Live Countdown (IST)", "ನೇರ ಕ್ಷಣಗಣನೆ (ಭಾರತೀಯ ಸಮಯ)")}
+                  </span>
                 </div>
-              ) : (
-                <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
-                  {[
-                    {
-                      label: t("Days", "ದಿನಗಳು"),
-                      value: countdown ? countdown.days : "--",
-                    },
-                    {
-                      label: t("Hrs", "ಗಂಟೆ"),
-                      value: countdown ? countdown.hours : "--",
-                    },
-                    {
-                      label: t("Mins", "ನಿಮಿಷ"),
-                      value: countdown ? countdown.minutes : "--",
-                    },
-                    {
-                      label: t("Secs", "ಸೆಕೆಂಡ್"),
-                      value: countdown ? countdown.seconds : "--",
-                    },
-                  ].map((unit) => (
-                    <div
-                      key={unit.label}
-                      className="rounded-xl bg-amber-950/80 border border-amber-700/80 py-3 px-1.5 sm:px-3"
-                    >
-                      <div className="text-xl sm:text-3xl font-extrabold text-amber-300 font-mono">
-                        {typeof unit.value === "number"
-                          ? String(unit.value).padStart(2, "0")
-                          : unit.value}
-                      </div>
-                      <div className="mt-1 text-[11px] sm:text-xs font-semibold uppercase text-amber-100/90 leading-snug">
-                        {unit.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
 
-            {/* Full Spiritual Description */}
-            <div className="rounded-2xl bg-amber-50/80 p-5 sm:p-6 border border-amber-200 space-y-2">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-amber-900">
+                {countdown?.isPast ? (
+                  <div className="rounded-xl bg-[#520a01]/80 border border-[#F0AE3B]/50 py-3 px-4 text-center text-sm sm:text-base font-bold text-[#F0AE3B]">
+                    {t(event.pastLabel, event.pastLabelKn)}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+                    {[
+                      {
+                        label: t("Days", "ದಿನಗಳು"),
+                        value: countdown ? countdown.days : "--",
+                      },
+                      {
+                        label: t("Hrs", "ಗಂಟೆ"),
+                        value: countdown ? countdown.hours : "--",
+                      },
+                      {
+                        label: t("Mins", "ನಿಮಿಷ"),
+                        value: countdown ? countdown.minutes : "--",
+                      },
+                      {
+                        label: t("Secs", "ಸೆಕೆಂಡ್"),
+                        value: countdown ? countdown.seconds : "--",
+                      },
+                    ].map((unit) => (
+                      <div
+                        key={unit.label}
+                        className="rounded-xl bg-[#520a01]/85 border border-[#F0AE3B]/45 py-3 px-1.5 sm:px-3"
+                      >
+                        <div className="text-xl sm:text-3xl font-extrabold text-[#F0AE3B] font-mono">
+                          {typeof unit.value === "number"
+                            ? String(unit.value).padStart(2, "0")
+                            : unit.value}
+                        </div>
+                        <div className="mt-1 text-[11px] sm:text-xs font-semibold uppercase text-[#FFFDF8]/90 leading-snug">
+                          {unit.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Card 2: Full Spiritual Description */}
+          <Reveal variant="card-open" delay={0.08}>
+            <div className="temple-card p-5 sm:p-7 space-y-2.5">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-[#6A0D01]">
                 {t("About This Celebration", "ಉತ್ಸವದ ಮಹತ್ವ ಮತ್ತು ವಿವರ")}
               </h2>
-              <p className="text-sm sm:text-base text-amber-800 leading-relaxed break-words">
+              <p className="text-sm sm:text-base text-[#4A2511]/90 leading-relaxed break-words">
                 {t(event.fullDescription, event.fullDescriptionKn)}
               </p>
             </div>
+          </Reveal>
 
-            {/* Structured Programme Schedule Timeline */}
-            <div className="space-y-4">
+          {/* Card 3: Structured Programme Schedule Timeline */}
+          <Reveal variant="card-open" delay={0.08}>
+            <div className="temple-card p-5 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-amber-900 leading-snug">
+                <h2 className="text-lg sm:text-xl font-bold text-[#6A0D01] leading-snug">
                   {t("Programme Schedule", "ಪೂಜಾ ಕಾರ್ಯಕ್ರಮದ ವೇಳಾಪಟ್ಟಿ")}
                 </h2>
               </div>
 
               {event.scheduleDisclaimer && event.scheduleDisclaimerKn && (
-                <div className="flex items-start gap-2.5 rounded-xl bg-amber-100/80 border border-amber-300 px-4 py-3 text-xs sm:text-sm font-medium text-amber-900 leading-relaxed">
-                  <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 rounded-xl bg-[#FFF6DC] border border-[#E5D3A3] px-4 py-3 text-xs sm:text-sm font-medium text-[#6A0D01] leading-relaxed">
+                  <Info className="w-4 h-4 text-[#9A7214] shrink-0 mt-0.5" />
                   <span className="break-words">
                     {t(event.scheduleDisclaimer, event.scheduleDisclaimerKn)}
                   </span>
                 </div>
               )}
 
-              <ol className="relative border-l-2 border-amber-300 ml-3 space-y-5 pl-6">
+              <ol className="relative border-l-2 border-[#E5D3A3] ml-3 space-y-5 pl-6">
                 {event.schedule.map((item, idx) => (
                   <li key={`${event.slug}-step-${idx}`} className="relative">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-600 border-2 border-white shadow-sm"
+                      className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#F0AE3B] border-2 border-[#6A0D01] shadow-sm"
                     />
-                    <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 space-y-1.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-900 text-amber-100 px-3 py-0.5 text-xs font-bold">
-                        <Clock className="w-3 h-3 text-amber-400 shrink-0" />
+                    <div className="rounded-2xl bg-[#FAF7F2] border border-[#E5D3A3] p-4 space-y-1.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#6A0D01] text-[#FFFDF8] px-3 py-0.5 text-xs font-bold">
+                        <Clock className="w-3 h-3 text-[#F0AE3B] shrink-0" />
                         <span>{t(item.time, item.timeKn)}</span>
                       </span>
-                      <h3 className="text-sm sm:text-base font-bold text-amber-900 leading-snug break-words">
+                      <h3 className="text-sm sm:text-base font-bold text-[#1C1C1C] leading-snug break-words">
                         {t(item.title, item.titleKn)}
                       </h3>
-                      <p className="text-xs sm:text-sm text-amber-800 leading-relaxed break-words">
+                      <p className="text-xs sm:text-sm text-[#4A2511]/90 leading-relaxed break-words">
                         {t(item.note, item.noteKn)}
                       </p>
                     </div>
@@ -199,13 +214,15 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
                 ))}
               </ol>
             </div>
+          </Reveal>
 
-            {/* Bottom Offer Seva, WhatsApp Inquire & Previous Year Photos CTAs */}
-            <div className="pt-4 border-t border-amber-200 space-y-3">
+          {/* Card 4: Action Buttons (Offer Seva, Inquire on WhatsApp, View Previous Year Photos ->) */}
+          <Reveal variant="card-open" delay={0.08}>
+            <div className="temple-card p-5 sm:p-7 space-y-3">
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
-                  href="/donate/seva"
-                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] bg-amber-800 hover:bg-amber-900 text-white font-semibold rounded-xl px-6 py-3 text-sm sm:text-base shadow-sm hover:brightness-105 active:scale-[0.99] transition duration-200 text-center leading-snug"
+                  href={`/donate/seva?from=${eventOrigin}`}
+                  className="flex-1 btn-temple-primary btn-gold-shimmer text-sm sm:text-base text-center leading-snug"
                 >
                   <HeartHandshake className="w-5 h-5 shrink-0" />
                   <span>{t(event.ctaLabel, event.ctaLabelKn)}</span>
@@ -215,7 +232,7 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
                   href="https://wa.me/919820790032"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-semibold px-5 py-3 text-sm sm:text-base active:scale-[0.99] transition duration-200 text-center leading-snug"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold px-5 py-3 text-sm sm:text-base shadow-sm active:scale-[0.98] transition-all text-center leading-snug"
                 >
                   <SocialIcon platform="whatsapp" className="w-5 h-5 shrink-0" />
                   <span>
@@ -225,10 +242,10 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
               </div>
 
               <Link
-                href={`/gallery?category=${event.galleryCategory}&from=events`}
-                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#C59B27] bg-white text-[#7A1C1C] hover:bg-[#FFF8E7] hover:border-[#7A1C1C] font-semibold px-5 py-3 text-sm sm:text-base shadow-xs active:scale-[0.99] transition duration-200 text-center leading-snug"
+                href={galleryPhotosHref}
+                className="btn-temple-secondary w-full text-sm sm:text-base text-center leading-snug"
               >
-                <Images className="w-4 h-4 text-[#9A7214] shrink-0" />
+                <Images className="w-4 h-4 shrink-0" />
                 <span>
                   {t(
                     "View Previous Year Photos →",
@@ -237,7 +254,7 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
                 </span>
               </Link>
             </div>
-          </article>
+          </Reveal>
         </div>
       </main>
 
