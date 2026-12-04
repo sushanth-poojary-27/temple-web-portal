@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { sevaList, siteData } from "@/data/siteData";
+import Reveal from "@/components/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 import {
@@ -385,7 +386,7 @@ export default function ReceiptPage() {
 
   if (receipt === undefined) {
     return (
-      <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EFE6] text-[#7A1C1C] flex items-center justify-center p-6">
+      <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EED1] text-[#6A0D01] flex items-center justify-center p-6">
         <p className="text-sm font-bold animate-pulse">
           {t("Loading confirmation...", "ದೃಢೀಕರಣ ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}
         </p>
@@ -395,35 +396,34 @@ export default function ReceiptPage() {
 
   if (!receipt) {
     return (
-      <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EFE6] text-[#2B1810] flex items-center justify-center px-4 py-8">
-        <div className="max-w-md w-full rounded-3xl bg-[#FDF8EE] p-6 sm:p-8 border-2 border-[#C59B27]/60 shadow-md text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-amber-100 text-[#7A1C1C] flex items-center justify-center mx-auto border border-[#C59B27]">
-            <FileWarning className="w-6 h-6" />
+      <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EED1] text-[#1C1C1C] flex items-center justify-center px-4 py-8">
+        <Reveal variant="card-open" delay={0} className="max-w-md w-full">
+          <div className="w-full temple-card p-6 sm:p-8 text-center space-y-4">
+            <div className="w-12 h-12 rounded-full bg-[#FFF6DC] text-[#6A0D01] flex items-center justify-center mx-auto border border-[#F0AE3B]">
+              <FileWarning className="w-6 h-6" />
+            </div>
+            <h1 className="text-xl font-serif font-bold text-[#6A0D01]">
+              {t("No Recent Receipt Found", "ಯಾವುದೇ ಇತ್ತೀಚಿನ ರಸೀದಿ ಕಂಡುಬಂದಿಲ್ಲ")}
+            </h1>
+            <p className="text-sm text-[#4A2511] leading-relaxed">
+              {t(
+                "We could not find an active Seva or Donation receipt in your current session. Please complete a booking or contribution first.",
+                "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ಸಕ್ರಿಯ ಸೇವೆ ಅಥವಾ ದೇಣಿಗೆ ರಸೀದಿ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಮೊದಲು ಸೇವಾ ನೋಂದಣಿ ಅಥವಾ ದೇಣಿಗೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ."
+              )}
+            </p>
+            <div className="pt-1 flex flex-col sm:flex-row gap-2.5">
+              <Link
+                href="/donate/seva"
+                className="flex-1 btn-temple-primary btn-gold-shimmer text-sm"
+              >
+                {t("Book a Seva", "ಸೇವೆ ಕಾಯ್ದಿರಿಸಿ")}
+              </Link>
+              <Link href="/" className="flex-1 btn-temple-secondary text-sm">
+                {t("Back to Home", "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}
+              </Link>
+            </div>
           </div>
-          <h1 className="text-xl font-serif font-bold text-[#7A1C1C]">
-            {t("No Recent Receipt Found", "ಯಾವುದೇ ಇತ್ತೀಚಿನ ರಸೀದಿ ಕಂಡುಬಂದಿಲ್ಲ")}
-          </h1>
-          <p className="text-sm text-[#4A2511] leading-relaxed">
-            {t(
-              "We could not find an active Seva or Donation receipt in your current session. Please complete a booking or contribution first.",
-              "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ಸಕ್ರಿಯ ಸೇವೆ ಅಥವಾ ದೇಣಿಗೆ ರಸೀದಿ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಮೊದಲು ಸೇವಾ ನೋಂದಣಿ ಅಥವಾ ದೇಣಿಗೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ."
-            )}
-          </p>
-          <div className="pt-1 flex flex-col sm:flex-row gap-2.5">
-            <Link
-              href="/donate/seva"
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#7A1C1C] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#5E1414] transition-colors"
-            >
-              {t("Book a Seva", "ಸೇವೆ ಕಾಯ್ದಿರಿಸಿ")}
-            </Link>
-            <Link
-              href="/"
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-xl border border-[#7A1C1C] bg-[#FAF7F2] px-5 py-2.5 text-sm font-bold text-[#7A1C1C] hover:bg-[#F2E9D8] transition-colors"
-            >
-              {t("Back to Home", "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}
-            </Link>
-          </div>
-        </div>
+        </Reveal>
       </div>
     );
   }
@@ -556,14 +556,15 @@ export default function ReceiptPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EFE6] print:bg-white text-[#2B1810] flex flex-col justify-center px-3.5 sm:px-6 pt-3 pb-20 sm:py-6 print:p-0">
+    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EED1] print:bg-white text-[#1C1C1C] flex flex-col justify-center px-3.5 sm:px-6 pt-3 pb-20 sm:py-6 print:p-0">
       {/* Printable Full Slip (Visible Only When Printing) */}
       <div className="hidden print:block w-full max-w-2xl mx-auto">
         <FullReceiptSlip receipt={receipt} language={language} t={t} />
       </div>
 
       {/* Interactive Confirmation Card */}
-      <div className="print:hidden max-w-xl w-full mx-auto rounded-3xl bg-[#FDF8EE] border-2 border-[#C59B27]/60 shadow-lg px-4 py-4 sm:p-6 space-y-3.5 sm:space-y-4">
+      <Reveal variant="card-open" delay={0} className="print:hidden max-w-xl w-full mx-auto">
+        <div className="w-full temple-card shadow-lg px-4 py-4 sm:p-6 space-y-3.5 sm:space-y-4">
         {/* Top Status Bar */}
         <div className="flex items-center justify-between gap-2">
           {IS_TEST_MODE ? (
@@ -657,20 +658,20 @@ export default function ReceiptPage() {
               </span>
             </div>
 
-            <div className="overflow-x-auto max-h-44 overflow-y-auto rounded-lg border border-[#C59B27]/50">
+            <div className="overflow-x-auto max-h-44 overflow-y-auto rounded-lg border border-[#E5D3A3]">
               <table className="w-full border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F6EEDC] text-[#7A1C1C]">
-                    <th className="py-1.5 px-2 text-center font-bold border-b border-[#C59B27]/50 w-8">
+                  <tr className="bg-[#6A0D01] text-white">
+                    <th className="py-2 px-2 text-center font-bold border-b border-[#6A0D01] w-8">
                       #
                     </th>
-                    <th className="py-1.5 px-2.5 text-left font-bold border-b border-[#C59B27]/50">
+                    <th className="py-2 px-2.5 text-left font-bold border-b border-[#6A0D01]">
                       {t("Name", "ಹೆಸರು")}
                     </th>
-                    <th className="py-1.5 px-2 text-left font-bold border-b border-[#C59B27]/50">
+                    <th className="py-2 px-2 text-left font-bold border-b border-[#6A0D01]">
                       {t("Rashi", "ರಾಶಿ")}
                     </th>
-                    <th className="py-1.5 px-2 text-left font-bold border-b border-[#C59B27]/50">
+                    <th className="py-2 px-2 text-left font-bold border-b border-[#6A0D01]">
                       {t("Nakshatra", "ನಕ್ಷತ್ರ")}
                     </th>
                   </tr>
@@ -752,16 +753,16 @@ export default function ReceiptPage() {
           </div>
         </div>
 
-        {/* Bottom Action Bar: Download PDF, Share & Back to Home */}
-        <div className="space-y-2 pt-0.5">
+        {/* Bottom Action Bar: Download PDF (Gold), Share & Back to Home */}
+        <div className="space-y-2.5 pt-0.5">
           <button
             type="button"
             onClick={() => void handleDownloadReceipt()}
-            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-sm hover:brightness-105 active:scale-[0.99] transition duration-200 cursor-pointer"
+            className="btn-temple-primary btn-gold-shimmer w-full text-xs sm:text-sm"
           >
             <Download className="w-4 h-4 shrink-0" />
             <span>
-              {t("Download PDF Receipt", "ಪಿಡಿಎಫ್ ರಸೀದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ")}
+              {t("Download Receipt (PDF)", "ಪಿಡಿಎಫ್ ರಸೀದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ")}
             </span>
           </button>
 
@@ -770,7 +771,7 @@ export default function ReceiptPage() {
               type="button"
               disabled={isSharing}
               onClick={() => void handleShareReceipt()}
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] disabled:opacity-60 text-white px-3 py-2 text-xs sm:text-sm font-semibold shadow-sm active:scale-[0.99] transition duration-200 cursor-pointer text-center leading-tight"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] disabled:opacity-60 text-white px-3 py-2 text-xs sm:text-sm font-semibold shadow-sm active:scale-[0.98] transition-all cursor-pointer text-center leading-tight"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -789,7 +790,7 @@ export default function ReceiptPage() {
 
             <Link
               href="/"
-              className="min-h-[44px] inline-flex items-center justify-center rounded-xl border-2 border-[#7A1C1C] bg-[#FAF7F2] hover:bg-[#F2E9D8] text-[#7A1C1C] px-3 py-2 text-xs sm:text-sm font-bold active:scale-[0.99] transition duration-200 text-center leading-tight"
+              className="btn-temple-secondary min-h-[44px] px-3 py-2 text-xs sm:text-sm text-center leading-tight"
             >
               {t("Back to Home", "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ")}
             </Link>
@@ -804,7 +805,8 @@ export default function ReceiptPage() {
             </p>
           )}
         </div>
-      </div>
+        </div>
+      </Reveal>
 
       {/* Off-screen Full Slip for Kannada html-to-image PDF Export */}
       <div
@@ -848,11 +850,11 @@ export default function ReceiptPage() {
             <button
               type="button"
               onClick={() => void handleDownloadReceipt()}
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] text-white px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer"
+              className="btn-temple-primary btn-gold-shimmer w-full text-sm"
             >
               <Download className="w-4 h-4 shrink-0" />
               <span>
-                {t("Download PDF Receipt", "ಪಿಡಿಎಫ್ ರಸೀದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ")}
+                {t("Download Receipt (PDF)", "ಪಿಡಿಎಫ್ ರಸೀದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ")}
               </span>
             </button>
           </div>
