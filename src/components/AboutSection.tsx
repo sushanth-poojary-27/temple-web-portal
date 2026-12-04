@@ -20,6 +20,7 @@ import {
 import { siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import CommitteeMemberCard from "@/components/CommitteeMemberCard";
+import Reveal from "@/components/Reveal";
 import SectionDividerBanner from "@/components/SectionDividerBanner";
 
 interface AboutSectionProps {
@@ -53,9 +54,9 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
         {/* Part 1: Compact Temple & Trust Summary Card + Expandable Details */}
         <div className="temple-card p-4 sm:p-6 md:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center">
-            {/* Left / Top: 4:3 Landscape Photo (Zero Grey Letterboxing) + Subtle Caption */}
-            <div className="lg:col-span-5 min-w-0 space-y-2">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-[#E5D3A3] bg-[#EFE6D4] shadow-sm">
+            {/* Left / Top: 4:3 Landscape Photo + Subtle Caption */}
+            <Reveal variant="left-to-right" delay={0} className="lg:col-span-5 min-w-0 space-y-2">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-[#E5D3A3] bg-[#EFE6D4] shadow-sm">
                 <Image
                   src="/assets/website-assets/first-temple-2008.png"
                   alt={t(
@@ -64,7 +65,7 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                   )}
                   fill
                   sizes="(max-width: 1024px) 100vw, 480px"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
                 />
               </div>
               <p className="text-[11px] sm:text-xs font-semibold text-[#6A0D01]/90 text-center tracking-wide">
@@ -73,103 +74,109 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                   "ಮೂಲ ಸನ್ನಿಧಾನ (2007) • ನೋಂದಾಯಿತ ಟ್ರಸ್ಟ್ 2008"
                 )}
               </p>
-            </div>
+            </Reveal>
 
             {/* Right / Bottom: Concise Scannable Summary + 2-Box Strip + Toggle Button */}
             <div className="lg:col-span-7 min-w-0 space-y-3.5 sm:space-y-4">
-              <div className="space-y-1.5">
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#6A0D01] leading-snug break-words">
-                  {t(
-                    siteData.trustProfile.legalName,
-                    siteData.trustProfile.legalNameKn
-                  )}
-                </h3>
-
-                <p className="text-xs sm:text-sm md:text-base text-[#4A2511]/90 font-medium leading-relaxed break-words">
-                  {t(
-                    "Conductors of Shree Durgaparameshwari Education Trust (Vidyanidhi) • Shree Devi Kripa, Ullur Village, Udupi – 574 119.",
-                    "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ (ವಿದ್ಯಾನಿಧಿ) ಸಂಚಾಲಕರು • ಶ್ರೀ ದೇವಿ ಕೃಪಾ, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಉಡುಪಿ – 574 119."
-                  )}
-                </p>
-              </div>
-
-              {/* Compact 2-Box Essential Strip (1-col Mobile / 2-col Desktop for Call & WhatsApp buttons) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
-                <div
-                  id="timings"
-                  className="scroll-mt-28 min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1 flex flex-col justify-center"
-                >
-                  <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#9A7214]">
-                    <Clock className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">
-                      {t("Daily Darshan", "ದೈನಂದಿನ ದರ್ಶನ")}
-                    </span>
-                  </p>
-                  <p className="text-xs sm:text-sm font-bold text-[#2B1810] leading-snug">
-                    {t("6:00 AM – 2:00 PM", "ಬೆಳಿಗ್ಗೆ 6:00 – 2:00")}
-                  </p>
-                  <p className="text-xs sm:text-sm font-bold text-[#2B1810] leading-snug">
-                    {t("4:00 PM – 8:30 PM", "ಸಂಜೆ 4:00 – 8:30")}
-                  </p>
-                </div>
-
-                <div className="min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#C59B27]/50 space-y-1.5 flex flex-col justify-center">
-                  <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#9A7214]">
-                    <Users className="w-3.5 h-3.5 shrink-0" />
-                    <span className="line-clamp-1">
-                      {t(
-                        siteData.trustProfile.founderLabel,
-                        siteData.trustProfile.founderLabelKn
-                      )}
-                    </span>
-                  </p>
-                  <p className="text-sm sm:text-base font-extrabold text-[#7A1C1C] leading-snug break-words">
+              <Reveal variant="left-to-right" delay={0.08}>
+                <div className="rounded-xl bg-[#FAF7F2] p-3.5 sm:p-4 border border-[#E5D3A3]/80 space-y-1.5">
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#6A0D01] leading-snug break-words">
                     {t(
-                      siteData.trustProfile.founderName,
-                      siteData.trustProfile.founderNameKn
+                      siteData.trustProfile.legalName,
+                      siteData.trustProfile.legalNameKn
+                    )}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm md:text-base text-[#4A2511]/90 font-medium leading-relaxed break-words">
+                    {t(
+                      "Conductors of Shree Durgaparameshwari Education Trust (Vidyanidhi) • Shree Devi Kripa, Ullur Village, Udupi – 574 119.",
+                      "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ (ವಿದ್ಯಾನಿಧಿ) ಸಂಚಾಲಕರು • ಶ್ರೀ ದೇವಿ ಕೃಪಾ, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಉಡುಪಿ – 574 119."
                     )}
                   </p>
-                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A2511] tabular-nums">
-                    <Phone className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
-                    <span>9964147270</span>
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    <a
-                      href="tel:+919964147270"
-                      aria-label={t(
-                        "Call Sri Dinesh Shanthi at 9964147270",
-                        "ಶ್ರೀ ದಿನೇಶ್ ಶಾಂತಿ ಅವರಿಗೆ ಕರೆ ಮಾಡಿ 9964147270"
-                      )}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 rounded-full text-xs font-semibold bg-[#7A1C1C] hover:bg-[#5E1414] text-[#FFFDF7] border border-[#C59B27]/80 shadow-xs transition-colors"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#F4D078] shrink-0" />
-                      <span>{t("Call", "ಕರೆ")}</span>
-                    </a>
-                    <a
-                      href="https://wa.me/919964147270"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t(
-                        "Message Sri Dinesh Shanthi on WhatsApp",
-                        "ಶ್ರೀ ದಿನೇಶ್ ಶಾಂತಿ ಅವರಿಗೆ ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ಕಳುಹಿಸಿ"
-                      )}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 rounded-full text-xs font-semibold bg-[#15803D] hover:bg-[#166534] text-white border border-[#15803D] shadow-xs transition-colors"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{t("WhatsApp", "ವಾಟ್ಸಾಪ್")}</span>
-                    </a>
-                  </div>
                 </div>
+              </Reveal>
+
+              {/* Compact 2-Box Essential Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
+                <Reveal variant="left-to-right" delay={0.16} className="h-full">
+                  <div
+                    id="timings"
+                    className="scroll-mt-28 h-full min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#E5D3A3] space-y-1 flex flex-col justify-center"
+                  >
+                    <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#9A7214]">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">
+                        {t("Daily Darshan", "ದೈನಂದಿನ ದರ್ಶನ")}
+                      </span>
+                    </p>
+                    <p className="text-xs sm:text-sm font-bold text-[#1C1C1C] leading-snug">
+                      {t("6:00 AM – 2:00 PM", "ಬೆಳಿಗ್ಗೆ 6:00 – 2:00")}
+                    </p>
+                    <p className="text-xs sm:text-sm font-bold text-[#1C1C1C] leading-snug">
+                      {t("4:00 PM – 8:30 PM", "ಸಂಜೆ 4:00 – 8:30")}
+                    </p>
+                  </div>
+                </Reveal>
+
+                <Reveal variant="left-to-right" delay={0.24} className="h-full">
+                  <div className="h-full min-w-0 rounded-xl bg-[#FAF7F2] p-3 sm:p-3.5 border border-[#E5D3A3] space-y-1.5 flex flex-col justify-center">
+                    <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#9A7214]">
+                      <Users className="w-3.5 h-3.5 shrink-0" />
+                      <span className="line-clamp-1">
+                        {t(
+                          siteData.trustProfile.founderLabel,
+                          siteData.trustProfile.founderLabelKn
+                        )}
+                      </span>
+                    </p>
+                    <p className="text-sm sm:text-base font-extrabold text-[#6A0D01] leading-snug break-words">
+                      {t(
+                        siteData.trustProfile.founderName,
+                        siteData.trustProfile.founderNameKn
+                      )}
+                    </p>
+                    <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A2511] tabular-nums">
+                      <Phone className="w-3.5 h-3.5 text-[#9A7214] shrink-0" />
+                      <span>9964147270</span>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      <a
+                        href="tel:+919964147270"
+                        aria-label={t(
+                          "Call Sri Dinesh Shanthi at 9964147270",
+                          "ಶ್ರೀ ದಿನೇಶ್ ಶಾಂತಿ ಅವರಿಗೆ ಕರೆ ಮಾಡಿ 9964147270"
+                        )}
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 rounded-full text-xs font-semibold bg-[#6A0D01] hover:bg-[#520a01] text-[#FFFDF8] border border-[#F0AE3B]/80 shadow-xs transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#F0AE3B] shrink-0" />
+                        <span>{t("Call", "ಕರೆ")}</span>
+                      </a>
+                      <a
+                        href="https://wa.me/919964147270"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t(
+                          "Message Sri Dinesh Shanthi on WhatsApp",
+                          "ಶ್ರೀ ದಿನೇಶ್ ಶಾಂತಿ ಅವರಿಗೆ ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ಕಳುಹಿಸಿ"
+                        )}
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 rounded-full text-xs font-semibold bg-[#15803D] hover:bg-[#166534] text-white border border-[#15803D] shadow-xs transition-colors"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{t("WhatsApp", "ವಾಟ್ಸಾಪ್")}</span>
+                      </a>
+                    </div>
+                  </div>
+                </Reveal>
               </div>
 
-              {/* Interactive Maroon Toggle Button */}
+              {/* Secondary Ivory/Maroon Toggle Button */}
               <div className="pt-1">
                 <button
                   type="button"
                   onClick={() => setIsExpanded((prev) => !prev)}
                   aria-expanded={isExpanded}
                   aria-controls="about-heritage-details"
-                  className="btn-temple-maroon w-full sm:w-auto text-xs sm:text-sm border border-[#F0AE3B]/75"
+                  className="btn-temple-secondary w-full sm:w-auto text-xs sm:text-sm"
                 >
                   <span>
                     {isExpanded
@@ -297,15 +304,17 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
       {/* Part 2: Compact 4-Card Homepage Committee Preview */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14 space-y-7">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          {leaders.map((member) => (
-            <CommitteeMemberCard key={member.id} member={member} />
+          {leaders.map((member, index) => (
+            <Reveal key={member.id} variant="up" delay={index * 0.08} className="h-full">
+              <CommitteeMemberCard member={member} />
+            </Reveal>
           ))}
         </div>
 
-        <div className="text-center pt-1">
+        <Reveal variant="up" delay={0.16} className="text-center pt-1">
           <Link
             href="/committee"
-            className="btn-temple-maroon text-sm sm:text-base border border-[#F0AE3B]/75"
+            className="btn-temple-secondary text-sm sm:text-base"
           >
             <span>
               {t(
@@ -315,7 +324,7 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
             </span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
