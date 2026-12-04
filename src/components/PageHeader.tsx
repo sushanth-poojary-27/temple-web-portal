@@ -1,9 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import SmartBackButton from "@/components/SmartBackButton";
 
 export interface PageHeaderProps {
   titleEn: string;
@@ -181,13 +180,11 @@ export default function PageHeader({
         {(backHref || actions) && (
           <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3 sm:mb-4">
             {backHref ? (
-              <Link
-                href={backHref}
-                className="btn-temple-pill bg-white/10 hover:bg-[#F0AE3B] text-white hover:text-[#1C1C1C] border border-[#F0AE3B]/75 shadow-xs"
-              >
-                <ArrowLeft className="w-4 h-4 shrink-0" />
-                <span>{t(backLabelEn, backLabelKn)}</span>
-              </Link>
+              <SmartBackButton
+                defaultHref={backHref}
+                defaultLabelEn={backLabelEn}
+                defaultLabelKn={backLabelKn}
+              />
             ) : (
               <span />
             )}
