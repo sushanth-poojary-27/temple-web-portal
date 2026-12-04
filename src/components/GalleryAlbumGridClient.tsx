@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   ChevronLeft,
@@ -14,9 +15,74 @@ import {
 } from "lucide-react";
 import type { GalleryAlbumPageData } from "@/types/gallery";
 import { useLanguage } from "@/context/LanguageContext";
+import { appendFromParam, normalizeSafeFromPath } from "@/lib/returnContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
+import Reveal from "@/components/Reveal";
+
+function AlbumRecommendationsBar({
+  nextAlbumRecommendation,
+  nextCategoryRecommendation,
+  safeFrom,
+}: {
+  nextAlbumRecommendation: GalleryAlbumPageData["nextAlbumRecommendation"];
+  nextCategoryRecommendation: GalleryAlbumPageData["nextCategoryRecommendation"];
+  safeFrom?: string | null;
+}) {
+  const { t } = useLanguage();
+
+  return (
+    <div className="temple-card p-4 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      {nextAlbumRecommendation && (
+        <Link
+          href={appendFromParam(nextAlbumRecommendation.href, safeFrom)}
+          replace
+          className="btn-temple-secondary rounded-full px-5 py-2.5 text-sm"
+        >
+          <span>
+            {t(nextAlbumRecommendation.label, nextAlbumRecommendation.labelKn)}
+          </span>
+          <ArrowRight className="w-4 h-4 shrink-0" />
+        </Link>
+      )}
+
+      <Link
+        href={appendFromParam(nextCategoryRecommendation.href, safeFrom)}
+        replace
+        className="btn-temple-maroon rounded-full px-5 py-2.5 text-sm border border-[#F0AE3B]/65 sm:ml-auto"
+      >
+        <span>
+          {t(
+            nextCategoryRecommendation.label,
+            nextCategoryRecommendation.labelKn
+          )}
+        </span>
+        <ArrowRight className="w-4 h-4 shrink-0" />
+      </Link>
+    </div>
+  );
+}
+
+function AlbumRecommendationsBarWithContext({
+  nextAlbumRecommendation,
+  nextCategoryRecommendation,
+}: {
+  nextAlbumRecommendation: GalleryAlbumPageData["nextAlbumRecommendation"];
+  nextCategoryRecommendation: GalleryAlbumPageData["nextCategoryRecommendation"];
+}) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const safeFrom = normalizeSafeFromPath(searchParams.get("from"), pathname);
+
+  return (
+    <AlbumRecommendationsBar
+      nextAlbumRecommendation={nextAlbumRecommendation}
+      nextCategoryRecommendation={nextCategoryRecommendation}
+      safeFrom={safeFrom}
+    />
+  );
+}
 
 interface GalleryAlbumGridClientProps {
   data: GalleryAlbumPageData;
@@ -176,68 +242,52 @@ export default function GalleryAlbumGridClient({
           {/* Responsive Photo Grid: 2 cols mobile, 3-4 cols desktop */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
             {photos.map((photo, index) => (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => {
-                  setIsZoomed(false);
-                  setActiveIndex(index);
-                }}
-                aria-label={t(
-                  `Open photo ${index + 1} of ${photos.length}: ${photo.alt}`,
-                  `ಚಿತ್ರ ${index + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
-                )}
-                className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EFE6D4] border border-[#C59B27]/55 shadow-sm hover:shadow-lg hover:border-[#7A1C1C] hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#7A1C1C] cursor-pointer text-left"
-              >
-                <img
-                  src={photo.src}
-                  alt={t(photo.alt, photo.altKn)}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                />
+              <Reveal key={photo.id} variant="card-open" delay={(index % 4) * 0.06}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsZoomed(false);
+                    setActiveIndex(index);
+                  }}
+                  aria-label={t(
+                    `Open photo ${index + 1} of ${photos.length}: ${photo.alt}`,
+                    `ಚಿತ್ರ ${index + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
+                  )}
+                  className="group relative aspect-[4/3] w-full temple-card-interactive overflow-hidden bg-[#EFE6D4] focus:outline-none focus:ring-2 focus:ring-[#6A0D01] cursor-pointer text-left"
+                >
+                  <img
+                    src={photo.src}
+                    alt={t(photo.alt, photo.altKn)}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                  />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2B1810]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
 
-                <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FAF7F2]/95 text-[#7A1C1C] border border-[#C59B27]/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
-                  <ZoomIn className="w-4 h-4" />
-                </span>
-              </button>
+                  <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FFFDF8]/95 text-[#6A0D01] border border-[#E5D3A3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
+                    <ZoomIn className="w-4 h-4" />
+                  </span>
+                </button>
+              </Reveal>
             ))}
           </div>
 
           {/* Bottom Recommendation Buttons (replace history to prevent back-button loops) */}
-          <div className="rounded-2xl bg-[#FDF8EE] border border-[#C59B27]/55 p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            {nextAlbumRecommendation && (
-              <Link
-                href={nextAlbumRecommendation.href}
-                replace
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#FAF7F2] hover:bg-[#F2E9D8] px-5 py-2.5 text-sm font-bold text-[#7A1C1C] border-2 border-[#C59B27]/70 hover:border-[#7A1C1C] transition-colors"
-              >
-                <span>
-                  {t(
-                    nextAlbumRecommendation.label,
-                    nextAlbumRecommendation.labelKn
-                  )}
-                </span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </Link>
-            )}
-
-            <Link
-              href={nextCategoryRecommendation.href}
-              replace
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#7A1C1C] hover:bg-[#5E1414] px-5 py-2.5 text-sm font-bold text-[#FFFDF7] border border-[#C59B27]/70 shadow-sm transition-colors sm:ml-auto"
-            >
-              <span>
-                {t(
-                  nextCategoryRecommendation.label,
-                  nextCategoryRecommendation.labelKn
-                )}
-              </span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
-          </div>
+          <Suspense
+            fallback={
+              <AlbumRecommendationsBar
+                nextAlbumRecommendation={nextAlbumRecommendation}
+                nextCategoryRecommendation={nextCategoryRecommendation}
+                safeFrom={null}
+              />
+            }
+          >
+            <AlbumRecommendationsBarWithContext
+              nextAlbumRecommendation={nextAlbumRecommendation}
+              nextCategoryRecommendation={nextCategoryRecommendation}
+            />
+          </Suspense>
         </div>
       </main>
 
