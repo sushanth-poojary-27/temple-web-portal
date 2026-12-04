@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { sevaList, siteData, type SevaItem } from "@/data/siteData";
 import { NAKSHATRA_OPTIONS, RASHI_OPTIONS } from "@/data/sankalpaOptions";
+import Reveal from "@/components/Reveal";
 import type {
   CreateRazorpayOrderResponse,
   RazorpayFailureResponse,
@@ -138,6 +139,7 @@ export default function SevaBookingPage() {
       nakshatra: "",
     },
   ]);
+  const [removingMemberId, setRemovingMemberId] = useState<string | null>(null);
 
   const [bookedBy, setBookedBy] = useState<string>("");
   const [isBookedByManuallyEdited, setIsBookedByManuallyEdited] =
@@ -317,18 +319,24 @@ export default function SevaBookingPage() {
 
   const handleRemoveMember = (idToRemove: string) => {
     clearBannerAlerts();
-    if (members.length <= 1) return;
-    setMembers((prev) => prev.filter((m) => m.id !== idToRemove));
-    setErrors((prev) => {
-      if (!prev.memberNames?.[idToRemove]) return prev;
-      const nextMemberNames = { ...prev.memberNames };
-      delete nextMemberNames[idToRemove];
-      return {
-        ...prev,
-        memberNames:
-          Object.keys(nextMemberNames).length > 0 ? nextMemberNames : undefined,
-      };
-    });
+    if (members.length <= 1 || removingMemberId === idToRemove) return;
+    setRemovingMemberId(idToRemove);
+    window.setTimeout(() => {
+      setMembers((prev) => prev.filter((m) => m.id !== idToRemove));
+      setRemovingMemberId((prev) => (prev === idToRemove ? null : prev));
+      setErrors((prev) => {
+        if (!prev.memberNames?.[idToRemove]) return prev;
+        const nextMemberNames = { ...prev.memberNames };
+        delete nextMemberNames[idToRemove];
+        return {
+          ...prev,
+          memberNames:
+            Object.keys(nextMemberNames).length > 0
+              ? nextMemberNames
+              : undefined,
+        };
+      });
+    }, 200);
   };
 
   const handleBookedByChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -724,7 +732,8 @@ export default function SevaBookingPage() {
 
       <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 min-w-0 space-y-5">
         {/* Main 3-Step Family Sankalpa Booking Card */}
-        <div className="min-w-0 temple-card p-4 sm:p-6 md:p-8">
+        <Reveal variant="card-open" delay={0} amount="some">
+          <div className="min-w-0 temple-card p-4 sm:p-6 md:p-8">
           {isGeneratingReceipt ? (
             <div
               role="status"
@@ -963,10 +972,15 @@ export default function SevaBookingPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {members.map((member, index) => {
                       const memberNameError = errors.memberNames?.[member.id];
+                      const isRemoving = removingMemberId === member.id;
                       return (
                         <div
                           key={member.id}
-                          className="min-w-0 rounded-xl border border-[#C59B27]/50 bg-[#FDF8EE]/80 p-4 space-y-3"
+                          className={`min-w-0 rounded-xl border border-[#E5D3A3] bg-[#FFF6DC]/45 p-4 space-y-3 transition-all duration-200 ${
+                            isRemoving
+                              ? "opacity-0 -translate-y-1.5 scale-[0.98] pointer-events-none"
+                              : "animate-member-enter opacity-100 translate-y-0 scale-100"
+                          }`}
                         >
                           {/* Card Header Row */}
                           <div className="flex items-center justify-between gap-2">
@@ -1103,7 +1117,7 @@ export default function SevaBookingPage() {
                     type="button"
                     disabled={members.length >= MAX_FAMILY_MEMBERS}
                     onClick={handleAddMember}
-                    className="w-full min-h-[48px] inline-flex items-center justify-center rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] active:scale-[0.99] text-[#FFFDF7] border-2 border-[#C59B27]/80 px-5 py-3 text-sm sm:text-base font-bold shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition duration-200 cursor-pointer"
+                    className="btn-temple-maroon w-full text-sm sm:text-base border border-[#F0AE3B]/65 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {members.length >= MAX_FAMILY_MEMBERS
                       ? t(
@@ -1550,7 +1564,7 @@ export default function SevaBookingPage() {
                     <button
                       type="submit"
                       disabled={isLoadingGateway}
-                      className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#7A1C1C] hover:bg-[#5E1414] text-white font-semibold text-sm sm:text-base shadow-md inline-flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-60 transition duration-200 cursor-pointer"
+                      className="btn-temple-primary btn-gold-shimmer w-full sm:w-auto text-sm sm:text-base disabled:opacity-60"
                     >
                       {isLoadingGateway ? (
                         <>
@@ -1564,7 +1578,7 @@ export default function SevaBookingPage() {
                         </>
                       ) : (
                         <>
-                          <CreditCard className="w-4 h-4 text-[#F4D078] shrink-0" />
+                          <CreditCard className="w-4 h-4 text-[#1C1C1C] shrink-0" />
                           <span>
                             {t(
                               `Proceed to Pay ₹${totalAmount.toLocaleString("en-IN")}`,
@@ -1579,7 +1593,8 @@ export default function SevaBookingPage() {
               </form>
             </div>
           )}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </div>
   );
