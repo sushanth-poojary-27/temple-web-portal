@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -14,6 +14,12 @@ import {
 } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  TEMPLE_EMAIL_MAILTO,
+  TEMPLE_GMAIL_COMPOSE_URL,
+  copyTextSafe,
+  isMobileOrTouchDevice,
+} from "@/lib/emailAction";
 import SocialIcon from "@/components/SocialIcon";
 import Reveal from "@/components/Reveal";
 import SectionDividerBanner from "@/components/SectionDividerBanner";
@@ -21,15 +27,42 @@ import SectionDividerBanner from "@/components/SectionDividerBanner";
 export default function ContactSection() {
   const { t } = useLanguage();
   const [emailCopied, setEmailCopied] = useState(false);
+  const [gmailToastVisible, setGmailToastVisible] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(siteData.contact.emailDisplay);
+    const copied = await copyTextSafe(siteData.contact.emailDisplay);
+    if (copied) {
       setEmailCopied(true);
-      setTimeout(() => setEmailCopied(false), 2000);
-    } catch {
-      // Fallback no-op if clipboard permission is unavailable
+      window.setTimeout(() => setEmailCopied(false), 2000);
     }
+  };
+
+  const handleEmailOfficeClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (isMobileOrTouchDevice()) {
+      return;
+    }
+
+    e.preventDefault();
+    window.open(TEMPLE_GMAIL_COMPOSE_URL, "_blank", "noopener,noreferrer");
+    void copyTextSafe(siteData.contact.emailDisplay);
+
+    setGmailToastVisible(true);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      toastTimerRef.current = null;
+      setGmailToastVisible(false);
+    }, 3500);
   };
 
   return (
@@ -103,18 +136,18 @@ export default function ContactSection() {
               </div>
 
               {/* Tactile Contact Action Buttons */}
-              <div className="space-y-2.5 pt-0.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#4A1C1C]">
+              <div className="space-y-2.5 pt-0.5 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-x-3 gap-y-1 min-w-0 max-w-full">
+                  <p className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#4A1C1C] min-w-0 max-w-full">
                     <ShieldCheck className="w-4 h-4 text-[#9A7214] shrink-0" />
-                    <span>
+                    <span className="break-words">
                       {t(
                         `${siteData.supervisor.designation}: ${siteData.supervisor.name}`,
                         `${siteData.supervisor.designationKn}: ${siteData.supervisor.nameKn}`
                       )}
                     </span>
                   </p>
-                  <span className="text-xs font-medium text-[#6B4A35] break-all">
+                  <span className="min-w-0 max-w-full text-xs font-medium text-[#6B4A35] break-all">
                     {siteData.contact.emailDisplay}
                   </span>
                 </div>
@@ -137,7 +170,8 @@ export default function ContactSection() {
 
                   {/* 2. Primary Gold Email Button */}
                   <a
-                    href={siteData.contact.emailHref}
+                    href={TEMPLE_EMAIL_MAILTO}
+                    onClick={handleEmailOfficeClick}
                     aria-label={t(
                       `Email Temple Office at ${siteData.contact.emailDisplay}`,
                       `ಟ್ರಸ್ಟ್ ಕಚೇರಿಗೆ ಇಮೇಲ್ ಕಳುಹಿಸಿ ${siteData.contact.emailDisplay}`
@@ -254,6 +288,22 @@ export default function ContactSection() {
           </div>
         </Reveal>
       </div>
+
+      {gmailToastVisible && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#6A0D01] text-[#FFFDF8] border border-[#F0AE3B] px-4 py-2 text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2 whitespace-nowrap"
+        >
+          <Check className="w-4 h-4 text-[#F0AE3B] shrink-0" />
+          <span>
+            {t(
+              "Email copied — opening Gmail...",
+              "ಇಮೇಲ್ ನಕಲಿಸಲಾಗಿದೆ — Gmail ತೆರೆಯಲಾಗುತ್ತಿದೆ..."
+            )}
+          </span>
+        </div>
+      )}
     </section>
   );
 }
