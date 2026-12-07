@@ -303,9 +303,9 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
 
       {/* Part 2: Compact 4-Card Homepage Committee Preview */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14 space-y-7">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
           {leaders.map((member, index) => (
-            <Reveal key={member.id} variant="up" delay={index * 0.08} className="h-full">
+            <Reveal key={member.id} variant="up" delay={index * 0.08} className="h-full flex flex-col">
               <CommitteeMemberCard member={member} />
             </Reveal>
           ))}
