@@ -1,12 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import SocialIcon from "@/components/SocialIcon";
+import {
+  TEMPLE_EMAIL_MAILTO,
+  TEMPLE_GMAIL_COMPOSE_URL,
+  copyTextSafe,
+  isMobileOrTouchDevice,
+} from "@/lib/emailAction";
 
 const COMPACT_FOOTER_LINKS = [
   {
@@ -106,13 +112,39 @@ function SacredFooterFiligree({ className = "" }: { className?: string }) {
 export default function Footer() {
   const { t } = useLanguage();
   const [currentYear, setCurrentYear] = useState(2026);
+  const [footerEmailStatus, setFooterEmailStatus] = useState(false);
+  const emailTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const timerId = window.setTimeout(() => {
       setCurrentYear(new Date().getFullYear());
     }, 0);
-    return () => window.clearTimeout(timerId);
+    return () => {
+      window.clearTimeout(timerId);
+      if (emailTimerRef.current !== null) {
+        window.clearTimeout(emailTimerRef.current);
+      }
+    };
   }, []);
+
+  const handleFooterEmailClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (isMobileOrTouchDevice()) {
+      return;
+    }
+
+    e.preventDefault();
+    window.open(TEMPLE_GMAIL_COMPOSE_URL, "_blank", "noopener,noreferrer");
+    void copyTextSafe(siteData.contact.emailDisplay);
+
+    setFooterEmailStatus(true);
+    if (emailTimerRef.current !== null) {
+      window.clearTimeout(emailTimerRef.current);
+    }
+    emailTimerRef.current = window.setTimeout(() => {
+      emailTimerRef.current = null;
+      setFooterEmailStatus(false);
+    }, 3500);
+  };
 
   return (
     <footer className="relative overflow-hidden bg-gradient-to-r from-[#6A0D01]/90 via-[#7A1608]/85 to-[#6A0D01]/90 text-[#FFFDF8] border-t border-[#F0AE3B]/50 mt-auto">
@@ -211,12 +243,25 @@ export default function Footer() {
               <p className="flex items-center gap-2 min-w-0 text-xs sm:text-sm">
                 <Mail className="w-4 h-4 text-[#F0AE3B] shrink-0" />
                 <a
-                  href={siteData.contact.emailHref}
+                  href={TEMPLE_EMAIL_MAILTO}
+                  onClick={handleFooterEmailClick}
                   className="hover:text-[#F0AE3B] underline underline-offset-2 break-all transition-colors"
                 >
                   {siteData.contact.emailDisplay}
                 </a>
               </p>
+              {footerEmailStatus && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-[11px] font-semibold text-[#F0AE3B]"
+                >
+                  {t(
+                    "Email copied — opening Gmail...",
+                    "ಇಮೇಲ್ ನಕಲಿಸಲಾಗಿದೆ — Gmail ತೆರೆಯಲಾಗುತ್ತಿದೆ..."
+                  )}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
