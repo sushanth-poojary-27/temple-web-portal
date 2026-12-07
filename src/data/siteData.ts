@@ -748,7 +748,7 @@ export const siteData: SiteData = {
     phoneHref: "tel:+919820790032",
     emailDisplay: "shridurgaparameshwariullur@gmail.com",
     emailHref:
-      "mailto:shridurgaparameshwariullur@gmail.com?subject=Temple%20Trust%20Inquiry",
+      "mailto:shridurgaparameshwariullur@gmail.com?subject=Temple%20Enquiry",
     googleMapsEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.228546!2d74.7924429!3d13.1634892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbcaddb334977bf%3A0xf294e0dc4628342f!2sUlluru%20Durgaparameshwari!5e0!3m2!1sen!2sin!4v1731314000000!5m2!1sen!2sin",
     googleMapsDirectionsUrl:
