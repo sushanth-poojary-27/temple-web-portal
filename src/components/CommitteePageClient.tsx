@@ -59,10 +59,10 @@ export default function CommitteePageClient({
                     aria-labelledby={`heading-${section.id}`}
                     className="space-y-5"
                   >
-                    <div className="border-b-2 border-[#C59B27]/45 pb-3 space-y-1">
+                    <div className="border-b border-[#E5D3A3] pb-3 space-y-1">
                       <h2
                         id={`heading-${section.id}`}
-                        className="text-xl sm:text-2xl font-extrabold text-[#7A1C1C] leading-snug"
+                        className="text-xl sm:text-2xl font-extrabold text-[#6A0D01] leading-snug"
                       >
                         {t(section.title, section.titleKn)}
                       </h2>
@@ -78,13 +78,13 @@ export default function CommitteePageClient({
                           {t("Women's Wing", "ಮಹಿಳಾ ವಿಭಾಗ")}
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
                         {womensWingMembers.map((member, idx) => (
                           <Reveal
                             key={member.id}
                             variant="up"
                             delay={(idx % 4) * 0.08}
-                            className="h-full"
+                            className="h-full flex flex-col"
                           >
                             <CommitteeMemberCard member={member} showSubGroupLabel />
                           </Reveal>
@@ -102,13 +102,13 @@ export default function CommitteePageClient({
                           )}
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
                         {advisoryMembers.map((member, idx) => (
                           <Reveal
                             key={member.id}
                             variant="up"
                             delay={(idx % 4) * 0.08}
-                            className="h-full"
+                            className="h-full flex flex-col"
                           >
                             <CommitteeMemberCard member={member} showSubGroupLabel />
                           </Reveal>
@@ -125,10 +125,10 @@ export default function CommitteePageClient({
                   aria-labelledby={`heading-${section.id}`}
                   className="space-y-4"
                 >
-                  <div className="border-b-2 border-[#C59B27]/45 pb-3 space-y-1">
+                  <div className="border-b border-[#E5D3A3] pb-3 space-y-1">
                     <h2
                       id={`heading-${section.id}`}
-                      className="text-xl sm:text-2xl font-extrabold text-[#7A1C1C] leading-snug"
+                      className="text-xl sm:text-2xl font-extrabold text-[#6A0D01] leading-snug"
                     >
                       {t(section.title, section.titleKn)}
                     </h2>
@@ -137,13 +137,13 @@ export default function CommitteePageClient({
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
                     {section.members.map((member, idx) => (
                       <Reveal
                         key={member.id}
                         variant="up"
                         delay={(idx % 4) * 0.08}
-                        className="h-full"
+                        className="h-full flex flex-col"
                       >
                         <CommitteeMemberCard member={member} />
                       </Reveal>
