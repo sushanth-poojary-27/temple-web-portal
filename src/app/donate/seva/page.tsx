@@ -581,11 +581,13 @@ export default function SevaBookingPage() {
           setIsGeneratingReceipt(true);
 
           let verifiedReceipt: ReceiptData | undefined;
+          let rejectedError: string | undefined;
           try {
             const verifyRes = await fetch("/api/razorpay/verify", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
+                flowType: "seva",
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_signature: response.razorpay_signature,
@@ -599,15 +601,33 @@ export default function SevaBookingPage() {
               }),
             });
 
-            if (verifyRes.ok) {
-              const verifyJson =
-                (await verifyRes.json()) as VerifyRazorpayPaymentResponse;
-              if (verifyJson.ok && verifyJson.receipt) {
-                verifiedReceipt = verifyJson.receipt;
-              }
+            const verifyJson =
+              (await verifyRes.json()) as VerifyRazorpayPaymentResponse;
+
+            if (verifyRes.ok && verifyJson.ok && verifyJson.receipt) {
+              verifiedReceipt = verifyJson.receipt;
+            } else if (!verifyRes.ok && verifyRes.status >= 400 && verifyRes.status < 500) {
+              rejectedError =
+                verifyJson.error ||
+                t(
+                  "Payment signature verification failed. Please contact the temple office with your payment reference.",
+                  "ಪಾವತಿ ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪಾವತಿ ಉಲ್ಲೇಖದೊಂದಿಗೆ ದೇವಸ್ಥಾನದ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+                );
             }
           } catch (err) {
             console.error("[SevaBookingPage] Verify fallback:", err);
+          }
+
+          if (rejectedError || (!verifiedReceipt && orderPayload.mode === "order")) {
+            setIsGeneratingReceipt(false);
+            setPaymentFailedMessage(
+              rejectedError ||
+                t(
+                  "Unable to verify payment signature with the server. Please contact the temple office with your payment ID.",
+                  "ಸರ್ವರ್ ಮೂಲಕ ಪಾವತಿಯನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪಾವತಿ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ದೇವಸ್ಥಾನದ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+                )
+            );
+            return;
           }
 
           if (!verifiedReceipt) {
