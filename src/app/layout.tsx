@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Kannada } from "next/font/google";
 import "./globals.css";
 import { siteData } from "@/data/siteData";
+import { SITE_URL, createSocialMetadata } from "@/lib/siteConfig";
 import { LanguageProvider } from "@/context/LanguageContext";
 import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
 import MotionProvider from "@/components/MotionProvider";
@@ -24,9 +25,27 @@ const notoSansKannada = Noto_Sans_Kannada({
   display: "swap",
 });
 
+const rootTitle = siteData.trustName;
+const rootDescription = `Official web portal of ${siteData.trustName} (${siteData.trustNameKn}), ${siteData.fullAddress}. Daily darshan timings, online Seva booking, Vidyanidhi Education Trust, annual festivals, and temple photo gallery.`;
+
 export const metadata: Metadata = {
-  title: siteData.trustName,
-  description: `Official web portal of ${siteData.trustName}, ${siteData.fullAddress}`,
+  metadataBase: new URL(SITE_URL),
+  title: rootTitle,
+  description: rootDescription,
+  keywords: [
+    "Shree Durgaparameshwari Sannidhana",
+    "Ullur Temple",
+    "Udupi Temple",
+    "Yellur",
+    "Online Seva Booking",
+    "Vidyanidhi Education Trust",
+    "Varshika Utsava",
+    "Sharannavaratri",
+    "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ ಉಳ್ಳೂರು",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -35,16 +54,11 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  openGraph: {
-    title: siteData.trustName,
-    description: `Official web portal of ${siteData.trustName}, ${siteData.fullAddress}`,
-    images: [
-      {
-        url: "/assets/website-assets/first-temple-2008.png",
-        alt: "Shri Durga Parameshwari Sannidhana, Ullur",
-      },
-    ],
-  },
+  ...createSocialMetadata({
+    title: rootTitle,
+    description: rootDescription,
+    url: SITE_URL,
+  }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
