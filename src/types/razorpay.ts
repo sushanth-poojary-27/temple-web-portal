@@ -54,9 +54,14 @@ declare global {
   }
 }
 
+export type PaymentFlowType = "seva" | "donation";
+
 export interface CreateRazorpayOrderRequest {
-  sevaId: string;
-  sevaDate: string;
+  flowType?: PaymentFlowType;
+  sevaId?: string;
+  sevaDate?: string;
+  amount?: number;
+  purpose?: string;
   members?: SankalpaMember[];
   bookedBy?: string;
   donorName?: string;
@@ -74,6 +79,7 @@ export interface CreateRazorpayOrderRequest {
 export interface CreateRazorpayOrderResponse {
   ok: boolean;
   mode?: "order" | "client_test";
+  flowType?: PaymentFlowType;
   keyId?: string;
   orderId?: string | null;
   sevaId?: string;
@@ -86,11 +92,14 @@ export interface CreateRazorpayOrderResponse {
 }
 
 export interface VerifyRazorpayPaymentRequest {
+  flowType?: PaymentFlowType;
   razorpay_payment_id: string;
   razorpay_order_id?: string;
   razorpay_signature?: string;
-  sevaId: string;
-  sevaDate: string;
+  sevaId?: string;
+  sevaDate?: string;
+  amount?: number;
+  purpose?: string;
   members?: SankalpaMember[];
   bookedBy?: string;
   donorName?: string;
