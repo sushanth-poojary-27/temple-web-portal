@@ -2,9 +2,10 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -22,39 +23,77 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(
 );
 
 const STORAGE_KEY = "temple_portal_lang";
+const listeners = new Set<() => void>();
+let fallbackMemoryLanguage: Language = "en";
+
+function emitLanguageChange(): void {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+function subscribeLanguage(onStoreChange: () => void): () => void {
+  listeners.add(onStoreChange);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY) {
+      onStoreChange();
+    }
+  };
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    listeners.delete(onStoreChange);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getClientLanguageSnapshot(): Language {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "kn") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return fallbackMemoryLanguage;
+}
+
+function getServerLanguageSnapshot(): Language {
+  return "en";
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getClientLanguageSnapshot,
+    getServerLanguageSnapshot
+  );
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "kn") {
-        setLanguageState(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-  }, []);
+    document.documentElement.lang = language;
+  }, [language]);
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
+  const setLanguage = useCallback((lang: Language) => {
+    fallbackMemoryLanguage = lang;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
-      document.documentElement.lang = lang;
     } catch {
       // Ignore storage access errors
     }
-  };
+    document.documentElement.lang = lang;
+    emitLanguageChange();
+  }, []);
 
-  const toggleLanguage = () => {
+  const toggleLanguage = useCallback(() => {
     setLanguage(language === "en" ? "kn" : "en");
-  };
+  }, [language, setLanguage]);
 
-  const t = (en: string, kn: string): string => {
-    return language === "kn" ? kn : en;
-  };
+  const t = useCallback(
+    (en: string, kn: string): string => {
+      return language === "kn" ? kn : en;
+    },
+    [language]
+  );
 
   return (
     <LanguageContext.Provider
