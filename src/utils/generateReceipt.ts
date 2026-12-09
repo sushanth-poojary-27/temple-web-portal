@@ -1,7 +1,12 @@
 import { jsPDF } from "jspdf";
 import { formatDateDDMMYYYY } from "./dateFormat";
 
-export const IS_TEST_MODE = true;
+export const IS_TEST_MODE: boolean =
+  (process.env.NEXT_PUBLIC_RAZORPAY_MODE || "").trim().toLowerCase() !==
+    "live" &&
+  !(process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "")
+    .trim()
+    .startsWith("rzp_live_");
 
 export type ReceiptType = "seva" | "donation";
 
