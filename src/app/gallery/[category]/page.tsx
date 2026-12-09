@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteData } from "@/data/siteData";
+import { createSocialMetadata } from "@/lib/siteConfig";
 import {
   GALLERY_CATEGORY_SLUGS,
   getGalleryCategory,
@@ -28,9 +29,20 @@ export async function generateMetadata({
   }
 
   const detail = getGalleryCategory(category);
+  const categoryTitle = `${detail.title} | Temple Gallery | ${siteData.trustName}`;
+  const categoryDescription = `${detail.description} (${detail.titleKn})`;
+
   return {
-    title: `${detail.title} | Temple Gallery | ${siteData.trustName}`,
-    description: detail.description,
+    title: categoryTitle,
+    description: categoryDescription,
+    alternates: {
+      canonical: `/gallery/${detail.slug}`,
+    },
+    ...createSocialMetadata({
+      title: categoryTitle,
+      description: categoryDescription,
+      url: `/gallery/${detail.slug}`,
+    }),
   };
 }
 
