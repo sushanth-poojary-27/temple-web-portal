@@ -1,8 +1,24 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { siteData } from "@/data/siteData";
+import { createSocialMetadata } from "@/lib/siteConfig";
 import { getFocusedGalleryData } from "@/lib/gallery.server";
 import { normalizeSafeFromPath } from "@/lib/returnContext";
 import FocusedGalleryClient from "@/components/FocusedGalleryClient";
+
+const galleryTitle = `Temple Photo Gallery | ${siteData.trustName}`;
+const galleryDescription = `Explore Varshik Pooja, Sharannavaratri, and sacred festival photo galleries from ${siteData.trustName} (${siteData.trustNameKn}), Ullur.`;
+
+export const metadata: Metadata = {
+  title: galleryTitle,
+  description: galleryDescription,
+  ...createSocialMetadata({
+    title: galleryTitle,
+    description: galleryDescription,
+    url: "/gallery",
+  }),
+};
 
 type GallerySearchParams = Promise<{
   category?: string | string[];
