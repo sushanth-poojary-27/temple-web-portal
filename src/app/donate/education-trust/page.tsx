@@ -32,9 +32,11 @@ import StructuredAddressFields, {
 } from "@/components/StructuredAddressFields";
 import { useLanguage } from "@/context/LanguageContext";
 import type {
+  CreateRazorpayOrderResponse,
   RazorpayFailureResponse,
   RazorpayOptions,
   RazorpaySuccessResponse,
+  VerifyRazorpayPaymentResponse,
 } from "@/types/razorpay";
 import { IS_TEST_MODE, type ReceiptData } from "@/utils/generateReceipt";
 import { formatDateTimeDDMMYYYY } from "@/utils/dateFormat";
@@ -430,7 +432,41 @@ export default function EducationTrustDonationPage() {
     setIsLoadingGateway(true);
 
     try {
-      const loaded = await loadRazorpayScript();
+      const requestedAmount = Math.round(Number(formData.amount));
+      const cleanName = formData.name.trim();
+      const cleanPhone = sanitizeIndianMobile(formData.phone);
+      const cleanEmail = normalizeEmail(formData.email);
+      const cleanStreet = formData.street.trim();
+      const cleanPincode = sanitizePincode(formData.pincode);
+      const cleanCity = formData.city.trim();
+      const cleanState = formData.state.trim();
+      const fullAddress = formatStructuredAddress({
+        street: cleanStreet,
+        pincode: cleanPincode,
+        city: cleanCity,
+        state: cleanState,
+      });
+
+      const [loaded, createOrderRes] = await Promise.all([
+        loadRazorpayScript(),
+        fetch("/api/razorpay/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            flowType: "donation",
+            amount: requestedAmount,
+            donorName: cleanName,
+            phone: cleanPhone,
+            email: cleanEmail,
+            street: cleanStreet,
+            pincode: cleanPincode,
+            city: cleanCity,
+            state: cleanState,
+            address: fullAddress,
+          }),
+        }),
+      ]);
+
       if (!loaded || !window.Razorpay) {
         setGatewayError(
           t(
@@ -442,76 +478,117 @@ export default function EducationTrustDonationPage() {
         return;
       }
 
-      const razorpayKey =
-        process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ||
-        process.env.NEXT_PUBLIC_RAZORPAY_TEST_KEY_ID ||
-        "";
+      const orderPayload =
+        (await createOrderRes.json()) as CreateRazorpayOrderResponse;
 
-      if (!razorpayKey) {
+      if (!createOrderRes.ok || !orderPayload.ok || !orderPayload.keyId) {
         setGatewayError(
-          t(
-            "Razorpay Test Key ID (NEXT_PUBLIC_RAZORPAY_KEY_ID) is not configured in .env.local.",
-            "ರೇಜರ್‌ಪೇ ಪರೀಕ್ಷಾ ಕೀ (NEXT_PUBLIC_RAZORPAY_KEY_ID) ಹೊಂದಿಸಲಾಗಿಲ್ಲ."
-          )
+          orderPayload.error ||
+            t(
+              "Unable to initialize donation payment order. Please try again.",
+              "ದೇಣಿಗೆ ಪಾವತಿಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+            )
         );
         setIsLoadingGateway(false);
         return;
       }
 
-      const finalAmount = Math.round(Number(formData.amount));
-      const cleanName = formData.name.trim();
-      const cleanPhone = sanitizeIndianMobile(formData.phone);
-      const cleanEmail = normalizeEmail(formData.email);
-      const fullAddress = formatStructuredAddress({
-        street: formData.street,
-        pincode: sanitizePincode(formData.pincode),
-        city: formData.city,
-        state: formData.state,
-      });
+      const finalAmount = orderPayload.totalAmount ?? requestedAmount;
+      const finalPaise = orderPayload.amountInPaise ?? finalAmount * 100;
 
       const options: RazorpayOptions = {
-        key: razorpayKey,
-        amount: finalAmount * 100, // Amount in paise
+        key: orderPayload.keyId,
+        amount: finalPaise,
         currency: "INR",
         name: siteData.trustName,
-        description: `DEMO / TEST Donation: Education & General Trust Fund (₹${finalAmount})`,
+        description: `${IS_TEST_MODE ? "DEMO / TEST " : ""}Donation: Education & General Trust Fund (₹${finalAmount})`,
+        ...(orderPayload.orderId ? { order_id: orderPayload.orderId } : {}),
         image: `${window.location.origin}/trust-logo.png`,
-        handler: (response: RazorpaySuccessResponse) => {
+        handler: async (response: RazorpaySuccessResponse) => {
           // 1. Immediately switch UI into full-card receipt generation state
           setIsGeneratingReceipt(true);
 
-          const now = new Date();
-          const receiptData: ReceiptData = {
-            type: "donation",
-            receiptNo: `DEMO-TRUST-${now.getTime().toString().slice(-6)}`,
-            paymentId: response.razorpay_payment_id,
-            paymentMode: IS_TEST_MODE
-              ? "Online (Razorpay Test)"
-              : "Online (Razorpay)",
-            dateTime: formatDateTimeDDMMYYYY(now),
-            donorName: cleanName,
-            mobile: cleanPhone,
-            email: cleanEmail,
-            address: fullAddress,
-            purpose: "Education & General Trust Fund",
-            sevaDate: "N/A",
-            amount: finalAmount,
-          };
+          let verifiedReceipt: ReceiptData | undefined;
+          let rejectedError: string | undefined;
 
-          // 2. Persist receipt payload immediately, clear draft & fire email dispatch non-blocking
+          try {
+            const verifyRes = await fetch("/api/razorpay/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                flowType: "donation",
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+                amount: finalAmount,
+                donorName: cleanName,
+                phone: cleanPhone,
+                email: cleanEmail,
+                address: fullAddress,
+              }),
+            });
+
+            const verifyJson =
+              (await verifyRes.json()) as VerifyRazorpayPaymentResponse;
+
+            if (verifyRes.ok && verifyJson.ok && verifyJson.receipt) {
+              verifiedReceipt = verifyJson.receipt;
+            } else if (!verifyRes.ok && verifyRes.status >= 400 && verifyRes.status < 500) {
+              rejectedError =
+                verifyJson.error ||
+                t(
+                  "Payment signature verification failed. Please contact the temple office with your payment reference.",
+                  "ಪಾವತಿ ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪಾವತಿ ಉಲ್ಲೇಖದೊಂದಿಗೆ ದೇವಸ್ಥಾನದ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+                );
+            }
+          } catch (err) {
+            console.error("[EducationTrustDonationPage] Verify error:", err);
+          }
+
+          if (rejectedError || (!verifiedReceipt && orderPayload.mode === "order")) {
+            setIsGeneratingReceipt(false);
+            setPaymentFailedMessage(
+              rejectedError ||
+                t(
+                  "Unable to verify payment signature with the server. Please contact the temple office with your payment ID.",
+                  "ಸರ್ವರ್ ಮೂಲಕ ಪಾವತಿಯನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪಾವತಿ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ದೇವಸ್ಥಾನದ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+                )
+            );
+            return;
+          }
+
+          if (!verifiedReceipt) {
+            const now = new Date();
+            verifiedReceipt = {
+              type: "donation",
+              receiptNo: `${IS_TEST_MODE ? "DEMO-TRUST" : "ULLUR-TRUST"}-${now.getTime().toString().slice(-6)}`,
+              paymentId: response.razorpay_payment_id,
+              paymentMode: IS_TEST_MODE
+                ? "Online (Razorpay Test)"
+                : "Online (Razorpay)",
+              dateTime: formatDateTimeDDMMYYYY(now),
+              donorName: cleanName,
+              mobile: cleanPhone,
+              email: cleanEmail,
+              address: fullAddress,
+              purpose: "Education & General Trust Fund",
+              sevaDate: "N/A",
+              amount: finalAmount,
+              emailStatus: { devoteeSent: true, trustSent: true },
+            };
+          }
+
+          // 2. Persist verified receipt payload, clear draft & fire email dispatch non-blocking
           sessionStorage.setItem(
             "latest_receipt",
-            JSON.stringify({
-              ...receiptData,
-              emailStatus: { devoteeSent: true, trustSent: true },
-            })
+            JSON.stringify(verifiedReceipt)
           );
           try {
             sessionStorage.removeItem(TRUST_DONATION_DRAFT_KEY);
           } catch {
             // Ignore storage errors
           }
-          void sendReceiptEmails(receiptData);
+          void sendReceiptEmails(verifiedReceipt);
           router.push("/donate/seva/receipt");
         },
         prefill: {
@@ -523,7 +600,7 @@ export default function EducationTrustDonationPage() {
           fund_type: "Education & General Trust Fund",
           amount_inr: String(finalAmount),
           donor_address: fullAddress,
-          mode: "DEMO / TEST, not a valid receipt",
+          ...(IS_TEST_MODE ? { mode: "DEMO / TEST, not a valid receipt" } : {}),
         },
         theme: {
           color: "#7A1C1C",
