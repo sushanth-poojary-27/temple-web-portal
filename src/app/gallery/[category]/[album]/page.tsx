@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteData } from "@/data/siteData";
+import { createSocialMetadata } from "@/lib/siteConfig";
 import {
   getAllGalleryAlbumParams,
   getGalleryAlbumPageData,
@@ -32,9 +33,21 @@ export async function generateMetadata({
     };
   }
 
+  const albumTitle = `${data.category.title} — ${data.album.title} | ${siteData.trustName}`;
+  const albumDescription = `${data.category.title} (${data.album.title}) photo gallery with ${data.photos.length} photos from ${siteData.shortName} (${data.category.titleKn}).`;
+  const canonicalUrl = `/gallery/${data.category.slug}/${encodeURIComponent(data.album.slug)}`;
+
   return {
-    title: `${data.category.title} — ${data.album.title} | ${siteData.trustName}`,
-    description: `${data.category.title} (${data.album.title}) photo gallery with ${data.photos.length} photos from ${siteData.shortName}.`,
+    title: albumTitle,
+    description: albumDescription,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    ...createSocialMetadata({
+      title: albumTitle,
+      description: albumDescription,
+      url: canonicalUrl,
+    }),
   };
 }
 
