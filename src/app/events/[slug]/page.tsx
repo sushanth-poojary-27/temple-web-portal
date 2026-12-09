@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { eventsData, siteData } from "@/data/siteData";
+import { createSocialMetadata } from "@/lib/siteConfig";
 import EventDetailClient from "@/components/EventDetailClient";
 
 export function generateStaticParams() {
@@ -25,17 +26,19 @@ export async function generateMetadata({
 
   return {
     title: `${event.title} | ${siteData.trustName}`,
-    description: event.shortInviteNote,
-    openGraph: {
+    description: `${event.shortInviteNote} (${event.titleKn})`,
+    alternates: {
+      canonical: `/events/${event.slug}`,
+    },
+    ...createSocialMetadata({
       title: `${event.title} — ${event.dateLabel}`,
       description: event.shortInviteNote,
-      images: [
-        {
-          url: event.image,
-          alt: event.title,
-        },
-      ],
-    },
+      url: `/events/${event.slug}`,
+      image: {
+        url: event.image,
+        alt: event.title,
+      },
+    }),
   };
 }
 
