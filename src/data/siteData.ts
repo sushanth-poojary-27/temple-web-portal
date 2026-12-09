@@ -801,3 +801,5 @@ export const siteData: SiteData = {
       "[PLACEHOLDER: ಟ್ರಸ್ಟ್ ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಖಾತೆ ಮತ್ತು ಯುಪಿಐ (UPI) ವಿವರಗಳನ್ನು ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ]",
   },
 };
+
+export { SITE_URL } from "@/lib/siteConfig";
