@@ -32,6 +32,13 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function sanitizeHeaderLine(value: string): string {
+  return String(value ?? "")
+    .replace(/[\r\n\t\0]+/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function renderSankalpaTableHtml(members: SankalpaMember[]): string {
   if (members.length === 0) return "";
 
@@ -149,9 +156,11 @@ export function buildReceiptEmailContent(
     ? "Shree Durgaparameshwari Sannidhana, Ullur"
     : "Shree Durga Parameshwari Sannidhana Trust";
 
-  const devoteeSubject = isSeva
-    ? `Seva Booking Confirmation & Receipt (#${data.receiptNo}) - Shree Durgaparameshwari Sannidhana`
-    : `Donation Receipt (#${data.receiptNo}) - Shree Durga Parameshwari Sannidhana Trust`;
+  const devoteeSubject = sanitizeHeaderLine(
+    isSeva
+      ? `Seva Booking Confirmation & Receipt (#${data.receiptNo}) - Shree Durgaparameshwari Sannidhana`
+      : `Donation Receipt (#${data.receiptNo}) - Shree Durga Parameshwari Sannidhana Trust`
+  );
 
   const devoteeSections: LetterSection[] = isSeva
     ? [
@@ -220,9 +229,11 @@ export function buildReceiptEmailContent(
         },
       ];
 
-  const trustSubject = isSeva
-    ? `New Seva Booking (#${data.receiptNo}) - ${data.donorName} (${sevaName})`
-    : `New Trust Donation (#${data.receiptNo}) - ${data.donorName} (₹ ${formattedAmount})`;
+  const trustSubject = sanitizeHeaderLine(
+    isSeva
+      ? `New Seva Booking (#${data.receiptNo}) - ${data.donorName} (${sevaName})`
+      : `New Trust Donation (#${data.receiptNo}) - ${data.donorName} (₹ ${formattedAmount})`
+  );
 
   const trustSections: LetterSection[] = isSeva
     ? [
