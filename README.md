@@ -12,7 +12,7 @@ Official bilingual (**English** & **Kannada / ಕನ್ನಡ**) web portal for 
 - **Online Seva Booking & Vidyanidhi Education Trust Donations:**
   - Server-side Razorpay Order creation (`POST /api/razorpay/create-order`) locking Seva catalog prices (`unitPrice × memberCount`, up to 15 family Sankalpa members) and Trust donation bounds (`₹101 – ₹5,00,000`, `INR`).
   - Cryptographic `HMAC-SHA256` payment signature verification (`POST /api/razorpay/verify`) using `crypto.timingSafeEqual`.
-  - Instant downloadable PDF receipts (`jsPDF` + `html-to-image`) and non-blocking dual SMTP email dispatch (`POST /api/send-receipt`) to both the devotee (supporting all standard email domains) and the Trust office (`shridurgaparameshwariullur@gmail.com`).
+  - Instant downloadable PDF receipts (`jsPDF` + `html-to-image`) and non-blocking dual SMTP email dispatch (`POST /api/send-receipt`) to both the devotee (supporting official Gmail, Yahoo, and Outlook domains with typo protection) and the Trust office (`shridurgaparameshwariullur@gmail.com`).
 - **Security & SEO Hardening:** Global HTTP security headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`), sliding-window per-IP API rate limiting (`src/lib/rateLimit.ts`), PDF `%PDF-` magic-byte validation, dynamic `/sitemap.xml`, `/robots.txt`, and Open Graph social sharing metadata.
 
 ---
