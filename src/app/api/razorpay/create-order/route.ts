@@ -9,7 +9,7 @@ import type {
 } from "@/types/razorpay";
 import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 import {
-  EMAIL_REGEX,
+  DEFAULT_EMAIL_ERROR_EN,
   getIstTodayIso,
   INDIAN_MOBILE_REGEX,
   INDIAN_PINCODE_REGEX,
@@ -22,6 +22,7 @@ import {
   normalizeEmail,
   sanitizeIndianMobile,
   sanitizePincode,
+  validateDevoteeEmail,
 } from "@/utils/formValidation";
 
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
@@ -95,12 +96,12 @@ export async function POST(
       );
     }
 
-    if (/[\r\n\0]/.test(email) || !EMAIL_REGEX.test(email)) {
+    const emailCheck = validateDevoteeEmail(email);
+    if (/[\r\n\0]/.test(email) || !emailCheck.valid) {
       return jsonResponse(
         {
           ok: false,
-          error:
-            "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
+          error: emailCheck.errorEn || DEFAULT_EMAIL_ERROR_EN,
         },
         400
       );
