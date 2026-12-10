@@ -14,7 +14,7 @@ import {
   formatDateTimeDDMMYYYY,
 } from "@/utils/dateFormat";
 import {
-  EMAIL_REGEX,
+  DEFAULT_EMAIL_ERROR_EN,
   INDIAN_MOBILE_REGEX,
   isValidPersonName,
   isValidTrustAmount,
@@ -22,6 +22,7 @@ import {
   MIN_TRUST_DONATION,
   normalizeEmail,
   sanitizeIndianMobile,
+  validateDevoteeEmail,
 } from "@/utils/formValidation";
 
 const PAYMENT_ID_REGEX = /^pay_[A-Za-z0-9]{8,48}$/;
@@ -164,12 +165,12 @@ export async function POST(
       );
     }
 
-    if (/[\r\n\0]/.test(email) || !EMAIL_REGEX.test(email)) {
+    const emailCheck = validateDevoteeEmail(email);
+    if (/[\r\n\0]/.test(email) || !emailCheck.valid) {
       return jsonResponse(
         {
           ok: false,
-          error:
-            "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
+          error: emailCheck.errorEn || DEFAULT_EMAIL_ERROR_EN,
         },
         400
       );
