@@ -41,8 +41,8 @@ import type {
 import { IS_TEST_MODE, type ReceiptData } from "@/utils/generateReceipt";
 import { formatDateTimeDDMMYYYY } from "@/utils/dateFormat";
 import {
-  EMAIL_REGEX,
   focusFirstInvalidElement,
+  getDevoteeEmailError,
   INDIAN_MOBILE_REGEX,
   INDIAN_PINCODE_REGEX,
   isValidPersonName,
@@ -220,13 +220,7 @@ export default function EducationTrustDonationPage() {
         }
         return undefined;
       case "email":
-        if (!EMAIL_REGEX.test(normalizeEmail(value))) {
-          return t(
-            "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
-            "ನಿಮ್ಮ ರಸೀದಿ ಸರಿಯಾಗಿ ತಲುಪಲು ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: name@example.com)."
-          );
-        }
-        return undefined;
+        return getDevoteeEmailError(value, t);
       case "amount": {
         if (!value.trim()) {
           return t(
@@ -1004,7 +998,7 @@ export default function EducationTrustDonationPage() {
                             email: validateTextField("email", normalized),
                           }));
                         }}
-                        placeholder="name@example.com"
+                        placeholder="e.g., name@gmail.com"
                         className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-2.5 text-sm sm:text-base text-[#1C1C1C] border focus:outline-none focus:ring-2 transition-colors ${
                           errors.email
                             ? "border-red-500 focus:ring-red-500"
