@@ -9,8 +9,8 @@ import type {
 } from "@/types/razorpay";
 import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 import {
+  EMAIL_REGEX,
   getIstTodayIso,
-  GMAIL_REGEX,
   INDIAN_MOBILE_REGEX,
   INDIAN_PINCODE_REGEX,
   isValidPersonName,
@@ -95,12 +95,12 @@ export async function POST(
       );
     }
 
-    if (!GMAIL_REGEX.test(email)) {
+    if (/[\r\n\0]/.test(email) || !EMAIL_REGEX.test(email)) {
       return jsonResponse(
         {
           ok: false,
           error:
-            "Please enter a valid @gmail.com address (e.g., name@gmail.com) so your receipt delivers properly.",
+            "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
         },
         400
       );
