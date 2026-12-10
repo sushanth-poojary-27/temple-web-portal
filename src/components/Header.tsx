@@ -7,24 +7,45 @@ import { Menu, X, Languages } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 
+const MARQUEE_REPEAT_COUNT = [0, 1, 2, 3] as const;
+
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { language, toggleLanguage, t } = useLanguage();
+  const announcementText = t(
+    siteData.announcementBar,
+    siteData.announcementBarKn
+  );
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FFFDF8]/95 backdrop-blur-xs border-b border-[#E5D3A3] text-[#6A0D01] shadow-sm">
-      {/* Top announcement bar with seamless bilingual marquee */}
+      {/* Top announcement bar with seamless zero-gap dual-track continuous marquee */}
       <div className="w-full max-w-full overflow-hidden bg-[#6A0D01] text-[#FFFDF8] text-xs py-1.5 leading-relaxed">
-        <div className="animate-temple-marquee hover:[animation-play-state:paused]">
-          <span className="inline-block whitespace-nowrap px-8 font-medium tracking-wide">
-            {t(siteData.announcementBar, siteData.announcementBarKn)}
-          </span>
-          <span
-            aria-hidden="true"
-            className="inline-block whitespace-nowrap px-8 font-medium tracking-wide"
-          >
-            {t(siteData.announcementBar, siteData.announcementBarKn)}
-          </span>
+        <div className="flex w-max will-change-transform animate-temple-marquee">
+          {/* Primary Track (4 symmetric items > 2200px; items 2-4 aria-hidden so screen readers announce once) */}
+          <div className="flex shrink-0 items-center">
+            {MARQUEE_REPEAT_COUNT.map((idx) => (
+              <span
+                key={`marquee-primary-${idx}`}
+                aria-hidden={idx > 0 ? "true" : undefined}
+                className="inline-flex shrink-0 items-center whitespace-nowrap px-10 font-medium tracking-wide"
+              >
+                {announcementText}
+              </span>
+            ))}
+          </div>
+
+          {/* Identical Duplicate Track for seamless -50% loop reset */}
+          <div aria-hidden="true" className="flex shrink-0 items-center">
+            {MARQUEE_REPEAT_COUNT.map((idx) => (
+              <span
+                key={`marquee-duplicate-${idx}`}
+                className="inline-flex shrink-0 items-center whitespace-nowrap px-10 font-medium tracking-wide"
+              >
+                {announcementText}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
