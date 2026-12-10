@@ -14,7 +14,7 @@ import {
   formatDateTimeDDMMYYYY,
 } from "@/utils/dateFormat";
 import {
-  GMAIL_REGEX,
+  EMAIL_REGEX,
   INDIAN_MOBILE_REGEX,
   isValidPersonName,
   isValidTrustAmount,
@@ -164,12 +164,12 @@ export async function POST(
       );
     }
 
-    if (!GMAIL_REGEX.test(email)) {
+    if (/[\r\n\0]/.test(email) || !EMAIL_REGEX.test(email)) {
       return jsonResponse(
         {
           ok: false,
           error:
-            "Please enter a valid @gmail.com address (e.g., name@gmail.com) so your receipt delivers properly.",
+            "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
         },
         400
       );
