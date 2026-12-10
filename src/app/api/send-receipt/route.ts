@@ -11,7 +11,11 @@ import {
   formatDateDDMMYYYY,
   formatDateTimeDDMMYYYY,
 } from "@/utils/dateFormat";
-import { EMAIL_REGEX, normalizeEmail } from "@/utils/formValidation";
+import {
+  DEFAULT_EMAIL_ERROR_EN,
+  normalizeEmail,
+  validateDevoteeEmail,
+} from "@/utils/formValidation";
 
 interface SendReceiptRequestBody {
   receipt?: ReceiptData;
@@ -286,11 +290,12 @@ export async function POST(request: Request) {
       );
     }
 
+    const emailCheck = validateDevoteeEmail(receipt.email);
     if (
       !RECEIPT_NO_REGEX.test(receipt.receiptNo) ||
       receipt.email.length > 160 ||
       /[\r\n\0]/.test(receipt.email) ||
-      !EMAIL_REGEX.test(receipt.email)
+      !emailCheck.valid
     ) {
       return NextResponse.json(
         {
@@ -298,7 +303,9 @@ export async function POST(request: Request) {
           trustSent: false,
           attachmentSent: false,
           configured: false,
-          error: "Invalid receipt number or recipient email format.",
+          error: !RECEIPT_NO_REGEX.test(receipt.receiptNo)
+            ? "Invalid receipt number format."
+            : emailCheck.errorEn || DEFAULT_EMAIL_ERROR_EN,
         },
         { status: 400, headers: NO_STORE_HEADERS }
       );
