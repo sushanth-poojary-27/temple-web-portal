@@ -11,7 +11,7 @@ import {
   formatDateDDMMYYYY,
   formatDateTimeDDMMYYYY,
 } from "@/utils/dateFormat";
-import { GMAIL_REGEX, normalizeEmail } from "@/utils/formValidation";
+import { EMAIL_REGEX, normalizeEmail } from "@/utils/formValidation";
 
 interface SendReceiptRequestBody {
   receipt?: ReceiptData;
@@ -290,7 +290,7 @@ export async function POST(request: Request) {
       !RECEIPT_NO_REGEX.test(receipt.receiptNo) ||
       receipt.email.length > 160 ||
       /[\r\n\0]/.test(receipt.email) ||
-      !GMAIL_REGEX.test(receipt.email)
+      !EMAIL_REGEX.test(receipt.email)
     ) {
       return NextResponse.json(
         {
