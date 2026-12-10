@@ -42,8 +42,8 @@ import {
   formatDateTimeDDMMYYYY,
 } from "@/utils/dateFormat";
 import {
+  EMAIL_REGEX,
   focusFirstInvalidElement,
-  GMAIL_REGEX,
   INDIAN_MOBILE_REGEX,
   INDIAN_PINCODE_REGEX,
   isValidPersonName,
@@ -438,10 +438,10 @@ export default function SevaBookingPage() {
     }
 
     const cleanEmailVal = normalizeEmail(email);
-    if (!GMAIL_REGEX.test(cleanEmailVal)) {
+    if (!EMAIL_REGEX.test(cleanEmailVal)) {
       nextErrors.email = t(
-        "Please enter a valid @gmail.com address (e.g., name@gmail.com) so your receipt delivers properly.",
-        "ನಿಮ್ಮ ರಸೀದಿ ಸರಿಯಾಗಿ ತಲುಪಲು ಮಾನ್ಯ @gmail.com ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: name@gmail.com)."
+        "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
+        "ನಿಮ್ಮ ರಸೀದಿ ಸರಿಯಾಗಿ ತಲುಪಲು ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: name@example.com)."
       );
       markInvalid("contact-email");
     }
@@ -1288,11 +1288,11 @@ export default function SevaBookingPage() {
                           setEmail(val);
                           setErrors((prev) => ({
                             ...prev,
-                            email: GMAIL_REGEX.test(val)
+                            email: EMAIL_REGEX.test(val)
                               ? undefined
                               : t(
-                                  "Please enter a valid @gmail.com address (e.g., name@gmail.com) so your receipt delivers properly.",
-                                  "ನಿಮ್ಮ ರಸೀದಿ ಸರಿಯಾಗಿ ತಲುಪಲು ಮಾನ್ಯ @gmail.com ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: name@gmail.com)."
+                                  "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
+                                  "ನಿಮ್ಮ ರಸೀದಿ ಸರಿಯಾಗಿ ತಲುಪಲು ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: name@example.com)."
                                 ),
                           }));
                         }}
@@ -1301,15 +1301,15 @@ export default function SevaBookingPage() {
                           setEmail(normalized);
                           setErrors((prev) => ({
                             ...prev,
-                            email: GMAIL_REGEX.test(normalized)
+                            email: EMAIL_REGEX.test(normalized)
                               ? undefined
                               : t(
-                                  "Please enter a valid @gmail.com address (e.g., name@gmail.com) so your receipt delivers properly.",
-                                  "ನಿಮ್ಮ ರಸೀದಿ ಸರಿಯಾಗಿ ತಲುಪಲು ಮಾನ್ಯ @gmail.com ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: name@gmail.com)."
+                                  "Please enter a valid email address (e.g., name@example.com) so your receipt delivers properly.",
+                                  "ನಿಮ್ಮ ರಸೀದಿ ಸರಿಯಾಗಿ ತಲುಪಲು ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ಉದಾ: name@example.com)."
                                 ),
                           }));
                         }}
-                        placeholder="name@gmail.com"
+                        placeholder="name@example.com"
                         className={`w-full max-w-full min-h-[46px] rounded-xl bg-[#FAF7F2] pl-10 pr-4 py-2.5 text-sm sm:text-base text-[#2B1810] border focus:outline-none focus:ring-2 transition-colors ${
                           errors.email
                             ? "border-red-500 focus:ring-red-500"
