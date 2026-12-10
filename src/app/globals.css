@@ -95,12 +95,20 @@ html[lang="kn"] .font-serif {
 .animate-temple-marquee {
   display: flex;
   width: max-content;
-  animation: temple-marquee 28s linear infinite;
+  will-change: transform;
+  animation: temple-marquee 36s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .animate-temple-marquee:hover {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-temple-marquee {
     animation: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
