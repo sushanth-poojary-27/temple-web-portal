@@ -9,7 +9,7 @@ export const PERSON_NAME_START_REGEX =
 export const PERSON_NAME_ALLOWED_REGEX =
   /^[A-Za-z\u0C85-\u0CB9\u0CDE\u0CE0-\u0CE1][A-Za-z\u0C80-\u0CE5\u0CF0-\u0CFF\u200C\u200D\s.']*$/;
 
-export const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 export const INDIAN_PINCODE_REGEX = /^[1-9][0-9]{5}$/;
 
