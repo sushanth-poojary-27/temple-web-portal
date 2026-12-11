@@ -320,8 +320,10 @@ export default function FocusedGalleryClient({
                                 <ExternalLink className="w-3 h-3 shrink-0 text-[#9A7214]" />
                                 <span>
                                   {t(
-                                    photo.externalLabel || "Read Original Article on Daijiworld ↗",
-                                    photo.externalLabelKn || "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗"
+                                    photo.externalLabel ||
+                                      "Featured in Daijiworld News — Coverage of Our 19th Annual Pratishta Vardhantyotsava Pooja & Vidyanidhi Student Scholarship Drive • Verify Full Report on Daijiworld ↗",
+                                    photo.externalLabelKn ||
+                                      "ದೈಜಿವರ್ಲ್ಡ್ ಸುದ್ದಿಯಲ್ಲಿ ಪ್ರಕಟ — 19ನೇ ವಾರ್ಷಿಕ ಪ್ರತಿಷ್ಠಾ ವರ್ಧಂತ್ಯೋತ್ಸವ ಪೂಜೆ ಮತ್ತು ವಿದ್ಯಾನಿಧಿ ವಿದ್ಯಾರ್ಥಿವೇತನ ಕಾರ್ಯಕ್ರಮದ ವರದಿ • ದೈಜಿವರ್ಲ್ಡ್‌ನಲ್ಲಿ ಪೂರ್ಣ ವರದಿ ನೋಡಿ ↗"
                                   )}
                                 </span>
                               </a>
@@ -374,8 +376,10 @@ export default function FocusedGalleryClient({
                         <ExternalLink className="w-3 h-3 shrink-0 text-[#9A7214]" />
                         <span>
                           {t(
-                            photo.externalLabel || "Read Original Article on Daijiworld ↗",
-                            photo.externalLabelKn || "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗"
+                            photo.externalLabel ||
+                              "Featured in Daijiworld News — Coverage of Our 19th Annual Pratishta Vardhantyotsava Pooja & Vidyanidhi Student Scholarship Drive • Verify Full Report on Daijiworld ↗",
+                            photo.externalLabelKn ||
+                              "ದೈಜಿವರ್ಲ್ಡ್ ಸುದ್ದಿಯಲ್ಲಿ ಪ್ರಕಟ — 19ನೇ ವಾರ್ಷಿಕ ಪ್ರತಿಷ್ಠಾ ವರ್ಧಂತ್ಯೋತ್ಸವ ಪೂಜೆ ಮತ್ತು ವಿದ್ಯಾನಿಧಿ ವಿದ್ಯಾರ್ಥಿವೇತನ ಕಾರ್ಯಕ್ರಮದ ವರದಿ • ದೈಜಿವರ್ಲ್ಡ್‌ನಲ್ಲಿ ಪೂರ್ಣ ವರದಿ ನೋಡಿ ↗"
                           )}
                         </span>
                       </a>
@@ -530,8 +534,10 @@ export default function FocusedGalleryClient({
                   <ExternalLink className="w-3 h-3 shrink-0" />
                   <span>
                     {t(
-                      activePhoto.externalLabel || "Read Original Article on Daijiworld ↗",
-                      activePhoto.externalLabelKn || "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗"
+                      activePhoto.externalLabel ||
+                        "Featured in Daijiworld News — Coverage of Our 19th Annual Pratishta Vardhantyotsava Pooja & Vidyanidhi Student Scholarship Drive • Verify Full Report on Daijiworld ↗",
+                      activePhoto.externalLabelKn ||
+                        "ದೈಜಿವರ್ಲ್ಡ್ ಸುದ್ದಿಯಲ್ಲಿ ಪ್ರಕಟ — 19ನೇ ವಾರ್ಷಿಕ ಪ್ರತಿಷ್ಠಾ ವರ್ಧಂತ್ಯೋತ್ಸವ ಪೂಜೆ ಮತ್ತು ವಿದ್ಯಾನಿಧಿ ವಿದ್ಯಾರ್ಥಿವೇತನ ಕಾರ್ಯಕ್ರಮದ ವರದಿ • ದೈಜಿವರ್ಲ್ಡ್‌ನಲ್ಲಿ ಪೂರ್ಣ ವರದಿ ನೋಡಿ ↗"
                     )}
                   </span>
                 </a>
