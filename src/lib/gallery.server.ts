@@ -11,6 +11,7 @@ import type {
   GalleryRecommendation,
   GallerySubAlbumSummary,
 } from "@/types/gallery";
+import { DAIJIWORLD_PRESS_REPORT_URL } from "@/data/siteData";
 
 interface CategoryConfig {
   slug: GalleryCategorySlug;
@@ -35,6 +36,9 @@ interface ScannedSubAlbum {
 }
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+const DAIJIWORLD_PRESS_FILENAME = "daijiworld-vardhantyotsava-2026.jpg";
+const DAIJIWORLD_PHOTO_LABEL_EN = "Read Original Article on Daijiworld ↗";
+const DAIJIWORLD_PHOTO_LABEL_KN = "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗";
 
 export const GALLERY_CATEGORY_SLUGS: GalleryCategorySlug[] = [
   "varshik-pooja",
@@ -183,6 +187,14 @@ function formatReadableAlt(
   filename: string,
   index: number
 ): { alt: string; altKn: string } {
+  if (filename.toLowerCase() === DAIJIWORLD_PRESS_FILENAME) {
+    return {
+      alt: "Daijiworld Press Report (Feb 4, 2026): 19th Annual Pratishta Vardhantyotsava & Educational Scholarship Programme at Ulloor Kshetra",
+      altKn:
+        "ದೈಜಿವರ್ಲ್ಡ್ ಪತ್ರಿಕಾ ವರದಿ (ಫೆಬ್ರವರಿ 4, 2026): ಉಳ್ಳೂರು ಕ್ಷೇತ್ರದ 19ನೇ ವಾರ್ಷಿಕ ಪ್ರತಿಷ್ಠಾ ವರ್ಧಂತ್ಯುತ್ಸವ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿವೇತನ ಕಾರ್ಯಕ್ರಮ",
+    };
+  }
+
   const baseName = path.parse(filename).name.replace(/[_-]+/g, " ").trim();
   const isGenericName =
     /^(img[\s-]?\d+|whatsapp image|unnamed|file[\s_]?[0-9a-f]+)/i.test(
@@ -209,19 +221,26 @@ function selectSubAlbumCover(
 ): string {
   if (photos.length === 0) return "";
 
+  const nonPressPhotos = photos.filter(
+    (photo) => photo.filename.toLowerCase() !== DAIJIWORLD_PRESS_FILENAME
+  );
+  const coverPool = nonPressPhotos.length > 0 ? nonPressPhotos : photos;
+
   if (categorySlug === "navaratri") {
     if (folderName === "2026") {
       const target =
-        photos.find((photo) => /un+amed\s*\(\s*15\s*\)/i.test(photo.filename)) ??
-        photos.find((photo) => photo.filename.includes("15")) ??
-        photos[0];
+        coverPool.find((photo) =>
+          /un+amed\s*\(\s*15\s*\)/i.test(photo.filename)
+        ) ??
+        coverPool.find((photo) => photo.filename.includes("15")) ??
+        coverPool[0];
       return target.src;
     }
     if (folderName === "2025") {
       const target =
-        photos.find(
+        coverPool.find(
           (photo) => photo.filename.toLowerCase() === "img-20251005-wa0014.jpg"
-        ) ?? photos[0];
+        ) ?? coverPool[0];
       return target.src;
     }
   }
@@ -229,25 +248,26 @@ function selectSubAlbumCover(
   if (categorySlug === "varshik-pooja") {
     if (folderName === "2018") {
       const target =
-        photos.find((photo) => /pjshot7/i.test(photo.filename)) ?? photos[0];
+        coverPool.find((photo) => /pjshot7/i.test(photo.filename)) ??
+        coverPool[0];
       return target.src;
     }
 
-    const exactDevi = photos.find((photo) =>
+    const exactDevi = coverPool.find((photo) =>
       /(^|[-_\s])devi\b/i.test(path.parse(photo.filename).name)
     );
-    const anyDevi = photos.find((photo) => /devi/i.test(photo.filename));
-    return (exactDevi ?? anyDevi ?? photos[0]).src;
+    const anyDevi = coverPool.find((photo) => /devi/i.test(photo.filename));
+    return (exactDevi ?? anyDevi ?? coverPool[0]).src;
   }
 
   if (categorySlug === "temple-moments") {
     if (folderName === "monthly-pooname-pooja") {
       const target =
-        photos.find((photo) =>
+        coverPool.find((photo) =>
           photo.filename
             .toLowerCase()
             .includes("a3e081fda88f18388cb2ac8d")
-        ) ?? photos[0];
+        ) ?? coverPool[0];
       return target.src;
     }
     if (
@@ -255,29 +275,29 @@ function selectSubAlbumCover(
       folderName === "events-organized-extrenal"
     ) {
       const target =
-        photos.find(
+        coverPool.find(
           (photo) => photo.filename.toLowerCase() === "img-20261017-wa0015.jpg"
-        ) ?? photos[0];
+        ) ?? coverPool[0];
       return target.src;
     }
     if (folderName === "Donation-social-help") {
       const target =
-        photos.find(
+        coverPool.find(
           (photo) => photo.filename.toLowerCase() === "2026-donation.jpg"
-        ) ?? photos[0];
+        ) ?? coverPool[0];
       return target.src;
     }
     if (folderName === "great-personality") {
       const target =
-        photos.find(
+        coverPool.find(
           (photo) => photo.filename.toLowerCase() === "img-20260203-wa0031.jpg"
-        ) ?? photos[0];
+        ) ?? coverPool[0];
       return target.src;
     }
   }
 
   const preferred =
-    photos.find((photo) => /devi/i.test(photo.filename)) ?? photos[0];
+    coverPool.find((photo) => /devi/i.test(photo.filename)) ?? coverPool[0];
   return preferred.src;
 }
 
@@ -371,6 +391,8 @@ function scanCategory(config: CategoryConfig): {
         filename,
         idx + 1
       );
+      const isDaijiworldPhoto =
+        filename.toLowerCase() === DAIJIWORLD_PRESS_FILENAME;
       return {
         id: `${config.slug}-${folderName}-${idx + 1}`,
         src: buildAssetUrl(config.assetFolder, folderName, filename),
@@ -380,6 +402,13 @@ function scanCategory(config: CategoryConfig): {
         albumSlug: folderName,
         albumTitle: label.title,
         albumTitleKn: label.titleKn,
+        ...(isDaijiworldPhoto
+          ? {
+              externalUrl: DAIJIWORLD_PRESS_REPORT_URL,
+              externalLabel: DAIJIWORLD_PHOTO_LABEL_EN,
+              externalLabelKn: DAIJIWORLD_PHOTO_LABEL_KN,
+            }
+          : {}),
       };
     });
 
