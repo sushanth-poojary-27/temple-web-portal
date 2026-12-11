@@ -37,8 +37,10 @@ interface ScannedSubAlbum {
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 const DAIJIWORLD_PRESS_FILENAME = "daijiworld-vardhantyotsava-2026.jpg";
-const DAIJIWORLD_PHOTO_LABEL_EN = "Read Original Article on Daijiworld ↗";
-const DAIJIWORLD_PHOTO_LABEL_KN = "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗";
+const DAIJIWORLD_PHOTO_LABEL_EN =
+  "Featured in Daijiworld News — Coverage of Our 19th Annual Pratishta Vardhantyotsava Pooja & Vidyanidhi Student Scholarship Drive • Verify Full Report on Daijiworld ↗";
+const DAIJIWORLD_PHOTO_LABEL_KN =
+  "ದೈಜಿವರ್ಲ್ಡ್ ಸುದ್ದಿಯಲ್ಲಿ ಪ್ರಕಟ — 19ನೇ ವಾರ್ಷಿಕ ಪ್ರತಿಷ್ಠಾ ವರ್ಧಂತ್ಯೋತ್ಸವ ಪೂಜೆ ಮತ್ತು ವಿದ್ಯಾನಿಧಿ ವಿದ್ಯಾರ್ಥಿವೇತನ ಕಾರ್ಯಕ್ರಮದ ವರದಿ • ದೈಜಿವರ್ಲ್ಡ್‌ನಲ್ಲಿ ಪೂರ್ಣ ವರದಿ ನೋಡಿ ↗";
 
 export const GALLERY_CATEGORY_SLUGS: GalleryCategorySlug[] = [
   "varshik-pooja",
