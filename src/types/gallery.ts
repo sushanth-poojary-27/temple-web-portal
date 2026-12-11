@@ -12,6 +12,9 @@ export interface GalleryPhoto {
   albumSlug: string;
   albumTitle: string;
   albumTitleKn: string;
+  externalUrl?: string;
+  externalLabel?: string;
+  externalLabelKn?: string;
 }
 
 export interface GallerySubAlbumSummary {
