@@ -64,6 +64,9 @@ export interface EventScheduleItem {
   noteKn: string;
 }
 
+export const DAIJIWORLD_PRESS_REPORT_URL =
+  "https://www.daijiworld.com/index.php/news/newsDisplay?newsID=1305585";
+
 export interface EventItem {
   slug: string;
   badge: string;
