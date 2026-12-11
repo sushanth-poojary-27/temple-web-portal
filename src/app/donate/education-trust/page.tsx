@@ -689,9 +689,9 @@ export default function EducationTrustDonationPage() {
             href={DAIJIWORLD_PRESS_REPORT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-temple-secondary w-full sm:w-auto rounded-full text-xs sm:text-sm"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 w-full sm:w-auto rounded-full bg-[#FFFDF8] hover:bg-blue-50 text-[#1D4ED8] hover:text-[#1E40AF] border-[1.5px] border-[#1D4ED8] font-semibold text-xs sm:text-sm underline underline-offset-2 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none cursor-pointer"
           >
-            <ExternalLink className="w-4 h-4 shrink-0" />
+            <ExternalLink className="w-4 h-4 shrink-0 text-[#1D4ED8]" />
             <span>
               {t(
                 "Featured in Daijiworld News: See Our Pooja & Scholarship Coverage ↗",
