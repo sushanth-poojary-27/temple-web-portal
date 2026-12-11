@@ -1,4 +1,5 @@
 import { COMMITTEE_ROSTER_2026_2028 } from "./committee";
+import type { ScheduledOccurrence } from "@/utils/eventSchedule";
 
 export interface SupervisorInfo {
   name: string;
@@ -67,6 +68,22 @@ export interface EventScheduleItem {
 export const DAIJIWORLD_PRESS_REPORT_URL =
   "https://www.daijiworld.com/index.php/news/newsDisplay?newsID=1305585";
 
+export const hunnimeSchedule = [
+  { date: "2026-12-23T19:00:00+05:30", en: "Margashirsha Hunnime", kn: "ಮಾರ್ಗಶಿರ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-01-22T19:00:00+05:30", en: "Pausha Hunnime", kn: "ಪುಷ್ಯ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-02-20T19:00:00+05:30", en: "Magha Hunnime", kn: "ಮಾಘ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-03-22T19:00:00+05:30", en: "Phalguna Hunnime", kn: "ಫಾಲ್ಗುಣ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-04-20T19:00:00+05:30", en: "Chaitra Hunnime", kn: "ಚೈತ್ರ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-05-20T19:00:00+05:30", en: "Vaishakha Hunnime", kn: "ವೈಶಾಖ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-06-18T19:00:00+05:30", en: "Jyeshtha Hunnime", kn: "ಜ್ಯೇಷ್ಠ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-07-18T19:00:00+05:30", en: "Ashadha / Guru Hunnime", kn: "ಆಷಾಢ / ಗುರು ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-08-17T19:00:00+05:30", en: "Shravana Hunnime", kn: "ಶ್ರಾವಣ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-09-15T19:00:00+05:30", en: "Bhadrapada Hunnime", kn: "ಭಾದ್ರಪದ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-10-15T19:00:00+05:30", en: "Ashwina / Sharad Hunnime", kn: "ಆಶ್ವಯುಜ / ಶರದ್ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-11-14T19:00:00+05:30", en: "Kartika Hunnime", kn: "ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ" },
+  { date: "2027-12-13T19:00:00+05:30", en: "Margashirsha Hunnime", kn: "ಮಾರ್ಗಶಿರ ಹುಣ್ಣಿಮೆ" },
+] as const;
+
 export interface EventItem {
   slug: string;
   badge: string;
@@ -76,6 +93,7 @@ export interface EventItem {
   dateLabel: string;
   dateLabelKn: string;
   isoDate: string;
+  recurringSchedule?: readonly ScheduledOccurrence[];
   pastLabel: string;
   pastLabelKn: string;
   image: string;
@@ -237,7 +255,8 @@ export const eventsData: EventItem[] = [
     titleKn: "ಮಾಸಿಕ ಸಂಕ್ರಮಣ ಮತ್ತು ಹುಣ್ಣಿಮೆ ಪೂಜೆ",
     dateLabel: "Monthly Sankranti & Hunnime (Full Moon)",
     dateLabelKn: "ಮಾಸಿಕ ಸಂಕ್ರಮಣ ಮತ್ತು ಹುಣ್ಣಿಮೆ (ಪೌರ್ಣಮಿ)",
-    isoDate: "2026-12-16T06:00:00+05:30",
+    isoDate: hunnimeSchedule[0].date,
+    recurringSchedule: hunnimeSchedule,
     pastLabel: "Monthly Observance",
     pastLabelKn: "ಮಾಸಿಕ ವಿಶೇಷ ಆಚರಣೆ",
     image: "/images/monthly-pooja.png",
