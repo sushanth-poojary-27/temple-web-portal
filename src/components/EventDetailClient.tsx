@@ -11,6 +11,11 @@ import {
 } from "lucide-react";
 import type { EventItem } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  formatScheduledOccurrenceLabel,
+  getNextScheduledOccurrence,
+  SCHEDULE_UPDATING_FALLBACK,
+} from "@/utils/eventSchedule";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
@@ -65,7 +70,33 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
     };
   }, []);
 
-  const countdown = getTimeLeft(event.isoDate, nowMs);
+  const hasRecurringSchedule = Boolean(event.recurringSchedule?.length);
+  const nextOccurrence =
+    hasRecurringSchedule && event.recurringSchedule && nowMs !== null
+      ? getNextScheduledOccurrence(event.recurringSchedule, nowMs)
+      : null;
+  const allScheduledDatesPassed =
+    hasRecurringSchedule && nowMs !== null && nextOccurrence === null;
+
+  const formattedOccurrence = nextOccurrence
+    ? formatScheduledOccurrenceLabel(nextOccurrence)
+    : null;
+
+  const activeSubtitleEn = allScheduledDatesPassed
+    ? SCHEDULE_UPDATING_FALLBACK.en
+    : formattedOccurrence
+      ? formattedOccurrence.en
+      : event.dateLabel;
+  const activeSubtitleKn = allScheduledDatesPassed
+    ? SCHEDULE_UPDATING_FALLBACK.kn
+    : formattedOccurrence
+      ? formattedOccurrence.kn
+      : event.dateLabelKn;
+
+  const activeIsoDate = nextOccurrence ? nextOccurrence.date : event.isoDate;
+  const countdown = allScheduledDatesPassed
+    ? { days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true }
+    : getTimeLeft(activeIsoDate, nowMs);
   const eventOrigin = `/events/${event.slug}`;
   const isCategoryRoute =
     event.galleryCategory === "varshik-pooja" ||
@@ -87,8 +118,8 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
         eyebrowKn={event.badgeKn}
         titleEn={event.title}
         titleKn={event.titleKn}
-        subtitleEn={event.dateLabel}
-        subtitleKn={event.dateLabelKn}
+        subtitleEn={activeSubtitleEn}
+        subtitleKn={activeSubtitleKn}
       />
 
       <main className="flex-1 min-w-0 max-w-full py-6 sm:py-10 md:py-12">
@@ -117,9 +148,20 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
                   </span>
                 </div>
 
+                {formattedOccurrence && (
+                  <p className="text-center text-xs sm:text-sm font-semibold text-[#FFFDF8]/95 leading-snug">
+                    {t(formattedOccurrence.en, formattedOccurrence.kn)}
+                  </p>
+                )}
+
                 {countdown?.isPast ? (
                   <div className="rounded-xl bg-[#520a01]/80 border border-[#F0AE3B]/50 py-3 px-4 text-center text-sm sm:text-base font-bold text-[#F0AE3B]">
-                    {t(event.pastLabel, event.pastLabelKn)}
+                    {allScheduledDatesPassed
+                      ? t(
+                          SCHEDULE_UPDATING_FALLBACK.en,
+                          SCHEDULE_UPDATING_FALLBACK.kn
+                        )
+                      : t(event.pastLabel, event.pastLabelKn)}
                   </div>
                 ) : (
                   <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
