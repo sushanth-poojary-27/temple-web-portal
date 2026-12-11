@@ -276,9 +276,9 @@ export default function GalleryAlbumGridClient({
                       href={photo.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-1 text-xs font-semibold text-[#6A0D01] hover:text-[#9A6B16] underline underline-offset-4 transition-colors leading-snug"
+                      className="inline-flex items-start gap-1.5 px-1 text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 transition-colors leading-snug"
                     >
-                      <ExternalLink className="w-3 h-3 shrink-0 text-[#9A7214]" />
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1D4ED8]" />
                       <span>
                         {t(
                           photo.externalLabel ||
@@ -434,9 +434,9 @@ export default function GalleryAlbumGridClient({
                   href={activePhoto.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#7A1C1C] border border-[#F0AE3B]/80 px-3 py-1 text-xs font-bold text-[#F0AE3B] hover:bg-[#962626] transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A]/85 border border-sky-400/80 px-3 py-1 text-xs font-bold text-sky-300 hover:bg-sky-950 hover:text-sky-200 underline underline-offset-2 transition-colors shrink-0"
                 >
-                  <ExternalLink className="w-3 h-3 shrink-0" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0 text-sky-300" />
                   <span>
                     {t(
                       activePhoto.externalLabel ||
