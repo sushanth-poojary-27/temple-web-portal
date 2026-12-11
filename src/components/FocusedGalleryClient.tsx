@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Images,
   X,
   ZoomIn,
@@ -286,27 +287,46 @@ export default function FocusedGalleryClient({
                       const globalIndex = flatIndexById.get(photo.id) ?? 0;
                       return (
                         <Reveal key={photo.id} variant="card-open" delay={(idx % 4) * 0.06}>
-                          <button
-                            type="button"
-                            onClick={() => openPhotoById(photo.id)}
-                            aria-label={t(
-                              `Open photo ${globalIndex + 1} of ${photos.length}: ${photo.alt}`,
-                              `ಚಿತ್ರ ${globalIndex + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
+                          <div className="flex flex-col gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => openPhotoById(photo.id)}
+                              aria-label={t(
+                                `Open photo ${globalIndex + 1} of ${photos.length}: ${photo.alt}`,
+                                `ಚಿತ್ರ ${globalIndex + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
+                              )}
+                              className="group relative aspect-[4/3] w-full temple-card-interactive overflow-hidden bg-[#EFE6D4] focus:outline-none focus:ring-2 focus:ring-[#6A0D01] cursor-pointer text-left"
+                            >
+                              <img
+                                src={photo.src}
+                                alt={t(photo.alt, photo.altKn)}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
+                              <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FFFDF8]/95 text-[#6A0D01] border border-[#E5D3A3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
+                                <ZoomIn className="w-4 h-4" />
+                              </span>
+                            </button>
+
+                            {photo.externalUrl && (
+                              <a
+                                href={photo.externalUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-1 text-xs font-semibold text-[#6A0D01] hover:text-[#9A6B16] underline underline-offset-4 transition-colors leading-snug"
+                              >
+                                <ExternalLink className="w-3 h-3 shrink-0 text-[#9A7214]" />
+                                <span>
+                                  {t(
+                                    photo.externalLabel || "Read Original Article on Daijiworld ↗",
+                                    photo.externalLabelKn || "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗"
+                                  )}
+                                </span>
+                              </a>
                             )}
-                            className="group relative aspect-[4/3] w-full temple-card-interactive overflow-hidden bg-[#EFE6D4] focus:outline-none focus:ring-2 focus:ring-[#6A0D01] cursor-pointer text-left"
-                          >
-                            <img
-                              src={photo.src}
-                              alt={t(photo.alt, photo.altKn)}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
-                            <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FFFDF8]/95 text-[#6A0D01] border border-[#E5D3A3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
-                              <ZoomIn className="w-4 h-4" />
-                            </span>
-                          </button>
+                          </div>
                         </Reveal>
                       );
                     })}
@@ -318,30 +338,49 @@ export default function FocusedGalleryClient({
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
               {photos.map((photo, index) => (
                 <Reveal key={photo.id} variant="card-open" delay={(index % 4) * 0.06}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsZoomed(false);
-                      setActiveIndex(index);
-                    }}
-                    aria-label={t(
-                      `Open photo ${index + 1} of ${photos.length}: ${photo.alt}`,
-                      `ಚಿತ್ರ ${index + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
+                  <div className="flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsZoomed(false);
+                        setActiveIndex(index);
+                      }}
+                      aria-label={t(
+                        `Open photo ${index + 1} of ${photos.length}: ${photo.alt}`,
+                        `ಚಿತ್ರ ${index + 1}/${photos.length} ವೀಕ್ಷಿಸಿ: ${photo.altKn}`
+                      )}
+                      className="group relative aspect-[4/3] w-full temple-card-interactive overflow-hidden bg-[#EFE6D4] focus:outline-none focus:ring-2 focus:ring-[#6A0D01] cursor-pointer text-left"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={t(photo.alt, photo.altKn)}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
+                      <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FFFDF8]/95 text-[#6A0D01] border border-[#E5D3A3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
+                        <ZoomIn className="w-4 h-4" />
+                      </span>
+                    </button>
+
+                    {photo.externalUrl && (
+                      <a
+                        href={photo.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-1 text-xs font-semibold text-[#6A0D01] hover:text-[#9A6B16] underline underline-offset-4 transition-colors leading-snug"
+                      >
+                        <ExternalLink className="w-3 h-3 shrink-0 text-[#9A7214]" />
+                        <span>
+                          {t(
+                            photo.externalLabel || "Read Original Article on Daijiworld ↗",
+                            photo.externalLabelKn || "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗"
+                          )}
+                        </span>
+                      </a>
                     )}
-                    className="group relative aspect-[4/3] w-full temple-card-interactive overflow-hidden bg-[#EFE6D4] focus:outline-none focus:ring-2 focus:ring-[#6A0D01] cursor-pointer text-left"
-                  >
-                    <img
-                      src={photo.src}
-                      alt={t(photo.alt, photo.altKn)}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
-                    <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#FFFDF8]/95 text-[#6A0D01] border border-[#E5D3A3] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
-                      <ZoomIn className="w-4 h-4" />
-                    </span>
-                  </button>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -477,9 +516,27 @@ export default function FocusedGalleryClient({
             onClick={(e) => e.stopPropagation()}
             className="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#F4D078]/90 border-t border-[#C59B27]/30 pt-2.5"
           >
-            <p className="truncate font-medium text-[#FAF7F2]">
-              {t(activePhoto.alt, activePhoto.altKn)}
-            </p>
+            <div className="flex flex-wrap items-center gap-3 min-w-0">
+              <p className="truncate font-medium text-[#FAF7F2]">
+                {t(activePhoto.alt, activePhoto.altKn)}
+              </p>
+              {activePhoto.externalUrl && (
+                <a
+                  href={activePhoto.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#7A1C1C] border border-[#F0AE3B]/80 px-3 py-1 text-xs font-bold text-[#F0AE3B] hover:bg-[#962626] transition-colors shrink-0"
+                >
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                  <span>
+                    {t(
+                      activePhoto.externalLabel || "Read Original Article on Daijiworld ↗",
+                      activePhoto.externalLabelKn || "ದೈಜಿವರ್ಲ್ಡ್ ಮೂಲ ವರದಿ ಓದಿ ↗"
+                    )}
+                  </span>
+                </a>
+              )}
+            </div>
             <p className="hidden sm:block">
               {t(
                 "Double-click to zoom • ← / → arrows • Esc to close",
