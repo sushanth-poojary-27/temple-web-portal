@@ -694,8 +694,8 @@ export default function EducationTrustDonationPage() {
             <ExternalLink className="w-4 h-4 shrink-0" />
             <span>
               {t(
-                "Read Daijiworld Press Report ↗",
-                "ದೈಜಿವರ್ಲ್ಡ್ ಪತ್ರಿಕಾ ವರದಿ ↗"
+                "Featured in Daijiworld News: See Our Pooja & Scholarship Coverage ↗",
+                "ದೈಜಿವರ್ಲ್ಡ್ ಸುದ್ದಿಯಲ್ಲಿ ಪ್ರಕಟ: ನಮ್ಮ ಪೂಜೆ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿವೇತನ ವರದಿ ನೋಡಿ ↗"
               )}
             </span>
           </a>
