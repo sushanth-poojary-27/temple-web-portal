@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   CreditCard,
+  ExternalLink,
   Images,
   IndianRupee,
   Languages,
@@ -24,7 +25,7 @@ import {
   User,
 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import { siteData } from "@/data/siteData";
+import { DAIJIWORLD_PRESS_REPORT_URL, siteData } from "@/data/siteData";
 import Reveal from "@/components/Reveal";
 import StructuredAddressFields, {
   formatStructuredAddress,
@@ -669,8 +670,8 @@ export default function EducationTrustDonationPage() {
       />
 
       <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 min-w-0 space-y-5">
-        {/* Top Impact Gallery Link Pill */}
-        <div className="flex justify-center sm:justify-start">
+        {/* Top Impact Gallery Link Pill & Press Report Pill */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <Link
             href="/gallery?category=education-trust&from=/donate/education-trust"
             className="btn-temple-secondary w-full sm:w-auto rounded-full text-xs sm:text-sm"
@@ -683,6 +684,21 @@ export default function EducationTrustDonationPage() {
               )}
             </span>
           </Link>
+
+          <a
+            href={DAIJIWORLD_PRESS_REPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-temple-secondary w-full sm:w-auto rounded-full text-xs sm:text-sm"
+          >
+            <ExternalLink className="w-4 h-4 shrink-0" />
+            <span>
+              {t(
+                "Read Daijiworld Press Report ↗",
+                "ದೈಜಿವರ್ಲ್ಡ್ ಪತ್ರಿಕಾ ವರದಿ ↗"
+              )}
+            </span>
+          </a>
         </div>
 
         {/* Donation Form Card (or Instant Full-Card Receipt Generation State) */}
