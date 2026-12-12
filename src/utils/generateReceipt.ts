@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { GOOGLE_REVIEW_QR_PATH, GOOGLE_REVIEW_URL } from "@/data/siteData";
 import { formatDateDDMMYYYY } from "./dateFormat";
 
 export const IS_TEST_MODE: boolean =
@@ -464,8 +465,11 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
     });
   }
 
-  // Temple Emblem
-  const logoDataUrl = await loadImageAsJpegDataUrl(TRUST_LOGO_PATH);
+  // Temple Emblem & Optional Google Review QR
+  const [logoDataUrl, reviewQrDataUrl] = await Promise.all([
+    loadImageAsJpegDataUrl(TRUST_LOGO_PATH),
+    loadImageAsJpegDataUrl(GOOGLE_REVIEW_QR_PATH),
+  ]);
   if (logoDataUrl) {
     const logoSize = 20;
     doc.addImage(
@@ -710,8 +714,92 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
 
   // Clean centered footer — NO scanned signatures, stamps, or signatory lines
   const footerTextY = IS_TEST_MODE
-    ? innerY + innerH - 15
-    : innerY + innerH - 8;
+    ? innerY + innerH - 12
+    : innerY + innerH - 5.5;
+
+  // Google Review Footer Note & Optional QR Code
+  const reviewLinkText = GOOGLE_REVIEW_URL.replace(/^https?:\/\//, "");
+  const reviewNotePrompt =
+    "Share your darshan or online seva experience on Google:";
+
+  if (reviewQrDataUrl) {
+    const boxH = 17.5;
+    const boxY = footerTextY - 21;
+    doc.setFillColor(250, 246, 237); // #FAF6ED
+    doc.setDrawColor(197, 155, 39); // #C59B27
+    doc.setLineWidth(0.25);
+    doc.rect(contentLeft, boxY, contentWidth, boxH, "FD");
+
+    const qrSize = 12.5;
+    const qrX = contentRight - qrSize - 4;
+    const qrY = boxY + 1.2;
+
+    doc.setFont("times", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(92, 51, 23);
+    doc.text(reviewNotePrompt, contentLeft + 4, boxY + 6.5);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.5);
+    doc.setTextColor(29, 78, 216); // #1D4ED8
+    const linkY = boxY + 12.0;
+    const linkW = doc.getTextWidth(reviewLinkText);
+    doc.textWithLink(reviewLinkText, contentLeft + 4, linkY, {
+      url: GOOGLE_REVIEW_URL,
+    });
+    doc.setDrawColor(29, 78, 216);
+    doc.setLineWidth(0.2);
+    doc.line(contentLeft + 4, linkY + 0.8, contentLeft + 4 + linkW, linkY + 0.8);
+
+    doc.setDrawColor(197, 155, 39);
+    doc.setLineWidth(0.25);
+    doc.rect(qrX - 0.5, qrY - 0.5, qrSize + 1, qrSize + 1, "S");
+    doc.addImage(
+      reviewQrDataUrl,
+      "JPEG",
+      qrX,
+      qrY,
+      qrSize,
+      qrSize,
+      undefined,
+      "FAST"
+    );
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(6.5);
+    doc.setTextColor(92, 51, 23);
+    doc.text("Scan to leave a review", qrX + qrSize / 2, boxY + 16.3, {
+      align: "center",
+    });
+  } else {
+    const boxH = 10.5;
+    const boxY = footerTextY - 14;
+    doc.setFillColor(250, 246, 237); // #FAF6ED
+    doc.setDrawColor(197, 155, 39); // #C59B27
+    doc.setLineWidth(0.25);
+    doc.rect(contentLeft, boxY, contentWidth, boxH, "FD");
+
+    doc.setFont("times", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(92, 51, 23);
+    doc.text(reviewNotePrompt, pageWidth / 2, boxY + 4.2, {
+      align: "center",
+    });
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.5);
+    doc.setTextColor(29, 78, 216); // #1D4ED8
+    const linkW = doc.getTextWidth(reviewLinkText);
+    const linkX = (pageWidth - linkW) / 2;
+    const linkY = boxY + 8.6;
+    doc.textWithLink(reviewLinkText, linkX, linkY, {
+      url: GOOGLE_REVIEW_URL,
+    });
+    doc.setDrawColor(29, 78, 216);
+    doc.setLineWidth(0.2);
+    doc.line(linkX, linkY + 0.8, linkX + linkW, linkY + 0.8);
+  }
+
   doc.setFont("times", "italic");
   doc.setFontSize(9.5);
   doc.setTextColor(92, 51, 23);
