@@ -374,6 +374,42 @@ async function loadImageAsJpegDataUrl(src: string): Promise<string | null> {
   });
 }
 
+async function loadImageAsPngWithSize(
+  src: string
+): Promise<{ dataUrl: string; width: number; height: number } | null> {
+  if (typeof window === "undefined") return null;
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const width = img.naturalWidth || 200;
+        const height = img.naturalHeight || 200;
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(null);
+          return;
+        }
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0);
+        resolve({
+          dataUrl: canvas.toDataURL("image/png"),
+          width,
+          height,
+        });
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
   const receiptType = resolveReceiptType(data);
   const isSeva = receiptType === "seva";
@@ -466,9 +502,9 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
   }
 
   // Temple Emblem & Optional Google Review QR
-  const [logoDataUrl, reviewQrDataUrl] = await Promise.all([
+  const [logoDataUrl, reviewQrImage] = await Promise.all([
     loadImageAsJpegDataUrl(TRUST_LOGO_PATH),
-    loadImageAsJpegDataUrl(GOOGLE_REVIEW_QR_PATH),
+    loadImageAsPngWithSize(GOOGLE_REVIEW_QR_PATH),
   ]);
   if (logoDataUrl) {
     const logoSize = 20;
@@ -722,27 +758,34 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
   const reviewNotePrompt =
     "Share your darshan or online seva experience on Google:";
 
-  if (reviewQrDataUrl) {
-    const boxH = 17.5;
-    const boxY = footerTextY - 21;
+  if (reviewQrImage) {
+    const aspect =
+      reviewQrImage.height > 0
+        ? reviewQrImage.width / reviewQrImage.height
+        : 1;
+    const qrH = isCompactLayout ? 15.5 : 22;
+    const qrW = qrH * aspect;
+    const boxH = qrH + 5.5;
+    const boxY = footerTextY - boxH - 3.5;
+
     doc.setFillColor(250, 246, 237); // #FAF6ED
     doc.setDrawColor(197, 155, 39); // #C59B27
     doc.setLineWidth(0.25);
     doc.rect(contentLeft, boxY, contentWidth, boxH, "FD");
 
-    const qrSize = 12.5;
-    const qrX = contentRight - qrSize - 4;
-    const qrY = boxY + 1.2;
+    const qrX = contentRight - qrW - 4;
+    const qrY = boxY + 1.4;
 
     doc.setFont("times", "normal");
     doc.setFontSize(8.5);
     doc.setTextColor(92, 51, 23);
-    doc.text(reviewNotePrompt, contentLeft + 4, boxY + 6.5);
+    const promptY = boxY + boxH / 2 - 2;
+    doc.text(reviewNotePrompt, contentLeft + 4, promptY);
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.setTextColor(29, 78, 216); // #1D4ED8
-    const linkY = boxY + 12.0;
+    const linkY = promptY + 5.2;
     const linkW = doc.getTextWidth(reviewLinkText);
     doc.textWithLink(reviewLinkText, contentLeft + 4, linkY, {
       url: GOOGLE_REVIEW_URL,
@@ -753,14 +796,14 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
 
     doc.setDrawColor(197, 155, 39);
     doc.setLineWidth(0.25);
-    doc.rect(qrX - 0.5, qrY - 0.5, qrSize + 1, qrSize + 1, "S");
+    doc.rect(qrX - 0.5, qrY - 0.5, qrW + 1, qrH + 1, "S");
     doc.addImage(
-      reviewQrDataUrl,
-      "JPEG",
+      reviewQrImage.dataUrl,
+      "PNG",
       qrX,
       qrY,
-      qrSize,
-      qrSize,
+      qrW,
+      qrH,
       undefined,
       "FAST"
     );
@@ -768,7 +811,7 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(6.5);
     doc.setTextColor(92, 51, 23);
-    doc.text("Scan to leave a review", qrX + qrSize / 2, boxY + 16.3, {
+    doc.text("Scan to leave a review", qrX + qrW / 2, boxY + boxH - 1.2, {
       align: "center",
     });
   } else {
