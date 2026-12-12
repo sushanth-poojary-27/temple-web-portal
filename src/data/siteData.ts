@@ -68,6 +68,9 @@ export interface EventScheduleItem {
 export const DAIJIWORLD_PRESS_REPORT_URL =
   "https://www.daijiworld.com/index.php/news/newsDisplay?newsID=1305585";
 
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CS80KEbc4JTyEBM/review";
+export const GOOGLE_REVIEW_QR_PATH = "/images/google-review-qr.png";
+
 export const hunnimeSchedule = [
   { date: "2026-12-23T19:00:00+05:30", en: "Margashirsha Hunnime", kn: "ಮಾರ್ಗಶಿರ ಹುಣ್ಣಿಮೆ" },
   { date: "2027-01-22T19:00:00+05:30", en: "Pausha Hunnime", kn: "ಪುಷ್ಯ ಹುಣ್ಣಿಮೆ" },
