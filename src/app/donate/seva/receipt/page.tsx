@@ -6,13 +6,20 @@ import Link from "next/link";
 import {
   CheckCircle2,
   Download,
+  ExternalLink,
   Eye,
   FileWarning,
   Languages,
   Mail,
+  Star,
   X,
 } from "lucide-react";
-import { sevaList, siteData } from "@/data/siteData";
+import {
+  GOOGLE_REVIEW_QR_PATH,
+  GOOGLE_REVIEW_URL,
+  sevaList,
+  siteData,
+} from "@/data/siteData";
 import Reveal from "@/components/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { formatDateDDMMYYYY } from "@/utils/dateFormat";
@@ -92,9 +99,15 @@ interface FullReceiptSlipProps {
   receipt: ReceiptData;
   language: "en" | "kn";
   t: (en: string, kn: string) => string;
+  showReviewQr?: boolean;
 }
 
-function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
+function FullReceiptSlip({
+  receipt,
+  language,
+  t,
+  showReviewQr = false,
+}: FullReceiptSlipProps) {
   const receiptType = resolveReceiptType(receipt);
   const isSeva = receiptType === "seva";
   const sevaNameEn = getCleanSevaName(receipt);
@@ -339,6 +352,43 @@ function FullReceiptSlip({ receipt, language, t }: FullReceiptSlipProps) {
             </div>
           </div>
 
+          {/* Google Review Note & Optional QR Code */}
+          <div className="mt-3 rounded-lg border border-[#C59B27]/55 bg-[#FFFDF8] px-3 py-2 flex items-center justify-between gap-3">
+            <div
+              className={`min-w-0 flex-1 space-y-0.5 text-xs ${
+                showReviewQr ? "text-left" : "text-center"
+              }`}
+            >
+              <p className="text-[#5C3317] leading-snug">
+                {t(
+                  "Share your darshan or online seva experience on Google:",
+                  "ಗೂಗಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ದರ್ಶನ ಅಥವಾ ಆನ್‌ಲೈನ್ ಸೇವಾ ಅನುಭವವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ:"
+                )}
+              </p>
+              <a
+                href={GOOGLE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block font-semibold text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-2 break-all"
+              >
+                {GOOGLE_REVIEW_URL.replace(/^https?:\/\//, "")}
+              </a>
+            </div>
+
+            {showReviewQr && (
+              <div className="shrink-0 flex flex-col items-center gap-0.5 text-center">
+                <img
+                  src={GOOGLE_REVIEW_QR_PATH}
+                  alt={t("Scan to leave a review", "ವಿಮರ್ಶೆಗಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ")}
+                  className="w-14 h-14 object-contain rounded border border-[#C59B27]/60 bg-white p-0.5"
+                />
+                <span className="text-[10px] font-medium text-[#5C3317] leading-none">
+                  {t("Scan to leave a review", "ವಿಮರ್ಶೆಗಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ")}
+                </span>
+              </div>
+            )}
+          </div>
+
           {/* Clean Centered Computer-Generated Footer */}
           <p className="pt-2 text-center text-xs italic text-[#5C3317]">
             {t(
@@ -372,6 +422,22 @@ export default function ReceiptPage() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
+  const [reviewQrAvailable, setReviewQrAvailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const img = new window.Image();
+    img.onload = () => {
+      if (active) setReviewQrAvailable(true);
+    };
+    img.onerror = () => {
+      if (active) setReviewQrAvailable(false);
+    };
+    img.src = GOOGLE_REVIEW_QR_PATH;
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isPreviewOpen) return;
@@ -559,7 +625,12 @@ export default function ReceiptPage() {
     <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F5EED1] print:bg-white text-[#1C1C1C] flex flex-col justify-center px-3.5 sm:px-6 pt-3 pb-20 sm:py-6 print:p-0">
       {/* Printable Full Slip (Visible Only When Printing) */}
       <div className="hidden print:block w-full max-w-2xl mx-auto">
-        <FullReceiptSlip receipt={receipt} language={language} t={t} />
+        <FullReceiptSlip
+          receipt={receipt}
+          language={language}
+          t={t}
+          showReviewQr={reviewQrAvailable}
+        />
       </div>
 
       {/* Interactive Confirmation Card */}
@@ -805,6 +876,39 @@ export default function ReceiptPage() {
             </p>
           )}
         </div>
+
+        {/* Google Review Experience CTA Card */}
+        <div className="rounded-xl border border-[#E5D3A3] bg-gradient-to-br from-[#FFFDF8] via-[#FFF8E4] to-[#F7EBCB] p-4 sm:p-5 text-center space-y-2 shadow-xs">
+          <div className="inline-flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold text-[#6A0D01]">
+            <Star className="w-4 h-4 text-[#F0AE3B] fill-[#F0AE3B] shrink-0" />
+            <h2>
+              {t(
+                "Share Your Darshan or Seva Experience",
+                "ನಿಮ್ಮ ದರ್ಶನ ಅಥವಾ ಸೇವಾ ಅನುಭವವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"
+              )}
+            </h2>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#4A2511] leading-relaxed">
+            {t(
+              "Your feedback on Google Maps helps fellow devotees discover Shree Durgaparameshwari Sannidhana, Ullur and plan their visit.",
+              "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯವು ಇತರ ಭಕ್ತರಿಗೆ ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ, ಉಳ್ಳೂರು ಕ್ಷೇತ್ರವನ್ನು ತಿಳಿಯಲು ಮತ್ತು ಭೇಟಿಯನ್ನು ಯೋಜಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+            )}
+          </p>
+
+          <div className="pt-1">
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-temple-secondary rounded-xl text-xs sm:text-sm w-full sm:w-auto px-5"
+            >
+              <Star className="w-4 h-4 text-[#F0AE3B] fill-[#F0AE3B] shrink-0" />
+              <span>{t("Review Us on Google", "ಗೂಗಲ್‌ನಲ್ಲಿ ವಿಮರ್ಶೆ ಬರೆಯಿರಿ")}</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+            </a>
+          </div>
+        </div>
         </div>
       </Reveal>
 
@@ -814,7 +918,12 @@ export default function ReceiptPage() {
         className="print:hidden fixed -left-[9999px] top-0 w-[680px] pointer-events-none"
       >
         <div ref={receiptRef}>
-          <FullReceiptSlip receipt={receipt} language={language} t={t} />
+          <FullReceiptSlip
+            receipt={receipt}
+            language={language}
+            t={t}
+            showReviewQr={reviewQrAvailable}
+          />
         </div>
       </div>
 
@@ -845,7 +954,12 @@ export default function ReceiptPage() {
               </button>
             </div>
 
-            <FullReceiptSlip receipt={receipt} language={language} t={t} />
+            <FullReceiptSlip
+              receipt={receipt}
+              language={language}
+              t={t}
+              showReviewQr={reviewQrAvailable}
+            />
 
             <button
               type="button"
