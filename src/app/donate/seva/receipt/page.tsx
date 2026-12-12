@@ -380,7 +380,7 @@ function FullReceiptSlip({
                 <img
                   src={GOOGLE_REVIEW_QR_PATH}
                   alt={t("Scan to leave a review", "ವಿಮರ್ಶೆಗಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ")}
-                  className="w-14 h-14 object-contain rounded border border-[#C59B27]/60 bg-white p-0.5"
+                  className="w-20 h-auto max-h-24 object-contain rounded border border-[#C59B27]/60 bg-white p-0.5"
                 />
                 <span className="text-[10px] font-medium text-[#5C3317] leading-none">
                   {t("Scan to leave a review", "ವಿಮರ್ಶೆಗಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ")}
