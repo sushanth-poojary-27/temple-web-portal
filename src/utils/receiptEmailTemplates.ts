@@ -6,6 +6,7 @@ import {
   type ReceiptData,
   type SankalpaMember,
 } from "./generateReceipt";
+import { GOOGLE_REVIEW_URL } from "@/data/siteData";
 import { formatDateDDMMYYYY } from "./dateFormat";
 
 export const TRUST_OFFICIAL_EMAIL = "shridurgaparameshwariullur@gmail.com";
@@ -74,13 +75,32 @@ function renderSankalpaTableHtml(members: SankalpaMember[]): string {
 
 type LetterSection =
   | { kind: "paragraph"; lines: string[] }
-  | { kind: "sankalpa_table"; members: SankalpaMember[] };
+  | { kind: "sankalpa_table"; members: SankalpaMember[] }
+  | { kind: "review_cta" };
+
+function renderReviewCtaHtml(): string {
+  const safeUrl = escapeHtml(GOOGLE_REVIEW_URL);
+  return [
+    `<div style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 16px 18px; margin: 16px 0; max-width: 640px;">`,
+    `  <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 700; color: #78350f;">Share Your Experience With Fellow Devotees</p>`,
+    `  <p style="margin: 0 0 12px 0; font-size: 13px; line-height: 1.55; color: #451a03;">Thank you for your contribution to Shree Durgaparameshwari Sannidhana (Regd.), Ullur. If you have a moment, please share your feedback on Google to help others find the temple.</p>`,
+    `  <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #92400e; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 6px;">Leave a Google Review</a>`,
+    `</div>`,
+  ].join("\n");
+}
 
 function renderLetterText(sections: LetterSection[]): string {
   return sections
     .map((sec) => {
       if (sec.kind === "paragraph") {
         return sec.lines.join("\n");
+      }
+      if (sec.kind === "review_cta") {
+        return [
+          "Share Your Experience With Fellow Devotees",
+          "Thank you for your contribution to Shree Durgaparameshwari Sannidhana (Regd.), Ullur. If you have a moment, please share your feedback on Google to help others find the temple.",
+          `Leave a Google Review: ${GOOGLE_REVIEW_URL}`,
+        ].join("\n");
       }
       const lines = sec.members.map((m, idx) => {
         const extras = [
@@ -102,6 +122,9 @@ function renderLetterHtml(sections: LetterSection[]): string {
       const isLast = index === sections.length - 1;
       if (sec.kind === "sankalpa_table") {
         return renderSankalpaTableHtml(sec.members);
+      }
+      if (sec.kind === "review_cta") {
+        return renderReviewCtaHtml();
       }
       const marginStyle = isLast ? "margin: 0;" : "margin: 0 0 14px 0;";
       const body = sec.lines.map((line) => escapeHtml(line)).join("<br />");
@@ -185,6 +208,7 @@ export function buildReceiptEmailContent(
             `Please find your official seva booking receipt attached to this email as a PDF (${fileName}).`,
           ],
         },
+        { kind: "review_cta" },
         {
           kind: "paragraph",
           lines: [
@@ -219,6 +243,7 @@ export function buildReceiptEmailContent(
             `Please find your official donation receipt attached to this email as a PDF (${fileName}).`,
           ],
         },
+        { kind: "review_cta" },
         {
           kind: "paragraph",
           lines: [
