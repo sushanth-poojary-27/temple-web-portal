@@ -11,8 +11,9 @@ import {
   Navigation,
   Phone,
   ShieldCheck,
+  Star,
 } from "lucide-react";
-import { siteData } from "@/data/siteData";
+import { GOOGLE_REVIEW_URL, siteData } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   TEMPLE_EMAIL_MAILTO,
@@ -264,25 +265,47 @@ export default function ContactSection() {
                 />
               </div>
 
-              <a
-                href={siteData.contact.googleMapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t(
-                  `Get Directions on Google Maps to ${siteData.trustName}`,
-                  `${siteData.trustNameKn} ಗೂಗಲ್ ಮ್ಯಾಪ್ ಮಾರ್ಗಸೂಚಿ ಪಡೆಯಿರಿ`
-                )}
-                className="w-full btn-temple-maroon text-xs sm:text-sm px-4 py-2.5 border border-[#F0AE3B]/65 text-center"
-              >
-                <Navigation className="w-4 h-4 text-[#F0AE3B] shrink-0" />
-                <span>
-                  {t(
-                    "Get Directions on Google Maps",
-                    "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಮಾರ್ಗಸೂಚಿ ಪಡೆಯಿರಿ"
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                <a
+                  href={siteData.contact.googleMapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t(
+                    `Get Directions on Google Maps to ${siteData.trustName}`,
+                    `${siteData.trustNameKn} ಗೂಗಲ್ ಮ್ಯಾಪ್ ಮಾರ್ಗಸೂಚಿ ಪಡೆಯಿರಿ`
                   )}
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-[#F0AE3B] shrink-0" />
-              </a>
+                  className="flex-1 w-full btn-temple-maroon text-xs sm:text-sm px-4 py-2.5 border border-[#F0AE3B]/65 text-center"
+                >
+                  <Navigation className="w-4 h-4 text-[#F0AE3B] shrink-0" />
+                  <span>
+                    {t(
+                      "Get Directions on Google Maps",
+                      "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಮಾರ್ಗಸೂಚಿ ಪಡೆಯಿರಿ"
+                    )}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#F0AE3B] shrink-0" />
+                </a>
+
+                <a
+                  href={GOOGLE_REVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t(
+                    `Review ${siteData.trustName} on Google Maps`,
+                    `ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ${siteData.trustNameKn} ವಿಮರ್ಶೆ ಬರೆಯಿರಿ`
+                  )}
+                  className="flex-1 w-full btn-temple-secondary text-xs sm:text-sm px-4 py-2.5 text-center"
+                >
+                  <Star className="w-4 h-4 text-[#F0AE3B] fill-[#F0AE3B] shrink-0" />
+                  <span>
+                    {t(
+                      "Review Us on Google Maps",
+                      "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ವಿಮರ್ಶೆ ಬರೆಯಿರಿ"
+                    )}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
               </div>
             </div>
           </div>
