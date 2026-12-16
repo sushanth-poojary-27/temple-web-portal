@@ -110,10 +110,16 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
                       </span>
                     </p>
                     <p className="text-xs sm:text-sm font-bold text-[#1C1C1C] leading-snug">
-                      {t("6:00 AM – 2:00 PM", "ಬೆಳಿಗ್ಗೆ 6:00 – 2:00")}
+                      {t(
+                        siteData.darshanTimings.morning,
+                        siteData.darshanTimings.morningKn
+                      )}
                     </p>
                     <p className="text-xs sm:text-sm font-bold text-[#1C1C1C] leading-snug">
-                      {t("4:00 PM – 8:30 PM", "ಸಂಜೆ 4:00 – 8:30")}
+                      {t(
+                        siteData.darshanTimings.evening,
+                        siteData.darshanTimings.eveningKn
+                      )}
                     </p>
                   </div>
                 </Reveal>
