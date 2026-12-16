@@ -128,8 +128,8 @@ export default function ContactSection() {
                     </p>
                     <p className="text-xs sm:text-sm font-semibold text-[#2B1810] leading-relaxed break-words">
                       {t(
-                        "Morning: 6:00 AM – 2:00 PM | Evening: 4:00 PM – 8:30 PM",
-                        "ಬೆಳಿಗ್ಗೆ: 6:00 – ಮಧ್ಯಾಹ್ನ 2:00 | ಸಂಜೆ: 4:00 – ರಾತ್ರಿ 8:30"
+                        siteData.contact.officeHours,
+                        siteData.contact.officeHoursKn
                       )}
                     </p>
                   </div>
