@@ -1,4 +1,3 @@
-import { COMMITTEE_ROSTER_2026_2028 } from "./committee";
 import type { ScheduledOccurrence } from "@/utils/eventSchedule";
 
 export interface SupervisorInfo {
@@ -6,26 +5,6 @@ export interface SupervisorInfo {
   nameKn: string;
   designation: string;
   designationKn: string;
-}
-
-export interface CommitteeMember {
-  id: string;
-  role: string;
-  roleKn: string;
-  name: string;
-  nameKn: string;
-  category: "executive" | "clergy";
-  image?: string;
-}
-
-export interface AartiTiming {
-  id: string;
-  name: string;
-  nameKn: string;
-  time: string;
-  timeKn: string;
-  description?: string;
-  descriptionKn?: string;
 }
 
 export interface DarshanTimings {
@@ -344,23 +323,6 @@ export interface TrustProfile {
   coreObjectives: TrustObjectiveItem[];
 }
 
-export interface EducationTierItem {
-  id: string;
-  label: string;
-  labelKn: string;
-  amountLabel: string;
-  amountLabelKn: string;
-}
-
-export interface GalleryItem {
-  id: string;
-  src: string;
-  alt: string;
-  altKn: string;
-  category: "Deity & Sanctum" | "Varshik Pooja" | "Navaratri" | "Monthly Seva";
-  categoryKn: string;
-}
-
 export interface ContactInfo {
   village: string;
   villageKn: string;
@@ -395,13 +357,6 @@ export interface SocialLinkItem {
   label: string;
   labelKn: string;
   url: string;
-}
-
-export interface SocialConnectLabels {
-  floatingLabel: string;
-  floatingLabelKn: string;
-  sectionHeading: string;
-  sectionHeadingKn: string;
 }
 
 export const sevaList: SevaItem[] = [
@@ -454,8 +409,6 @@ export interface SiteData {
   trustNameKn: string;
   shortName: string;
   shortNameKn: string;
-  address: string;
-  addressKn: string;
   fullAddress: string;
   fullAddressKn: string;
   registrationNo: string;
@@ -470,28 +423,11 @@ export interface SiteData {
   };
   supervisor: SupervisorInfo;
   trustProfile: TrustProfile;
-  educationTiers: EducationTierItem[];
   navigation: NavItem[];
   heroCtas: HeroCtaItem[];
-  committee: CommitteeMember[];
-  aartiTimings: AartiTiming[];
   darshanTimings: DarshanTimings;
-  events: EventItem[];
-  gallery: GalleryItem[];
   contact: ContactInfo;
   socialLinks: SocialLinkItem[];
-  socialConnectLabels: SocialConnectLabels;
-  sevaList: SevaItem[];
-  placeholders: {
-    historyNote: string;
-    historyNoteKn: string;
-    contactPhone: string;
-    contactPhoneKn: string;
-    contactEmail: string;
-    googleMapsEmbedUrl: string;
-    bankDetailsNote: string;
-    bankDetailsNoteKn: string;
-  };
 }
 
 export const siteData: SiteData = {
@@ -499,10 +435,6 @@ export const siteData: SiteData = {
   trustNameKn: "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ (ರಿ.), ಉಳ್ಳೂರು",
   shortName: "Shri Durgaparameshwari Sannidhana",
   shortNameKn: "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ",
-  address:
-    "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
-  addressKn:
-    "ಪೋಸ್ಟ್ ಕೆಮುಂಡೇಲ್, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಎಲ್ಲೂರು, ಉಡುಪಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ - 574119",
   fullAddress:
     "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119 (Plus Code: 5Q7W+92R)",
   fullAddressKn:
@@ -581,29 +513,6 @@ export const siteData: SiteData = {
       },
     ],
   },
-  educationTiers: [
-    {
-      id: "primary",
-      label: "Primary School Student Support",
-      labelKn: "ಪ್ರಾಥಮಿಕ ಶಾಲಾ ವಿದ್ಯಾರ್ಥಿ ಬೆಂಬಲ",
-      amountLabel: "₹3,000",
-      amountLabelKn: "₹3,000",
-    },
-    {
-      id: "puc",
-      label: "Higher Secondary (PUC) Student Support",
-      labelKn: "ಪದವಿಪೂರ್ವ (PUC) ವಿದ್ಯಾರ್ಥಿ ಬೆಂಬಲ",
-      amountLabel: "₹7,000",
-      amountLabelKn: "₹7,000",
-    },
-    {
-      id: "college",
-      label: "College Level Student Support",
-      labelKn: "ಕಾಲೇಜು ಹಂತದ ವಿದ್ಯಾರ್ಥಿ ಬೆಂಬಲ",
-      amountLabel: "₹10,000 & above",
-      amountLabelKn: "₹10,000 ಮತ್ತು ಮೇಲ್ಪಟ್ಟು",
-    },
-  ],
   navigation: [
     { label: "Home", labelKn: "ಮುಖಪುಟ", href: "/#home" },
     { label: "About & Trust", labelKn: "ಕ್ಷೇತ್ರ ಪರಿಚಯ ಮತ್ತು ಟ್ರಸ್ಟ್", href: "/#about" },
@@ -636,41 +545,6 @@ export const siteData: SiteData = {
       variant: "accent",
     },
   ],
-  committee: COMMITTEE_ROSTER_2026_2028.map((member) => ({
-    id: member.id,
-    role: member.role,
-    roleKn: member.roleKn,
-    name: member.name,
-    nameKn: member.nameKn,
-    category:
-      member.sectionId === "priests-and-convener" &&
-      member.id !== "dhananjay-shanthi"
-        ? "clergy"
-        : "executive",
-  })),
-  aartiTimings: [
-    {
-      id: "kakad-aarti",
-      name: "Kakad Aarti",
-      nameKn: "ಪ್ರಾತಃಕಾಲ ಕಾಕಡ ಆರತಿ",
-      time: "6:00 AM - 6:30 AM",
-      timeKn: "ಬೆಳಿಗ್ಗೆ 6:00 - 6:30",
-    },
-    {
-      id: "maha-pooja",
-      name: "Maha Pooja & Naivedya",
-      nameKn: "ಮಧ್ಯಾಹ್ನದ ಮಹಾಪೂಜೆ ಮತ್ತು ನೈವೇದ್ಯ",
-      time: "12:30 PM - 1:30 PM",
-      timeKn: "ಮಧ್ಯಾಹ್ನ 12:30 - 1:30",
-    },
-    {
-      id: "night-aarti",
-      name: "Night Aarti & Shej Aarti",
-      nameKn: "ರಾತ್ರಿ ಮಹಾಮಂಗಳಾರತಿ ಮತ್ತು ಶೇಜ್ ಆರತಿ",
-      time: "7:30 PM - 8:30 PM",
-      timeKn: "ರಾತ್ರಿ 7:30 - 8:30",
-    },
-  ],
   darshanTimings: {
     title: "Daily Darshan Timings",
     titleKn: "ದೈನಂದಿನ ದರ್ಶನ ಸಮಯ",
@@ -683,81 +557,6 @@ export const siteData: SiteData = {
     evening: "5:00 PM – 8:30 PM",
     eveningKn: "ಸಂಜೆ 5:00 – ರಾತ್ರಿ 8:30",
   },
-  events: eventsData,
-  gallery: [
-    {
-      id: "gal-1",
-      src: "/assets/gallery/devi-1.webp",
-      alt: "Goddess Shri Durgaparameshwari Sanctum Alankara",
-      altKn: "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಅಮ್ಮನವರ ಗರ್ಭಗುಡಿ ವಿಶೇಷ ಅಲಂಕಾರ",
-      category: "Deity & Sanctum",
-      categoryKn: "ಶ್ರೀ ದೇವಿ ದರ್ಶನ",
-    },
-    {
-      id: "gal-2",
-      src: "/assets/varshik-pooja/2026/2026-devi.jpg",
-      alt: "Varshik Pooja 2026 Special Devi Alankara",
-      altKn: "ವಾರ್ಷಿಕ ಪೂಜಾ ಮಹೋತ್ಸವ 2026ರ ಶ್ರೀ ದೇವಿಯ ವಿಶೇಷ ಅಲಂಕಾರ",
-      category: "Varshik Pooja",
-      categoryKn: "ವಾರ್ಷಿಕ ಪೂಜೆ",
-    },
-    {
-      id: "gal-3",
-      src: "/assets/varshik-pooja/2026/2026-kalashadevi.jpg",
-      alt: "Kalasha Pooja Rituals during Varshik Mahotsava",
-      altKn: "ವಾರ್ಷಿಕ ಮಹೋತ್ಸವದ ಕಲಶ ಪೂಜಾ ವಿಧಿವಿಧಾನಗಳು",
-      category: "Varshik Pooja",
-      categoryKn: "ವಾರ್ಷಿಕ ಪೂಜೆ",
-    },
-    {
-      id: "gal-4",
-      src: "/assets/gallery/ranga.webp",
-      alt: "Traditional Ranga Pooja Offering",
-      altKn: "ಸಾಂಪ್ರದಾಯಿಕ ರಂಗಪೂಜೆ ಸಮರ್ಪಣೆ",
-      category: "Monthly Seva",
-      categoryKn: "ಮಾಸಿಕ ಸೇವೆ",
-    },
-    {
-      id: "gal-5",
-      src: "/assets/navaratri/2026/IMG-20261011-WA0006.jpg",
-      alt: "Sharannavaratri Special Floral Decoration",
-      altKn: "ಶರನ್ನವರಾತ್ರಿ ಮಹೋತ್ಸವದ ವಿಶೇಷ ಪುಷ್ಪಾಲಂಕಾರ",
-      category: "Navaratri",
-      categoryKn: "ನವರಾತ್ರಿ ಉತ್ಸವ",
-    },
-    {
-      id: "gal-6",
-      src: "/assets/varshik-pooja/2026/annaprasada.jpg",
-      alt: "Devotees partaking in Mahaprasada / Annaprasada",
-      altKn: "ಮಹಾ ಅನ್ನಸಂತರ್ಪಣೆಯಲ್ಲಿ ಅನ್ನಪ್ರಸಾದ ಸ್ವೀಕರಿಸುತ್ತಿರುವ ಭಕ್ತಾದಿಗಳು",
-      category: "Varshik Pooja",
-      categoryKn: "ವಾರ್ಷಿಕ ಪೂಜೆ",
-    },
-    {
-      id: "gal-7",
-      src: "/assets/varshik-pooja/2026/2026-rangoli.jpg",
-      alt: "Traditional Temple Rangoli and Deepa Decoration",
-      altKn: "ಶ್ರೀ ಕ್ಷೇತ್ರದ ಸಾಂಪ್ರದಾಯಿಕ ರಂಗೋಲಿ ಮತ್ತು ದೀಪಾಲಂಕಾರ",
-      category: "Varshik Pooja",
-      categoryKn: "ವಾರ್ಷಿಕ ಪೂಜೆ",
-    },
-    {
-      id: "gal-8",
-      src: "/assets/gallery/monthly-pooja.webp",
-      alt: "Monthly Pooja & Sanctum Deeparadhana",
-      altKn: "ಮಾಸಿಕ ಪೂಜೆ ಮತ್ತು ಗರ್ಭಗುಡಿ ದೀಪಾರಾಧನೆ",
-      category: "Monthly Seva",
-      categoryKn: "ಮಾಸಿಕ ಸೇವೆ",
-    },
-    {
-      id: "gal-9",
-      src: "/assets/gallery/donation.webp",
-      alt: "Community Welfare & Educational Aid Initiative by the Trust",
-      altKn: "ಟ್ರಸ್ಟ್ ವತಿಯಿಂದ ಶೈಕ್ಷಣಿಕ ನೆರವು ಮತ್ತು ಸಮಾಜಮುಖಿ ಸೇವಾ ಕಾರ್ಯಕ್ರಮ",
-      category: "Varshik Pooja",
-      categoryKn: "ವಾರ್ಷಿಕ ಪೂಜೆ",
-    },
-  ],
   contact: {
     village: "Ulluru Village, Yellur",
     villageKn: "ಉಳ್ಳೂರು ಗ್ರಾಮ, ಎಲ್ಲೂರು",
@@ -806,26 +605,4 @@ export const siteData: SiteData = {
       url: "https://wa.me/919820790032",
     },
   ],
-  socialConnectLabels: {
-    floatingLabel: "Connect",
-    floatingLabelKn: "ಸಂಪರ್ಕಿಸಿ",
-    sectionHeading: "Connect With Us",
-    sectionHeadingKn: "ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕದಲ್ಲಿರಿ",
-  },
-  sevaList,
-  placeholders: {
-    historyNote: "[PLACEHOLDER: Temple history text to be provided by the Trust]",
-    historyNoteKn:
-      "[PLACEHOLDER: ಶ್ರೀ ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ ಮತ್ತು ಸ್ಥಳ ಪುರಾಣದ ಮಾಹಿತಿಯನ್ನು ಟ್ರಸ್ಟ್ ವತಿಯಿಂದ ಒದಗಿಸಲಾಗುವುದು]",
-    contactPhone: "+91 9820790032",
-    contactPhoneKn: "+91 9820790032",
-    contactEmail: "shridurgaparameshwariullur@gmail.com",
-    googleMapsEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.228546!2d74.7924429!3d13.1634892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbcaddb334977bf%3A0xf294e0dc4628342f!2sUlluru%20Durgaparameshwari!5e0!3m2!1sen!2sin!4v1731314000000!5m2!1sen!2sin",
-    bankDetailsNote: "[PLACEHOLDER: Official trust bank & UPI details]",
-    bankDetailsNoteKn:
-      "[PLACEHOLDER: ಟ್ರಸ್ಟ್ ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಖಾತೆ ಮತ್ತು ಯುಪಿಐ (UPI) ವಿವರಗಳನ್ನು ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ]",
-  },
 };
-
-export { SITE_URL } from "@/lib/siteConfig";
