@@ -34,12 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    {
-      url: `${SITE_URL}/credits`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
   ];
 
   const eventRoutes: MetadataRoute.Sitemap = eventsData.map((event) => ({
