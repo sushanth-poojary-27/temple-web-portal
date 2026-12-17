@@ -206,10 +206,6 @@ function resolveAllMembers(): ResolvedCommitteeMember[] {
   });
 }
 
-export function getResolvedCommitteeRoster(): ResolvedCommitteeMember[] {
-  return resolveAllMembers();
-}
-
 export function getHomepageCommitteePreview(): ResolvedCommitteeMember[] {
   const resolved = resolveAllMembers();
   const byId = new Map(resolved.map((member) => [member.id, member]));
