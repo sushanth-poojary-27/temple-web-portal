@@ -3,9 +3,6 @@
  * and server-side Razorpay order/verification/receipt API routes.
  */
 
-export const PERSON_NAME_START_REGEX =
-  /^[A-Za-z\u0C85-\u0CB9\u0CDE\u0CE0-\u0CE1]/;
-
 export const PERSON_NAME_ALLOWED_REGEX =
   /^[A-Za-z\u0C85-\u0CB9\u0CDE\u0CE0-\u0CE1][A-Za-z\u0C80-\u0CE5\u0CF0-\u0CFF\u200C\u200D\s.']*$/;
 
@@ -151,10 +148,6 @@ export function validateDevoteeEmail(rawValue: string): EmailValidationResult {
   }
 
   return { valid: true };
-}
-
-export function isValidDevoteeEmail(rawValue: string): boolean {
-  return validateDevoteeEmail(rawValue).valid;
 }
 
 export function getDevoteeEmailError(
