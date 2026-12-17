@@ -287,10 +287,23 @@ export default function Footer() {
 
         {/* Compact Bottom Copyright Bar */}
         <div className="mt-8 pt-5 border-t border-[#F0AE3B]/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#FFFDF8]/80 text-center sm:text-left leading-relaxed">
-          <p>
-            © {currentYear} {t(siteData.trustName, siteData.trustNameKn)}.{" "}
-            {t("All rights reserved.", "ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.")}
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {currentYear} {t(siteData.trustName, siteData.trustNameKn)}.{" "}
+              {t("All rights reserved.", "ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.")}
+            </p>
+            <p>
+              <Link
+                href="/credits"
+                className="text-[11px] sm:text-xs text-[#FFFDF8]/80 hover:text-[#F0AE3B] hover:underline underline-offset-4 transition-colors"
+              >
+                {t(
+                  "Website & Digital Contributor: Sushanth Poojary",
+                  "ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಡಿಜಿಟಲ್ ಕೊಡುಗೆ: ಸುಶಾಂತ್ ಪೂಜಾರಿ"
+                )}
+              </Link>
+            </p>
+          </div>
           <p className="text-[#F0AE3B]/90">
             {t("Regd. Trust 2008 • Ullur", "ನೋಂದಾಯಿತ ಟ್ರಸ್ಟ್ 2008 • ಉಳ್ಳೂರು")}
           </p>
