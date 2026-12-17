@@ -61,6 +61,19 @@ export const metadata: Metadata = {
   }),
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Shree Durgaparameshwari Sannidhana (Regd.), Ullur",
+  alternateName: "Shri Durga Parameshwari Sannidhana Ullur",
+  url: SITE_URL,
+  contributor: {
+    "@type": "Person",
+    name: "Sushanth Poojary",
+    jobTitle: "Website & Digital Contributor",
+  },
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -69,6 +82,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${notoSansKannada.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-[#F5EED1] text-[#1C1C1C] overflow-x-clip">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         <MotionProvider>
           <LanguageProvider>
             <ScrollToTop />
