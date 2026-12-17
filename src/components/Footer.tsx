@@ -292,16 +292,11 @@ export default function Footer() {
               © {currentYear} {t(siteData.trustName, siteData.trustNameKn)}.{" "}
               {t("All rights reserved.", "ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.")}
             </p>
-            <p>
-              <Link
-                href="/credits"
-                className="text-[11px] sm:text-xs text-[#FFFDF8]/80 hover:text-[#F0AE3B] hover:underline underline-offset-4 transition-colors"
-              >
-                {t(
-                  "Website & Digital Contributor: Sushanth Poojary",
-                  "ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಡಿಜಿಟಲ್ ಕೊಡುಗೆ: ಸುಶಾಂತ್ ಪೂಜಾರಿ"
-                )}
-              </Link>
+            <p className="text-[11px] sm:text-xs text-[#FFFDF8]/80">
+              {t(
+                "Website & Digital Contributor: Sushanth Poojary",
+                "ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಡಿಜಿಟಲ್ ಕೊಡುಗೆ: ಸುಶಾಂತ್ ಪೂಜಾರಿ"
+              )}
             </p>
           </div>
           <p className="text-[#F0AE3B]/90">
