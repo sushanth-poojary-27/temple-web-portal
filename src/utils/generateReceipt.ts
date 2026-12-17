@@ -871,8 +871,3 @@ export async function createReceiptPdf(data: ReceiptData): Promise<jsPDF> {
 
   return doc;
 }
-
-export async function downloadReceiptPDF(data: ReceiptData): Promise<void> {
-  const pdf = await createReceiptPdf(data);
-  pdf.save(getReceiptFileName(data));
-}
