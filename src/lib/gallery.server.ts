@@ -155,7 +155,6 @@ function naturalCompare(a: string, b: string): number {
 }
 
 function toSubAlbumLabel(
-  config: CategoryConfig,
   folderName: string
 ): SubAlbumLabel & { isYear: boolean } {
   if (/^\d{4}$/.test(folderName)) {
@@ -384,7 +383,7 @@ function scanCategory(config: CategoryConfig): {
       continue;
     }
 
-    const label = toSubAlbumLabel(config, folderName);
+    const label = toSubAlbumLabel(folderName);
     const photos: GalleryPhoto[] = files.map((filename, idx) => {
       const { alt, altKn } = formatReadableAlt(
         config.title,
