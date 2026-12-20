@@ -5,95 +5,14 @@
 <title>Shri Durgaparameshwari Sannidhana, Ullur</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#32050b" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fbf0df" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#180205">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-top: #fdf4e6;
-    --bg-mid: #f4e0c2;
-    --bg-deep: #e6c69b;
-    --ink: #380b11;
-    --muted: #6e3d3a;
-    --gold: #9a6612;
-    --gold-bright: #c98f27;
-    --gold-line: rgba(154, 102, 18, 0.34);
-    --gold-soft: rgba(196, 138, 32, 0.22);
-    --mandala-petal: rgba(154, 102, 18, 0.36);
-    --mandala-star: rgba(154, 102, 18, 0.50);
-    --aura-core: rgba(214, 152, 42, 0.36);
-    --ember: rgba(168, 108, 18, 0.58);
-    --flame-outer: #d96b12;
-    --flame-inner: #fff2b2;
-    --card-bg: rgba(255, 251, 243, 0.72);
-    --card-border: rgba(154, 102, 18, 0.36);
-    --card-top-gloss: rgba(255, 255, 255, 0.75);
-    --card-ink: #380b11;
-    --card-muted: #6e3d3a;
-    --card-sheen: rgba(217, 164, 65, 0.24);
-    --ico-bg: #6b111c;
-    --ico-ink: #fbe6b2;
-    --ico-ring: rgba(196, 138, 32, 0.35);
-    --hero-bg: linear-gradient(135deg, #6d0f1b 0%, #44070f 55%, #5e0c16 100%);
-    --hero-border: #cfa042;
-    --hero-ink: #fff4d6;
-    --hero-muted: rgba(255, 236, 190, 0.80);
-    --hero-ico-bg: linear-gradient(145deg, #f3cd75, #c89128);
-    --hero-ico-ink: #36070c;
-    --hero-badge-bg: rgba(243, 205, 117, 0.16);
-    --hero-badge-border: rgba(243, 205, 117, 0.45);
-    --hero-badge-ink: #f7d98e;
-    --hero-sheen: rgba(255, 224, 140, 0.26);
-    --star: #b87c14;
-    --chevron: rgba(110, 61, 58, 0.58);
-    color-scheme: light;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg-top: #520a14;
-      --bg-mid: #32050b;
-      --bg-deep: #180205;
-      --ink: #fce8ba;
-      --muted: #ddb598;
-      --gold: #e7b854;
-      --gold-bright: #f5d17d;
-      --gold-line: rgba(231, 184, 84, 0.28);
-      --gold-soft: rgba(231, 184, 84, 0.16);
-      --mandala-petal: rgba(231, 184, 84, 0.34);
-      --mandala-star: rgba(245, 209, 125, 0.50);
-      --aura-core: rgba(232, 165, 52, 0.42);
-      --ember: rgba(255, 214, 118, 0.72);
-      --flame-outer: #ff9d2e;
-      --flame-inner: #fff8cf;
-      --card-bg: rgba(68, 10, 18, 0.52);
-      --card-border: rgba(231, 184, 84, 0.30);
-      --card-top-gloss: rgba(255, 232, 175, 0.16);
-      --card-ink: #fff4da;
-      --card-muted: #dab499;
-      --card-sheen: rgba(255, 228, 152, 0.14);
-      --ico-bg: linear-gradient(145deg, rgba(240, 196, 98, 0.22), rgba(240, 196, 98, 0.08));
-      --ico-ink: #f6cf76;
-      --ico-ring: rgba(240, 196, 98, 0.45);
-      --hero-bg: linear-gradient(135deg, #f3cd75 0%, #c98f29 50%, #e9be5e 100%);
-      --hero-border: #fae09f;
-      --hero-ink: #2b060b;
-      --hero-muted: rgba(43, 6, 11, 0.78);
-      --hero-ico-bg: #2f070c;
-      --hero-ico-ink: #fbe6b2;
-      --hero-badge-bg: rgba(43, 6, 11, 0.12);
-      --hero-badge-border: rgba(43, 6, 11, 0.30);
-      --hero-badge-ink: #2b060b;
-      --hero-sheen: rgba(255, 255, 255, 0.38);
-      --star: #f5c65b;
-      --chevron: rgba(231, 184, 84, 0.55);
-      color-scheme: dark;
-    }
-  }
-
-  :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg-top: #520a14;
     --bg-mid: #32050b;
     --bg-deep: #180205;
@@ -130,7 +49,6 @@
     --hero-sheen: rgba(255, 255, 255, 0.38);
     --star: #f5c65b;
     --chevron: rgba(231, 184, 84, 0.55);
-    color-scheme: dark;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -157,7 +75,7 @@
   .sanctum-bg {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     overflow: hidden;
     pointer-events: none;
     background:
@@ -203,7 +121,7 @@
     height: auto;
     transform: translateX(-50%);
     color: var(--gold);
-    opacity: 0.55;
+    opacity: 0.42;
   }
 
   /* Swaying hanging temple bells */
@@ -213,7 +131,7 @@
     width: 28px;
     height: 76px;
     color: var(--gold);
-    opacity: 0.65;
+    opacity: 0.52;
     transform-origin: 50% 0;
   }
   .bell-l {
@@ -246,6 +164,8 @@
   .embers i:nth-child(10) { left: 44%; width: 2px; height: 2px; animation-duration: 9.6s; animation-delay: -10s; --drift: 16px; }
 
   main {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 430px;
     padding:
