@@ -8,6 +8,7 @@ export const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",
   width: 1024,
   height: 1024,
+  type: "image/jpeg",
   alt: "Shri Durga Parameshwari Sannidhana, Ullur",
 };
 
@@ -20,7 +21,13 @@ export function createSocialMetadata({
   title: string;
   description: string;
   url: string;
-  image?: { url: string; width?: number; height?: number; alt: string };
+  image?: {
+    url: string;
+    width?: number;
+    height?: number;
+    type?: string;
+    alt: string;
+  };
 }): Pick<Metadata, "openGraph" | "twitter"> {
   return {
     openGraph: {
