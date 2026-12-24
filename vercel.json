@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shri-durgaparameshwari-ullur\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.shridurgaparameshwariullur.org.in/:path*",
+      "permanent": true
+    }
+  ]
+}

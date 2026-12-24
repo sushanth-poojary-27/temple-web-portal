@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Kannada } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_URL, createSocialMetadata } from "@/lib/siteConfig";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <FloatingLanguageSwitcher />
           </LanguageProvider>
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
