@@ -83,7 +83,7 @@ function renderReviewCtaHtml(): string {
   return [
     `<div style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 16px 18px; margin: 16px 0; max-width: 640px;">`,
     `  <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 700; color: #78350f;">Share Your Experience With Fellow Devotees</p>`,
-    `  <p style="margin: 0 0 12px 0; font-size: 13px; line-height: 1.55; color: #451a03;">Thank you for your contribution to Shree Durgaparameshwari Sannidhana (Regd.), Ullur. If you have a moment, please share your feedback on Google to help others find the temple.</p>`,
+    `  <p style="margin: 0 0 12px 0; font-size: 13px; line-height: 1.55; color: #451a03;">Thank you for your contribution to Shri Durgaparameshwari Sannidhana (Regd.), Ullur. If you have a moment, please share your feedback on Google to help others find the temple.</p>`,
     `  <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #92400e; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 6px;">Leave a Google Review</a>`,
     `</div>`,
   ].join("\n");
@@ -98,7 +98,7 @@ function renderLetterText(sections: LetterSection[]): string {
       if (sec.kind === "review_cta") {
         return [
           "Share Your Experience With Fellow Devotees",
-          "Thank you for your contribution to Shree Durgaparameshwari Sannidhana (Regd.), Ullur. If you have a moment, please share your feedback on Google to help others find the temple.",
+          "Thank you for your contribution to Shri Durgaparameshwari Sannidhana (Regd.), Ullur. If you have a moment, please share your feedback on Google to help others find the temple.",
           `Leave a Google Review: ${GOOGLE_REVIEW_URL}`,
         ].join("\n");
       }
@@ -176,13 +176,13 @@ export function buildReceiptEmailContent(
   const formattedUnitPrice = Number(unitPrice).toLocaleString("en-IN");
 
   const senderDisplayName = isSeva
-    ? "Shree Durgaparameshwari Sannidhana, Ullur"
-    : "Shree Durga Parameshwari Sannidhana Trust";
+    ? "Shri Durgaparameshwari Sannidhana, Ullur"
+    : "Shri Durga Parameshwari Sannidhana Trust";
 
   const devoteeSubject = sanitizeHeaderLine(
     isSeva
-      ? `Seva Booking Confirmation & Receipt (#${data.receiptNo}) - Shree Durgaparameshwari Sannidhana`
-      : `Donation Receipt (#${data.receiptNo}) - Shree Durga Parameshwari Sannidhana Trust`
+      ? `Seva Booking Confirmation & Receipt (#${data.receiptNo}) - Shri Durgaparameshwari Sannidhana`
+      : `Donation Receipt (#${data.receiptNo}) - Shri Durga Parameshwari Sannidhana Trust`
   );
 
   const devoteeSections: LetterSection[] = isSeva
@@ -191,7 +191,7 @@ export function buildReceiptEmailContent(
         {
           kind: "paragraph",
           lines: [
-            `Your sankalpa and booking for ${sevaName} scheduled on ${scheduledDate} (₹ ${formattedUnitPrice} × ${memberCount} ${memberCount === 1 ? "Member" : "Members"} = ₹ ${formattedAmount}) have been received and recorded at Shree Durgaparameshwari Sannidhana, Ullur.`,
+            `Your sankalpa and booking for ${sevaName} scheduled on ${scheduledDate} (₹ ${formattedUnitPrice} × ${memberCount} ${memberCount === 1 ? "Member" : "Members"} = ₹ ${formattedAmount}) have been received and recorded at Shri Durgaparameshwari Sannidhana, Ullur.`,
           ],
         },
         ...(sankalpaMembers.length > 0
@@ -218,7 +218,7 @@ export function buildReceiptEmailContent(
         {
           kind: "paragraph",
           lines: [
-            "Shree Durgaparameshwari Sannidhana, Ullur",
+            "Shri Durgaparameshwari Sannidhana, Ullur",
             "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
           ],
         },
@@ -228,7 +228,7 @@ export function buildReceiptEmailContent(
         {
           kind: "paragraph",
           lines: [
-            `Thank you for your generous contribution of ₹ ${formattedAmount} (${amountInWords}) towards ${purposeDisplay} at Shree Durga Parameshwari Sannidhana Trust.`,
+            `Thank you for your generous contribution of ₹ ${formattedAmount} (${amountInWords}) towards ${purposeDisplay} at Shri Durga Parameshwari Sannidhana Trust.`,
           ],
         },
         {
@@ -248,7 +248,7 @@ export function buildReceiptEmailContent(
           kind: "paragraph",
           lines: [
             "With prayers and blessings of Goddess Durgaparameshwari,",
-            "Shree Durga Parameshwari Sannidhana Trust",
+            "Shri Durga Parameshwari Sannidhana Trust",
             "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
           ],
         },
@@ -295,7 +295,7 @@ export function buildReceiptEmailContent(
         {
           kind: "paragraph",
           lines: [
-            "Shree Durgaparameshwari Sannidhana, Ullur",
+            "Shri Durgaparameshwari Sannidhana, Ullur",
             "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
           ],
         },
@@ -325,7 +325,7 @@ export function buildReceiptEmailContent(
         {
           kind: "paragraph",
           lines: [
-            "Shree Durga Parameshwari Sannidhana Trust",
+            "Shri Durga Parameshwari Sannidhana Trust",
             "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
           ],
         },

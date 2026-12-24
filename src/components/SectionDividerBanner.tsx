@@ -175,7 +175,7 @@ export default function SectionDividerBanner({
       <SacredTempleFiligree className="pointer-events-none select-none opacity-15 absolute -left-14 top-1/2 -translate-y-1/2 w-36 h-36 sm:w-44 sm:h-44" />
       <SacredTempleFiligree className="pointer-events-none select-none opacity-15 absolute -right-14 top-1/2 -translate-y-1/2 w-36 h-36 sm:w-44 sm:h-44" />
 
-      <div className="relative max-w-5xl mx-auto py-6 sm:py-8">
+      <div className="relative max-w-5xl mx-auto py-6 sm:py-8 [@media(max-height:500px)]:py-3">
         {/* Symmetrical South Indian hanging brass temple lamps (Deepa) */}
         <HangingTempleDeepa className="pointer-events-none select-none absolute top-0 left-3 md:left-6 lg:left-10 w-6 h-11 md:w-12 md:h-20 opacity-65 md:opacity-85" />
         <HangingTempleDeepa className="pointer-events-none select-none absolute top-0 right-3 md:right-6 lg:right-10 w-6 h-11 md:w-12 md:h-20 opacity-65 md:opacity-85" />

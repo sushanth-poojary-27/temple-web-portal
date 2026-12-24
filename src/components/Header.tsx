@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FFFDF8]/95 backdrop-blur-xs border-b border-[#E5D3A3] text-[#6A0D01] shadow-sm">
       {/* Top announcement bar with seamless zero-gap dual-track continuous marquee */}
-      <div className="w-full max-w-full overflow-hidden bg-[#6A0D01] text-[#FFFDF8] text-xs py-1.5 leading-relaxed">
+      <div className="w-full max-w-full overflow-hidden bg-[#6A0D01] text-[#FFFDF8] text-xs py-1.5 leading-relaxed [@media(max-height:500px)]:hidden">
         <div className="flex w-max will-change-transform animate-temple-marquee">
           {/* Primary Track (4 symmetric items > 2200px; items 2-4 aria-hidden so screen readers announce once) */}
           <div className="flex shrink-0 items-center">
@@ -51,13 +51,13 @@ export default function Header() {
 
       {/* Main warm Ivory navigation bar with Maroon typography */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between min-h-[4.75rem] sm:min-h-[5rem] py-2 gap-2 sm:gap-3">
+        <div className="flex items-center justify-between min-h-[4.75rem] sm:min-h-[5rem] py-2 gap-2 sm:gap-3 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:py-1.5">
           {/* Gold-ringed Brand Emblem & Trust Name */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none flex-1 min-w-0 min-h-[44px]"
+            className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none flex-1 min-w-0 min-h-[44px] [@media(max-height:500px)]:min-h-[36px]"
           >
-            <div className="relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#F0AE3B] bg-white shrink-0 shadow-sm">
+            <div className="relative w-10 h-10 sm:w-14 sm:h-14 [@media(max-height:500px)]:w-8 [@media(max-height:500px)]:h-8 rounded-full overflow-hidden border-2 border-[#F0AE3B] bg-white shrink-0 shadow-sm">
               <Image
                 src={siteData.assets.logo}
                 alt={t(
@@ -74,7 +74,7 @@ export default function Header() {
               <span className="text-[13px] sm:text-lg md:text-xl font-bold text-[#6A0D01] leading-tight py-0.5 group-hover:text-[#9A6B16] transition-colors duration-200 break-words sm:truncate">
                 {t(siteData.shortName, siteData.shortNameKn)}
               </span>
-              <span className="text-[11px] sm:text-sm text-[#7A4B1E] font-medium leading-snug truncate">
+              <span className="text-[11px] sm:text-sm text-[#7A4B1E] font-medium leading-snug truncate [@media(max-height:500px)]:hidden">
                 {t(
                   `Ullur, Karnataka (${siteData.registrationNo})`,
                   `ಉಳ್ಳೂರು, ಕರ್ನಾಟಕ (${siteData.registrationNoKn})`
@@ -102,36 +102,34 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleLanguage}
-              aria-label={t(
-                "Switch language to Kannada",
-                "ಭಾಷೆಯನ್ನು ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಾಯಿಸಿ"
-              )}
-              className="btn-temple-pill bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] font-bold shadow-xs shrink-0"
+              aria-label={
+                language === "en" ? "Read in Kannada" : "Read in English"
+              }
+              className="btn-temple-pill bg-[#F0AE3B] hover:bg-[#e09d28] text-[#1C1C1C] border border-[#6A0D01]/30 font-bold shadow-xs shrink-0 cursor-pointer whitespace-nowrap [@media(max-height:500px)]:min-h-[34px] [@media(max-height:500px)]:py-1"
             >
               <Languages className="w-3.5 h-3.5 shrink-0" />
-              <span>{language === "en" ? "ಕನ್ನಡ" : "English"}</span>
+              <span>{language === "en" ? "ಅ/A ಕನ್ನಡ" : "ಅ/A English"}</span>
             </button>
           </nav>
 
-          {/* Tablet Toggle (hidden on mobile < 768px) + Mobile Hamburger Button */}
+          {/* Mobile & Tablet Language Pill + Hamburger Button */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={toggleLanguage}
-              aria-label={t(
-                "Switch language to Kannada",
-                "ಭಾಷೆಯನ್ನು ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಾಯಿಸಿ"
-              )}
-              className="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full bg-[#F0AE3B] hover:bg-[#e09d28] px-3.5 py-1.5 text-xs font-bold text-[#1C1C1C] shadow-xs active:scale-[0.98] transition duration-200 cursor-pointer leading-snug"
+              aria-label={
+                language === "en" ? "Read in Kannada" : "Read in English"
+              }
+              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full bg-[#F0AE3B] hover:bg-[#e09d28] px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#1C1C1C] border border-[#6A0D01]/30 shadow-xs active:scale-[0.98] transition duration-200 cursor-pointer leading-snug whitespace-nowrap [@media(max-height:500px)]:min-h-[34px] [@media(max-height:500px)]:py-1"
             >
               <Languages className="w-3.5 h-3.5 shrink-0" />
-              <span>{language === "en" ? "ಕನ್ನಡ" : "EN"}</span>
+              <span>{language === "en" ? "ಅ/A ಕನ್ನಡ" : "ಅ/A English"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-xl border border-[#E5D3A3] bg-[#FFFDF8] text-[#6A0D01] hover:bg-[#FFF6DC] active:scale-[0.98] transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#F0AE3B] cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-xl border border-[#E5D3A3] bg-[#FFFDF8] text-[#6A0D01] hover:bg-[#FFF6DC] active:scale-[0.98] transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#F0AE3B] cursor-pointer [@media(max-height:500px)]:min-h-[36px] [@media(max-height:500px)]:min-w-[36px] [@media(max-height:500px)]:p-1.5"
               aria-expanded={mobileMenuOpen}
               aria-label={t(
                 "Toggle navigation menu",
@@ -139,9 +137,9 @@ export default function Header() {
               )}
             >
               {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-6 h-6 [@media(max-height:500px)]:w-5 [@media(max-height:500px)]:h-5" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-6 h-6 [@media(max-height:500px)]:w-5 [@media(max-height:500px)]:h-5" />
               )}
             </button>
           </div>

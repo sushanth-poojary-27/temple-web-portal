@@ -319,26 +319,26 @@ export default function GalleryAlbumGridClient({
           aria-modal="true"
           aria-label={t(activePhoto.alt, activePhoto.altKn)}
           onClick={closeLightbox}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#1A0808]/95 backdrop-blur-md p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex flex-col h-[100dvh] overflow-hidden bg-[#1A0808]/95 backdrop-blur-md p-2 sm:p-4"
         >
-          {/* Top Bar: Title + Counter + Zoom Toggle + Close */}
+          {/* Top Bar (shrink-0): Title + Counter + Zoom Toggle + Close */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-6xl w-full mx-auto flex items-center justify-between gap-2 text-[#FAF7F2]"
+            className="shrink-0 max-w-6xl w-full mx-auto flex items-center justify-between gap-2 pb-1.5 sm:pb-2 text-[#FAF7F2]"
           >
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
               <span className="inline-flex items-center rounded-full bg-[#7A1C1C] border border-[#C59B27]/70 px-3 py-1 text-xs sm:text-sm font-bold text-[#FFFDF7] truncate">
                 {t(
                   `${category.title} — ${album.title}`,
                   `${category.titleKn} — ${album.titleKn}`
                 )}
               </span>
-              <span className="inline-flex items-center rounded-full bg-white/10 border border-[#C59B27]/40 px-3 py-1 text-xs sm:text-sm font-bold text-[#F4D078] tabular-nums">
+              <span className="inline-flex items-center shrink-0 rounded-full bg-white/10 border border-[#C59B27]/40 px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-bold text-[#F4D078] tabular-nums">
                 {activeIndex + 1} / {photos.length}
               </span>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={toggleZoom}
@@ -347,12 +347,12 @@ export default function GalleryAlbumGridClient({
                     ? t("Reset zoom", "ಜೂಮ್ ಮರುಹೊಂದಿಸಿ")
                     : t("Zoom in photo", "ಚಿತ್ರ ದೊಡ್ಡದಾಗಿಸಿ")
                 }
-                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#7A1C1C] text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] rounded-full bg-[#7A1C1C] text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] transition-colors cursor-pointer"
               >
                 {isZoomed ? (
-                  <ZoomOut className="w-5 h-5" />
+                  <ZoomOut className="w-4 h-4 sm:w-5 sm:h-5" />
                 ) : (
-                  <ZoomIn className="w-5 h-5" />
+                  <ZoomIn className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </button>
 
@@ -360,18 +360,18 @@ export default function GalleryAlbumGridClient({
                 type="button"
                 onClick={closeLightbox}
                 aria-label={t("Close lightbox (Esc)", "ಮುಚ್ಚಿ (Esc)")}
-                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#7A1C1C] text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] rounded-full bg-[#7A1C1C] text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
           </div>
 
-          {/* Center Image Stage with Prev/Next Arrows + Swipe + Double-Tap Zoom */}
+          {/* Center Image Stage (flex-1 min-h-0): Prev/Next Arrows + Contained Image */}
           <div
             onTouchStart={handleStageTouchStart}
             onTouchEnd={handleStageTouchEnd}
-            className="relative flex-1 min-h-0 max-w-6xl w-full mx-auto flex items-center justify-center my-2 sm:my-4"
+            className="flex-1 min-h-0 max-w-6xl w-full mx-auto flex items-center justify-center relative overflow-hidden px-12 sm:px-16"
           >
             {photos.length > 1 && (
               <button
@@ -381,23 +381,23 @@ export default function GalleryAlbumGridClient({
                   showPrevious();
                 }}
                 aria-label={t("Previous photo", "ಹಿಂದಿನ ಚಿತ್ರ")}
-                className="absolute left-1 sm:left-3 z-20 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#7A1C1C]/90 text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] shadow-lg transition-colors cursor-pointer"
+                className="absolute left-1 sm:left-2 z-20 inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#7A1C1C]/90 text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] shadow-lg transition-colors cursor-pointer"
               >
-                <ChevronLeft className="w-6 h-6" />
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
             )}
 
             <div
               onClick={(e) => e.stopPropagation()}
               onDoubleClick={toggleZoom}
-              className={`w-[92vw] h-[72vh] md:w-[85vw] md:h-[80vh] flex items-center justify-center ${
+              className={`w-full h-full flex items-center justify-center ${
                 isZoomed ? "overflow-auto" : "overflow-hidden"
               }`}
             >
               <img
                 src={activePhoto.src}
                 alt={t(activePhoto.alt, activePhoto.altKn)}
-                className={`w-full h-full object-contain select-none transition-transform duration-200 ${
+                className={`max-h-full max-w-full w-auto h-auto object-contain select-none transition-transform duration-200 ${
                   isZoomed
                     ? "scale-150 md:scale-[1.85] cursor-zoom-out"
                     : "scale-100 cursor-zoom-in"
@@ -413,20 +413,20 @@ export default function GalleryAlbumGridClient({
                   showNext();
                 }}
                 aria-label={t("Next photo", "ಮುಂದಿನ ಚಿತ್ರ")}
-                className="absolute right-1 sm:right-3 z-20 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#7A1C1C]/90 text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] shadow-lg transition-colors cursor-pointer"
+                className="absolute right-1 sm:right-2 z-20 inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#7A1C1C]/90 text-[#FFFDF7] border border-[#C59B27]/70 hover:bg-[#962626] shadow-lg transition-colors cursor-pointer"
               >
-                <ChevronRight className="w-6 h-6" />
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
             )}
           </div>
 
-          {/* Bottom Bar: Caption + External Press Link (when applicable) + Hints */}
+          {/* Bottom Caption Bar (shrink-0): Truncated Caption + News Link Pill + Hints */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#F4D078]/90 border-t border-[#C59B27]/30 pt-2.5"
+            className="shrink-0 max-w-6xl w-full mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3 text-xs text-[#F4D078]/90 border-t border-[#C59B27]/30 pt-2"
           >
-            <div className="flex flex-wrap items-center gap-3 min-w-0">
-              <p className="truncate font-medium text-[#FAF7F2]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 min-w-0 max-w-full">
+              <p className="truncate font-medium text-[#FAF7F2] min-w-0">
                 {t(activePhoto.alt, activePhoto.altKn)}
               </p>
               {activePhoto.externalUrl && (
@@ -434,10 +434,10 @@ export default function GalleryAlbumGridClient({
                   href={activePhoto.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A]/85 border border-sky-400/80 px-3 py-1 text-xs font-bold text-sky-300 hover:bg-sky-950 hover:text-sky-200 underline underline-offset-2 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 max-w-full min-w-0 rounded-full bg-[#0F172A]/85 border border-sky-400/80 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-sky-300 hover:bg-sky-950 hover:text-sky-200 underline underline-offset-2 transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5 shrink-0 text-sky-300" />
-                  <span>
+                  <span className="truncate">
                     {t(
                       activePhoto.externalLabel ||
                         "Featured in Daijiworld News — Coverage of Our 19th Annual Pratishta Vardhantyotsava Pooja & Vidyanidhi Student Scholarship Drive • Verify Full Report on Daijiworld ↗",
@@ -448,13 +448,13 @@ export default function GalleryAlbumGridClient({
                 </a>
               )}
             </div>
-            <p className="hidden sm:block">
+            <p className="hidden [@media(hover:hover)_and_(pointer:fine)_and_(min-height:501px)]:block shrink-0 [@media(max-height:500px)]:hidden">
               {t(
                 "Double-click to zoom • ← / → arrows • Esc to close",
                 "ಜೂಮ್ ಮಾಡಲು ಡಬಲ್-ಕ್ಲಿಕ್ ಮಾಡಿ • ← / → ಕೀಗಳು • Esc ಮುಚ್ಚಲು"
               )}
             </p>
-            <p className="sm:hidden">
+            <p className="hidden [@media(hover:none)_and_(min-height:501px)]:block shrink-0 [@media(max-height:500px)]:hidden">
               {t(
                 "Swipe left/right • Double-tap to zoom",
                 "ಬದಲಿಸಲು ಸ್ವೈಪ್ ಮಾಡಿ • ಜೂಮ್ ಮಾಡಲು ಡಬಲ್-ಟ್ಯಾಪ್ ಮಾಡಿ"

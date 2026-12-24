@@ -321,7 +321,7 @@ export default function Hero() {
       className="relative w-full overflow-hidden bg-[#6A0D01] text-[#FFFDF8]"
     >
       {/* Hero Banner Image Container */}
-      <div className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[520px] md:min-h-[580px] flex flex-col justify-end">
+      <div className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[520px] md:min-h-[580px] [@media(max-height:500px)]:min-h-[260px] flex flex-col justify-end">
         {/* Slow breathing Devi sanctuary backdrop */}
         <div className="absolute inset-0 animate-temple-hero-breath">
           <Image
@@ -335,7 +335,7 @@ export default function Hero() {
             fetchPriority="high"
             quality={90}
             sizes="(max-width: 767px) 1920px, 100vw"
-            className="w-full h-full object-cover object-[78%_center] md:object-center"
+            className="w-full h-full object-cover object-[78%_center] md:object-center [@media(max-height:500px)]:object-top"
           />
         </div>
 
@@ -408,7 +408,7 @@ export default function Hero() {
         </div>
 
         {/* Overlay Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-52 sm:pt-60 pb-8 md:py-24 flex flex-col justify-end md:justify-center items-start text-left">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-52 sm:pt-60 pb-8 md:py-24 [@media(max-height:500px)]:pt-14 [@media(max-height:500px)]:pb-5 flex flex-col justify-end md:justify-center items-start text-left">
           <div className="w-full max-w-[68%] sm:max-w-[65%] md:max-w-2xl lg:max-w-3xl min-w-0 space-y-3 sm:space-y-4">
             <p className="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#F0AE3B] mb-2 drop-shadow-[0_2px_6px_rgba(28,28,28,0.85)] md:drop-shadow-none break-words">
               {t(
@@ -436,12 +436,12 @@ export default function Hero() {
           </div>
 
           {/* CTA Buttons with Clear Primary vs. Secondary Hierarchy */}
-          <div className="pt-4 sm:pt-5 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+          <div className="pt-4 sm:pt-5 [@media(max-height:500px)]:pt-3 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
             {siteData.heroCtas.map((cta) => {
               const ctaClasses =
                 cta.variant === "primary"
-                  ? "btn-temple-primary w-full sm:w-auto text-sm sm:text-base text-center leading-snug"
-                  : "inline-flex items-center justify-center w-full sm:w-auto min-h-[46px] rounded-full px-5 sm:px-6 py-2.5 text-sm sm:text-base font-semibold border-[1.5px] border-[#F0AE3B]/85 bg-[#6A0D01]/65 backdrop-blur-sm text-[#FFFDF8] hover:bg-[#6A0D01]/90 hover:border-[#F0AE3B] shadow-sm active:scale-[0.98] transition-all leading-snug text-center";
+                  ? "btn-temple-primary w-full sm:w-auto text-sm sm:text-base text-center leading-snug [@media(max-height:500px)]:min-h-[38px] [@media(max-height:500px)]:py-1.5"
+                  : "inline-flex items-center justify-center w-full sm:w-auto min-h-[46px] [@media(max-height:500px)]:min-h-[38px] [@media(max-height:500px)]:py-1.5 rounded-full px-5 sm:px-6 py-2.5 text-sm sm:text-base font-semibold border-[1.5px] border-[#F0AE3B]/85 bg-[#6A0D01]/65 backdrop-blur-sm text-[#FFFDF8] hover:bg-[#6A0D01]/90 hover:border-[#F0AE3B] shadow-sm active:scale-[0.98] transition-all leading-snug text-center";
 
               return (
                 <Link key={cta.id} href={cta.href} className={ctaClasses}>

@@ -78,7 +78,7 @@ export default function CommitteePageClient({
                           {t("Women's Wing", "ಮಹಿಳಾ ವಿಭಾಗ")}
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 [@media(orientation:landscape)_and_(max-height:500px)]:grid-cols-4 gap-4 sm:gap-5 [@media(orientation:landscape)_and_(max-height:500px)]:gap-2.5 items-stretch">
                         {womensWingMembers.map((member, idx) => (
                           <Reveal
                             key={member.id}
@@ -102,7 +102,7 @@ export default function CommitteePageClient({
                           )}
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 [@media(orientation:landscape)_and_(max-height:500px)]:grid-cols-4 gap-4 sm:gap-5 [@media(orientation:landscape)_and_(max-height:500px)]:gap-2.5 items-stretch">
                         {advisoryMembers.map((member, idx) => (
                           <Reveal
                             key={member.id}
@@ -137,7 +137,7 @@ export default function CommitteePageClient({
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 [@media(orientation:landscape)_and_(max-height:500px)]:grid-cols-4 gap-4 sm:gap-5 [@media(orientation:landscape)_and_(max-height:500px)]:gap-2.5 items-stretch">
                     {section.members.map((member, idx) => (
                       <Reveal
                         key={member.id}

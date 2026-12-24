@@ -56,16 +56,16 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center">
             {/* Left / Top: 4:3 Landscape Photo + Subtle Caption */}
             <Reveal variant="left-to-right" delay={0} className="lg:col-span-5 min-w-0 space-y-2">
-              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-[#E5D3A3] bg-[#EFE6D4] shadow-sm">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-[#E5D3A3] bg-[#EFE6D4] shadow-sm [@media(max-height:500px)]:max-h-[55vh]">
                 <Image
                   src="/assets/website-assets/first-temple-2008.png"
                   alt={t(
-                    "Original Shree Durgaparameshwari Sannidhana (2007), Ullur",
+                    "Original Shri Durgaparameshwari Sannidhana (2007), Ullur",
                     "ಮೂಲ ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ (2007), ಉಳ್ಳೂರು"
                   )}
                   fill
                   sizes="(max-width: 1024px) 100vw, 480px"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                  className="w-full h-full object-cover object-center [@media(max-height:500px)]:object-top transition-transform duration-700 ease-out group-hover:scale-110 group-hover:translate-x-1"
                 />
               </div>
               <p className="text-[11px] sm:text-xs font-semibold text-[#6A0D01]/90 text-center tracking-wide">
@@ -89,8 +89,8 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
 
                   <p className="text-xs sm:text-sm md:text-base text-[#4A2511]/90 font-medium leading-relaxed break-words">
                     {t(
-                      "Conductors of Shree Durgaparameshwari Education Trust (Vidyanidhi) • Shree Devi Kripa, Ullur Village, Udupi – 574 119.",
-                      "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ (ವಿದ್ಯಾನಿಧಿ) ಸಂಚಾಲಕರು • ಶ್ರೀ ದೇವಿ ಕೃಪಾ, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಉಡುಪಿ – 574 119."
+                      "Conductors of Shri Durgaparameshwari Education Trust (Vidyanidhi) • Shri Devi Kripa, Ullur Village, Udupi - 574119.",
+                      "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ (ವಿದ್ಯಾನಿಧಿ) ಸಂಚಾಲಕರು • ಶ್ರೀ ದೇವಿ ಕೃಪಾ, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಉಡುಪಿ - 574119."
                     )}
                   </p>
                 </div>
@@ -308,8 +308,8 @@ export default function AboutSection({ leaders }: AboutSectionProps) {
       />
 
       {/* Part 2: Compact 4-Card Homepage Committee Preview */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14 space-y-7">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14 [@media(orientation:landscape)_and_(max-height:500px)]:py-6 space-y-7 [@media(orientation:landscape)_and_(max-height:500px)]:space-y-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 [@media(orientation:landscape)_and_(max-height:500px)]:grid-cols-4 gap-4 sm:gap-5 [@media(orientation:landscape)_and_(max-height:500px)]:gap-2.5 items-stretch">
           {leaders.map((member, index) => (
             <Reveal key={member.id} variant="up" delay={index * 0.08} className="h-full flex flex-col">
               <CommitteeMemberCard member={member} />

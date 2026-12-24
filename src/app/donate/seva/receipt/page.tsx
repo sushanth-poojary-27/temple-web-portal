@@ -162,7 +162,7 @@ function FullReceiptSlip({
               <Image
                 src="/trust-logo.png"
                 alt={t(
-                  "Shree Durgaparameshwari Sannidhana Emblem",
+                  "Shri Durgaparameshwari Sannidhana Emblem",
                   "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ ಲಾಂಛನ"
                 )}
                 fill
@@ -529,11 +529,11 @@ export default function ReceiptPage() {
 
   const confirmationMessage = isSeva
     ? t(
-        `Namaskara ${receipt.donorName}, your sankalpa for ${sevaNameEn} on ${formatDateDDMMYYYY(receipt.sevaDate)} has been recorded at Shree Durgaparameshwari Sannidhana, Ullur. May Goddess Durgaparameshwari bless you and your family.`,
+        `Namaskara ${receipt.donorName}, your sankalpa for ${sevaNameEn} on ${formatDateDDMMYYYY(receipt.sevaDate)} has been recorded at Shri Durgaparameshwari Sannidhana, Ullur. May Goddess Durgaparameshwari bless you and your family.`,
         `ನಮಸ್ಕಾರ ${receipt.donorName}, ದಿನಾಂಕ ${formatDateDDMMYYYY(receipt.sevaDate)} ರಂದು ನಡೆಯಲಿರುವ ${sevaNameKn} ಸೇವೆಗಾಗಿ ನಿಮ್ಮ ಸಂಕಲ್ಪವು ಉಳ್ಳೂರಿನ ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನದಲ್ಲಿ ದಾಖಲಾಗಿದೆ. ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಅಮ್ಮನವರು ನಿಮಗೂ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೂ ಶುಭವನ್ನು ಅನುಗ್ರಹಿಸಲಿ.`
       )
     : t(
-        `Namaskara ${receipt.donorName}, your generous contribution of ₹ ${formattedAmount} to Shree Durga Parameshwari Sannidhana Trust has been gracefully accepted. Your support helps needy students, educational initiatives, and community welfare.`,
+        `Namaskara ${receipt.donorName}, your generous contribution of ₹ ${formattedAmount} to Shri Durga Parameshwari Sannidhana Trust has been gracefully accepted. Your support helps needy students, educational initiatives, and community welfare.`,
         `ನಮಸ್ಕಾರ ${receipt.donorName}, ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ ಟ್ರಸ್ಟ್‌ಗೆ ನೀವು ಸಮರ್ಪಿಸಿದ ₹ ${formattedAmount} ಉದಾರ ದೇಣಿಗೆಯನ್ನು ಕೃತಜ್ಞತೆಯಿಂದ ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಈ ಸಹಾಯವು ಬಡ ವಿದ್ಯಾರ್ಥಿಗಳು, ಶೈಕ್ಷಣಿಕ ಯೋಜನೆಗಳು ಮತ್ತು ಸಮಾಜ ಸೇವೆಗೆ ನೆರವಾಗುತ್ತದೆ.`
       );
 
@@ -550,10 +550,10 @@ export default function ReceiptPage() {
   const shareText = isSeva
     ? language === "kn"
       ? `${siteData.trustNameKn}\n${receipt.donorName} ಅವರಿಂದ ${sevaNameKn} (${formatDateDDMMYYYY(receipt.sevaDate)}) ಸೇವಾ ಸಂಕಲ್ಪ ದೃಢೀಕರಿಸಲ್ಪಟ್ಟಿದೆ.\nಮೊತ್ತ: ₹ ${formattedAmount} | ರಸೀದಿ: ${receipt.receiptNo}${IS_TEST_MODE ? `\n(${siteData.demoDisclaimerKn})` : ""}`
-      : `Shree Durgaparameshwari Sannidhana, Ullur\nSeva Confirmation for ${receipt.donorName}: ${sevaNameEn} on ${formatDateDDMMYYYY(receipt.sevaDate)}\nAmount: ₹ ${formattedAmount} | Receipt No.: ${receipt.receiptNo}${IS_TEST_MODE ? "\n(DEMO / TEST — NOT A VALID RECEIPT)" : ""}`
+      : `Shri Durgaparameshwari Sannidhana, Ullur\nSeva Confirmation for ${receipt.donorName}: ${sevaNameEn} on ${formatDateDDMMYYYY(receipt.sevaDate)}\nAmount: ₹ ${formattedAmount} | Receipt No.: ${receipt.receiptNo}${IS_TEST_MODE ? "\n(DEMO / TEST — NOT A VALID RECEIPT)" : ""}`
     : language === "kn"
       ? `${siteData.trustNameKn}\n${receipt.donorName} ಅವರಿಂದ ಟ್ರಸ್ಟ್ ನಿಧಿಗೆ ₹ ${formattedAmount} ದೇಣಿಗೆ ಸಮರ್ಪಿಸಲಾಗಿದೆ.\nರಸೀದಿ: ${receipt.receiptNo}${IS_TEST_MODE ? `\n(${siteData.demoDisclaimerKn})` : ""}`
-      : `Shree Durga Parameshwari Sannidhana Trust, Ullur\nDonation Acknowledgement for ${receipt.donorName}: ₹ ${formattedAmount} (${receipt.purpose})\nReceipt No.: ${receipt.receiptNo}${IS_TEST_MODE ? "\n(DEMO / TEST — NOT A VALID RECEIPT)" : ""}`;
+      : `Shri Durga Parameshwari Sannidhana Trust, Ullur\nDonation Acknowledgement for ${receipt.donorName}: ₹ ${formattedAmount} (${receipt.purpose})\nReceipt No.: ${receipt.receiptNo}${IS_TEST_MODE ? "\n(DEMO / TEST — NOT A VALID RECEIPT)" : ""}`;
 
   const handleDownloadReceipt = async () => {
     if (language === "kn" && receiptRef.current) {
@@ -668,7 +668,7 @@ export default function ReceiptPage() {
               <Image
                 src="/trust-logo.png"
                 alt={t(
-                  "Shree Durgaparameshwari Sannidhana Emblem",
+                  "Shri Durgaparameshwari Sannidhana Emblem",
                   "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ ಲಾಂಛನ"
                 )}
                 fill
@@ -891,7 +891,7 @@ export default function ReceiptPage() {
 
           <p className="text-xs sm:text-sm text-[#4A2511] leading-relaxed">
             {t(
-              "Your feedback on Google Maps helps fellow devotees discover Shree Durgaparameshwari Sannidhana, Ullur and plan their visit.",
+              "Your feedback on Google Maps helps fellow devotees discover Shri Durgaparameshwari Sannidhana, Ullur and plan their visit.",
               "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯವು ಇತರ ಭಕ್ತರಿಗೆ ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ, ಉಳ್ಳೂರು ಕ್ಷೇತ್ರವನ್ನು ತಿಳಿಯಲು ಮತ್ತು ಭೇಟಿಯನ್ನು ಯೋಜಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."
             )}
           </p>

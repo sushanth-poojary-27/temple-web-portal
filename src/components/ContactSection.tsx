@@ -103,7 +103,7 @@ export default function ContactSection() {
 
               {/* Streamlined 2-Row Address & Hours (Hairline Dividers — No Heavy Nested Sub-Boxes) */}
               <div className="border-y border-[#C59B27]/35 divide-y divide-[#C59B27]/30 text-sm text-[#2B1810]">
-                {/* Row 1: Address + Plus Code */}
+                {/* Row 1: Address */}
                 <div className="py-3 flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#9A7214] shrink-0 mt-1" />
                   <div className="min-w-0 flex-1">
@@ -111,10 +111,7 @@ export default function ContactSection() {
                       {t("Temple Postal Address", "ಶ್ರೀ ಕ್ಷೇತ್ರದ ಅಂಚೆ ವಿಳಾಸ")}
                     </p>
                     <p className="text-xs sm:text-sm font-semibold text-[#2B1810] leading-relaxed break-words">
-                      {t(
-                        "Post Kemundel, Ulluru Village, Yellur, Udupi – 574 119 • Plus Code: 5Q7W+92R",
-                        "ಪೋಸ್ಟ್ ಕೆಮುಂಡೇಲ್, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಎಲ್ಲೂರು, ಉಡುಪಿ – 574 119 • ಪ್ಲಸ್ ಕೋಡ್: 5Q7W+92R"
-                      )}
+                      {t(siteData.fullAddress, siteData.fullAddressKn)}
                     </p>
                   </div>
                 </div>

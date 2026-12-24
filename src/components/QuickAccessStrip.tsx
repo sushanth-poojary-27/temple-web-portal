@@ -40,7 +40,7 @@ const QUICK_ACCESS_ITEMS: QuickAccessItem[] = [
   {
     id: "events",
     href: "/#events",
-    labelEn: "Festival & Events",
+    labelEn: "Festivals & Events",
     labelKn: "ಉತ್ಸವ ಮತ್ತು ಕಾರ್ಯಕ್ರಮ",
     Icon: CalendarDays,
   },

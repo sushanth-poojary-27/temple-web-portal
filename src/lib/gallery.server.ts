@@ -181,6 +181,25 @@ function toSubAlbumLabel(
   };
 }
 
+const FRIENDLY_PHOTO_MOTIFS: Record<string, { en: string; kn: string }> = {
+  daiva: { en: "Daiva Darshana", kn: "ದೈವ ದರ್ಶನ" },
+  devi: { en: "Devi Alankara", kn: "ದೇವಿ ಅಲಂಕಾರ" },
+  dev: { en: "Devi Alankara", kn: "ದೇವಿ ಅಲಂಕಾರ" },
+  kalashadevi: { en: "Kalasha Devi Pooja", kn: "ಕಲಶ ದೇವಿ ಪೂಜೆ" },
+  poojashotkalshadevi: { en: "Kalasha Devi Pooja", kn: "ಕಲಶ ದೇವಿ ಪೂಜೆ" },
+  annaprasada: { en: "Annaprasada Seva", kn: "ಅನ್ನಪ್ರಸಾದ ಸೇವೆ" },
+  rangoli: { en: "Temple Rangoli", kn: "ರಂಗೋಲಿ ಅಲಂಕಾರ" },
+  bhairava: { en: "Bhairava Sannidhi", kn: "ಭೈರವ ಸನ್ನಿಧಿ" },
+  crowd: { en: "Devotees Gathering", kn: "ಭಕ್ತಾದಿಗಳ ಸಮಾಗಮ" },
+  donation: { en: "Vidyanidhi & Community Seva", kn: "ವಿದ್ಯಾನಿಧಿ ಮತ್ತು ಸಮಾಜ ಸೇವೆ" },
+  "great personalities": {
+    en: "Honoured Guests & Dignitaries",
+    kn: "ಗಣ್ಯ ಅತಿಥಿಗಳು",
+  },
+  "monthly pooja": { en: "Monthly Pooja Seva", kn: "ಮಾಸಿಕ ಪೂಜಾ ಸೇವೆ" },
+  pooja: { en: "Sacred Pooja Ritual", kn: "ವಿಶೇಷ ಪೂಜಾ ವಿಧಿ" },
+};
+
 function formatReadableAlt(
   categoryTitle: string,
   categoryTitleKn: string,
@@ -196,9 +215,29 @@ function formatReadableAlt(
     };
   }
 
-  const baseName = path.parse(filename).name.replace(/[_-]+/g, " ").trim();
+  let baseName = path
+    .parse(filename)
+    .name.replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Strip duplicated album year prefix (e.g. "2026 daiva" inside album "2026")
+  if (/^\d{4}$/.test(albumLabel.title)) {
+    const yearPrefixRegex = new RegExp(`^${albumLabel.title}\\s+`, "i");
+    baseName = baseName.replace(yearPrefixRegex, "").trim();
+  }
+
+  const normalizedKey = baseName.toLowerCase().replace(/\s*\d+$/, "").trim();
+  const motif = FRIENDLY_PHOTO_MOTIFS[normalizedKey];
+  if (motif) {
+    return {
+      alt: `${categoryTitle} - ${albumLabel.title} - ${motif.en}`,
+      altKn: `${categoryTitleKn} - ${albumLabel.titleKn} - ${motif.kn}`,
+    };
+  }
+
   const isGenericName =
-    /^(img[\s-]?\d+|whatsapp image|unnamed|file[\s_]?[0-9a-f]+)/i.test(
+    /^(img[\s-]?\d+|whatsapp image|unnamed|file[\s_]?[0-9a-f]+|pjshos?t\s*\d*|pooja\s*shot\s*\d*|varshik\s*\d*)$/i.test(
       baseName
     );
 
@@ -209,9 +248,11 @@ function formatReadableAlt(
     };
   }
 
+  const cleanedLabel = baseName.replace(/([a-zA-Z])\(/g, "$1 (");
+
   return {
-    alt: `${categoryTitle} - ${albumLabel.title} - ${baseName}`,
-    altKn: `${categoryTitleKn} - ${albumLabel.titleKn} - ${baseName}`,
+    alt: `${categoryTitle} - ${albumLabel.title} - ${cleanedLabel}`,
+    altKn: `${categoryTitleKn} - ${albumLabel.titleKn} - ${cleanedLabel}`,
   };
 }
 

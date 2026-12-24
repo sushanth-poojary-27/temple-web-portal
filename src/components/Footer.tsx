@@ -27,7 +27,7 @@ const COMPACT_FOOTER_LINKS = [
   },
   {
     href: "/#events",
-    label: "Festival & Events",
+    label: "Festivals & Events",
     labelKn: "ಉತ್ಸವ ಮತ್ತು ಕಾರ್ಯಕ್ರಮ",
   },
   {
@@ -152,7 +152,7 @@ export default function Footer() {
       <SacredFooterFiligree className="pointer-events-none select-none opacity-15 absolute -left-16 -bottom-16 w-44 h-44 sm:w-52 sm:h-52" />
       <SacredFooterFiligree className="pointer-events-none select-none opacity-15 absolute -right-16 -top-16 w-44 h-44 sm:w-52 sm:h-52" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 md:pb-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
           {/* Column 1: Temple Name, Regd. Trust 2008 & Ullur Address + Google Maps Link */}
           <div className="min-w-0 space-y-3.5">

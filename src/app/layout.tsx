@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Kannada } from "next/font/google";
 import "./globals.css";
-import { siteData } from "@/data/siteData";
 import { SITE_URL, createSocialMetadata } from "@/lib/siteConfig";
 import { LanguageProvider } from "@/context/LanguageContext";
 import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
@@ -25,15 +24,16 @@ const notoSansKannada = Noto_Sans_Kannada({
   display: "swap",
 });
 
-const rootTitle = siteData.trustName;
-const rootDescription = `Official web portal of ${siteData.trustName} (${siteData.trustNameKn}), ${siteData.fullAddress}. Daily darshan timings, online Seva booking, Vidyanidhi Education Trust, annual festivals, and temple photo gallery.`;
+const rootTitle = "Shri Durgaparameshwari Sannidhana (Regd.), Ullur";
+const rootDescription =
+  "Official portal of Shri Durgaparameshwari Sannidhana (Regd.), Ullur, Udupi - 574119. Seva bookings, timings, festivals, gallery & updates.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://www.shridurgaparameshwariullur.org.in"),
   title: rootTitle,
   description: rootDescription,
   keywords: [
-    "Shree Durgaparameshwari Sannidhana",
+    "Shri Durgaparameshwari Sannidhana",
     "Ullur Temple",
     "Udupi Temple",
     "Yellur",
@@ -64,8 +64,11 @@ export const metadata: Metadata = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Shree Durgaparameshwari Sannidhana (Regd.), Ullur",
-  alternateName: "Shri Durga Parameshwari Sannidhana Ullur",
+  name: "Shri Durgaparameshwari Sannidhana (Regd.), Ullur",
+  alternateName: [
+    "Shri Durga Parameshwari Sannidhana Ullur",
+    "Shree Durgaparameshwari Sannidhana",
+  ],
   url: SITE_URL,
   contributor: {
     "@type": "Person",

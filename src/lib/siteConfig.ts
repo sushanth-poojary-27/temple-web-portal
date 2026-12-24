@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://shri-durgaparameshwari-ullur.vercel.app";
+  "https://www.shridurgaparameshwariullur.org.in";
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/assets/website-assets/first-temple-2008.png",
-  alt: "Shree Durgaparameshwari Sannidhana (Regd.), Ullur",
+  url: "/og-image.jpg",
+  width: 1024,
+  height: 1024,
+  alt: "Shri Durga Parameshwari Sannidhana, Ullur",
 };
 
 export function createSocialMetadata({
@@ -18,13 +20,13 @@ export function createSocialMetadata({
   title: string;
   description: string;
   url: string;
-  image?: { url: string; alt: string };
+  image?: { url: string; width?: number; height?: number; alt: string };
 }): Pick<Metadata, "openGraph" | "twitter"> {
   return {
     openGraph: {
       type: "website",
       url,
-      siteName: "Shree Durgaparameshwari Sannidhana (Regd.), Ullur",
+      siteName: "Shri Durgaparameshwari Sannidhana (Regd.), Ullur",
       locale: "en_IN",
       alternateLocale: ["kn_IN"],
       title,
@@ -32,7 +34,7 @@ export function createSocialMetadata({
       images: [image],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title,
       description,
       images: [image.url],

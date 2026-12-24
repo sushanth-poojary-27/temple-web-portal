@@ -28,7 +28,7 @@ export default function GallerySection({ categories }: GallerySectionProps) {
         subtitleKn={`${siteData.shortNameKn} ಕ್ಷೇತ್ರದ ವಾರ್ಷಿಕ ಪೂಜೆ, ನವರಾತ್ರಿ ಹಾಗೂ ಪವಿತ್ರ ಕ್ಷಣಗಳ ಚಿತ್ರ ಸಂಗ್ರಹ.`}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 [@media(max-height:500px)]:py-6">
         {/* Screen 1: 3 Prominent Category Cards */}
         <GalleryCategoryCards categories={categories} />
       </div>

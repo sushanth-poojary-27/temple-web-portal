@@ -128,14 +128,14 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
           <Reveal variant="card-open" delay={0}>
             <div className="temple-card overflow-hidden p-5 sm:p-8 space-y-6">
               {/* Full 4:3 Invitation Banner */}
-              <div className="group relative aspect-[4/3] w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-[#E5D3A3] bg-[#FFF6DC]">
+              <div className="group relative aspect-[4/3] w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-[#E5D3A3] bg-[#FFF6DC] [@media(max-height:500px)]:max-h-[55vh]">
                 <Image
                   src={event.image}
                   alt={t(event.title, event.titleKn)}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 672px"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 group-hover:translate-x-1"
+                  className="object-cover object-center [@media(max-height:500px)]:object-top transition-transform duration-700 ease-out group-hover:scale-105 group-hover:translate-x-1"
                 />
               </div>
 
@@ -264,7 +264,7 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href={`/donate/seva?from=${eventOrigin}`}
-                  className="flex-1 btn-temple-primary btn-gold-shimmer text-sm sm:text-base text-center leading-snug"
+                  className="flex-1 btn-temple-primary btn-gold-shimmer text-sm sm:text-base text-center leading-snug [@media(max-height:500px)]:min-h-[40px] [@media(max-height:500px)]:py-2"
                 >
                   <HeartHandshake className="w-5 h-5 shrink-0" />
                   <span>{t(event.ctaLabel, event.ctaLabelKn)}</span>
@@ -274,7 +274,7 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
                   href="https://wa.me/919820790032"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold px-5 py-3 text-sm sm:text-base shadow-sm active:scale-[0.98] transition-all text-center leading-snug"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] [@media(max-height:500px)]:min-h-[40px] [@media(max-height:500px)]:py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold px-5 py-3 text-sm sm:text-base shadow-sm active:scale-[0.98] transition-all text-center leading-snug"
                 >
                   <SocialIcon platform="whatsapp" className="w-5 h-5 shrink-0" />
                   <span>
@@ -285,7 +285,7 @@ export default function EventDetailClient({ event }: EventDetailClientProps) {
 
               <Link
                 href={galleryPhotosHref}
-                className="btn-temple-secondary w-full text-sm sm:text-base text-center leading-snug"
+                className="btn-temple-secondary w-full text-sm sm:text-base text-center leading-snug [@media(max-height:500px)]:min-h-[40px] [@media(max-height:500px)]:py-2"
               >
                 <Images className="w-4 h-4 shrink-0" />
                 <span>

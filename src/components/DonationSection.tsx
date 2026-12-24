@@ -82,10 +82,10 @@ export default function DonationSection() {
               </div>
 
               {/* Primary Turmeric-Gold Shimmer CTA */}
-              <div className="px-5 sm:px-7 pb-6 pt-2">
+              <div className="px-5 sm:px-7 pb-6 pt-2 [@media(max-height:500px)]:pb-4">
                 <Link
                   href="/donate/seva"
-                  className="group btn-temple-primary btn-gold-shimmer w-full text-sm sm:text-base"
+                  className="group btn-temple-primary btn-gold-shimmer w-full text-sm sm:text-base [@media(max-height:500px)]:min-h-[38px] [@media(max-height:500px)]:py-1.5"
                 >
                   <span>
                     {t("Book a Seva Online", "ಆನ್‌ಲೈನ್ ಮೂಲಕ ಸೇವೆ ಕಾಯ್ದಿರಿಸಿ")}
@@ -165,10 +165,10 @@ export default function DonationSection() {
               </div>
 
               {/* Primary Turmeric-Gold Shimmer CTA */}
-              <div className="px-5 sm:px-7 pb-6 pt-2">
+              <div className="px-5 sm:px-7 pb-6 pt-2 [@media(max-height:500px)]:pb-4">
                 <Link
                   href="/donate/education-trust"
-                  className="group btn-temple-primary btn-gold-shimmer w-full text-sm sm:text-base"
+                  className="group btn-temple-primary btn-gold-shimmer w-full text-sm sm:text-base [@media(max-height:500px)]:min-h-[38px] [@media(max-height:500px)]:py-1.5"
                 >
                   <span>
                     {t(

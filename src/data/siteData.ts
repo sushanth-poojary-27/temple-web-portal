@@ -113,7 +113,7 @@ export const eventsData: EventItem[] = [
     shortInviteNoteKn:
       "ಕುಟುಂಬ ಮತ್ತು ಬಂಧುಮಿತ್ರರೊಂದಿಗೆ ಉಳ್ಳೂರಿನ ವಾರ್ಷಿಕ ಪ್ರತಿಷ್ಠಾಪನಾ ಉತ್ಸವದಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಿ.",
     fullDescription:
-      "The annual Pratishthapana & Varshika Utsava of Shree Durgaparameshwari Sannidana Trust, Ullur brings devotees together in sacred devotion for morning Vedic rituals, Chandika Homa, Dharmika Sabha, community Anna Santarpana, and evening Ranga Pooja.",
+      "The annual Pratishthapana & Varshika Utsava of Shri Durgaparameshwari Sannidhana Trust, Ullur brings devotees together in sacred devotion for morning Vedic rituals, Chandika Homa, Dharmika Sabha, community Anna Santarpana, and evening Ranga Pooja.",
     fullDescriptionKn:
       "ಉಳ್ಳೂರು ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ ಟ್ರಸ್ಟ್‌ನ ವಾರ್ಷಿಕ ಪ್ರತಿಷ್ಠಾಪನಾ ಮಹೋತ್ಸವವು ಭಕ್ತಾದಿಗಳ ಸಮ್ಮುಖದಲ್ಲಿ ಬೆಳಗಿನ ವೈದಿಕ ವಿಧಿವಿಧಾನಗಳು, ಪವಿತ್ರ ಚಂಡಿಕಾ ಹೋಮ, ಧಾರ್ಮಿಕ ಸಭೆ, ಸಾರ್ವಜನಿಕ ಅನ್ನಸಂತರ್ಪಣೆ ಹಾಗೂ ಸಂಜೆಯ ರಂಗಪೂಜೆಯೊಂದಿಗೆ ವಿಜೃಂಭಣೆಯಿಂದ ನೆರವೇರಲಿದೆ.",
     schedule: [
@@ -252,9 +252,9 @@ export const eventsData: EventItem[] = [
     fullDescriptionKn:
       "ಪ್ರತಿ ತಿಂಗಳ ಶುಭ ಸಂಕ್ರಮಣ ಮತ್ತು ಹುಣ್ಣಿಮೆ ದಿನಗಳಂದು ಶ್ರೀ ಕ್ಷೇತ್ರದ ಮಾಸಿಕ ಪೂಜಾ ಪದ್ಧತಿಯಂತೆ ಅಲಂಕಾರ ಪೂಜೆ, ಹೂವಿನ ಪೂಜೆ, ತ್ರಿಮಧುರ ನೈವೇದ್ಯ, ಕುಂಕುಮಾರ್ಚನೆ, ಲಲಿತಾ ಸಹಸ್ರನಾಮಾರ್ಚನೆ ಹಾಗೂ ಸಂಜೆ ಕರ್ಪೂರ ಆರತಿ ನೆರವೇರಿಸಲಾಗುತ್ತದೆ.",
     scheduleDisclaimer:
-      "Tentative monthly timings — exact Sankranti & Hunnime dates follow the Udupi Panchanga",
+      "Indicative monthly timings — exact Sankranti & Hunnime dates follow the Udupi Panchanga; please confirm on WhatsApp before visiting.",
     scheduleDisclaimerKn:
-      "ಸಂಭಾವ್ಯ ಮಾಸಿಕ ವೇಳಾಪಟ್ಟಿ — ಸಂಕ್ರಮಣ ಮತ್ತು ಹುಣ್ಣಿಮೆಯ ನಿಖರ ದಿನಾಂಕಗಳು ಉಡುಪಿ ಪಂಚಾಂಗದ ಪ್ರಕಾರ ಇರುತ್ತವೆ",
+      "ಸೂಚಕ ಮಾಸಿಕ ಸಮಯಗಳು — ನಿಖರವಾದ ಸಂಕ್ರಮಣ ಮತ್ತು ಹುಣ್ಣಿಮೆ ದಿನಾಂಕಗಳು ಉಡುಪಿ ಪಂಚಾಂಗದ ಪ್ರಕಾರ ಇರುತ್ತವೆ; ಭೇಟಿ ನೀಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
     schedule: [
       {
         time: "07:30 AM",
@@ -331,7 +331,6 @@ export interface ContactInfo {
   region: string;
   regionKn: string;
   pincode: string;
-  plusCode: string;
   officeHours: string;
   officeHoursKn: string;
   phoneDisplay: string;
@@ -431,14 +430,14 @@ export interface SiteData {
 }
 
 export const siteData: SiteData = {
-  trustName: "Shree Durgaparameshwari Sannidhana (Regd.), Ullur",
+  trustName: "Shri Durgaparameshwari Sannidhana (Regd.), Ullur",
   trustNameKn: "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ (ರಿ.), ಉಳ್ಳೂರು",
   shortName: "Shri Durgaparameshwari Sannidhana",
   shortNameKn: "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ",
   fullAddress:
-    "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119 (Plus Code: 5Q7W+92R)",
+    "Post Kemundel, Ulluru Village, Yellur, Udupi District, Karnataka - 574119",
   fullAddressKn:
-    "ಪೋಸ್ಟ್ ಕೆಮುಂಡೇಲ್, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಎಲ್ಲೂರು, ಉಡುಪಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ - 574119 (ಪ್ಲಸ್ ಕೋಡ್: 5Q7W+92R)",
+    "ಪೋಸ್ಟ್ ಕೆಮುಂಡೇಲ್, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಎಲ್ಲೂರು, ಉಡುಪಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ - 574119",
   registrationNo: "Regd. Trust 2008",
   registrationNoKn: "ನೋಂದಾಯಿತ ಟ್ರಸ್ಟ್ 2008",
   announcementBar:
@@ -458,10 +457,10 @@ export const siteData: SiteData = {
     designationKn: "ಸಂಚಾಲಕರು",
   },
   trustProfile: {
-    legalName: "Shree Durgaparameshwari Sannidana Trust, Udupi",
+    legalName: "Shri Durgaparameshwari Sannidhana Trust, Udupi",
     legalNameKn: "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಸನ್ನಿಧಾನ ಟ್ರಸ್ಟ್, ಉಡುಪಿ",
     educationalWing:
-      "Conductors of Shree Durgaparameshwari Education Trust (Vidyanidhi)",
+      "Conductors of Shri Durgaparameshwari Education Trust (Vidyanidhi)",
     educationalWingKn:
       "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ (ವಿದ್ಯಾನಿಧಿ) ಸಂಚಾಲಕರು",
     registrationDetails:
@@ -469,9 +468,9 @@ export const siteData: SiteData = {
     registrationDetailsKn:
       "2007ರಲ್ಲಿ ಸ್ಥಾಪನೆಯಾಗಿ, 4 ನವೆಂಬರ್ 2008ರಂದು ಉಡುಪಿ ಉಪನೋಂದಣಾಧಿಕಾರಿ ಕಚೇರಿಯಲ್ಲಿ ಅಧಿಕೃತವಾಗಿ ನೋಂದಾಯಿಸಲ್ಪಟ್ಟಿದೆ (ನೋಂದಣಿ ಸಂಖ್ಯೆ: IV-85/2008-09).",
     officialAddress:
-      "Shree Devi Kripa, Ullur Village, Kemundel Post, Via Yermal, Udupi Taluk & District – 574 119, Karnataka",
+      "Shri Devi Kripa, Ullur Village, Kemundel Post, Via Yermal, Udupi Taluk & District - 574119, Karnataka",
     officialAddressKn:
-      "ಶ್ರೀ ದೇವಿ ಕೃಪಾ, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಕೆಮುಂಡೇಲ್ ಪೋಸ್ಟ್, ಯರ್ಮಾಳ್ ಮೂಲಕ, ಉಡುಪಿ ತಾಲೂಕು ಮತ್ತು ಜಿಲ್ಲೆ – 574 119, ಕರ್ನಾಟಕ",
+      "ಶ್ರೀ ದೇವಿ ಕೃಪಾ, ಉಳ್ಳೂರು ಗ್ರಾಮ, ಕೆಮುಂಡೇಲ್ ಪೋಸ್ಟ್, ಯರ್ಮಾಳ್ ಮೂಲಕ, ಉಡುಪಿ ತಾಲೂಕು ಮತ್ತು ಜಿಲ್ಲೆ - 574119, ಕರ್ನಾಟಕ",
     founderLabel: "Founder & Chief Archaka",
     founderLabelKn: "ಸಂಸ್ಥಾಪಕರು ಮತ್ತು ಪ್ರಧಾನ ಅರ್ಚಕರು",
     founderName: "Sri Dinesh Shanthi",
@@ -565,7 +564,6 @@ export const siteData: SiteData = {
     region: "Udupi District, Karnataka",
     regionKn: "ಉಡುಪಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ",
     pincode: "574119",
-    plusCode: "5Q7W+92R",
     officeHours: "Morning: 6:00 AM – 11:30 AM | Evening: 5:00 PM – 8:30 PM",
     officeHoursKn: "ಬೆಳಿಗ್ಗೆ: 6:00 – 11:30 | ಸಂಜೆ: 5:00 – ರಾತ್ರಿ 8:30",
     phoneDisplay: "+91 9820790032",
