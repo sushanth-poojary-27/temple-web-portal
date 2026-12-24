@@ -112,20 +112,8 @@ export default function Header() {
             </button>
           </nav>
 
-          {/* Mobile & Tablet Language Pill + Hamburger Button */}
-          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              aria-label={
-                language === "en" ? "Read in Kannada" : "Read in English"
-              }
-              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-full bg-[#F0AE3B] hover:bg-[#e09d28] px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#1C1C1C] border border-[#6A0D01]/30 shadow-xs active:scale-[0.98] transition duration-200 cursor-pointer leading-snug whitespace-nowrap [@media(max-height:500px)]:min-h-[34px] [@media(max-height:500px)]:py-1"
-            >
-              <Languages className="w-3.5 h-3.5 shrink-0" />
-              <span>{language === "en" ? "ಅ/A ಕನ್ನಡ" : "ಅ/A English"}</span>
-            </button>
-
+          {/* Mobile & Tablet Hamburger Button Only (language toggle lives inside opened menu) */}
+          <div className="flex lg:hidden items-center shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -146,12 +134,41 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu — clean essential links only */}
+      {/* Mobile Drawer Menu — header row with synced language toggle + close X, followed by links */}
       {mobileMenuOpen && (
         <nav
           aria-label={t("Mobile Navigation", "ಮೊಬೈಲ್ ಸಂಚಾರ ಪಟ್ಟಿ")}
-          className="lg:hidden bg-[#FFFDF8] border-t border-[#E5D3A3] px-4 pt-3 pb-5 space-y-1 shadow-lg"
+          className="lg:hidden bg-[#FFFDF8] border-t border-[#E5D3A3] px-4 pt-3 pb-5 space-y-1 shadow-lg max-h-[calc(100dvh-4.5rem)] overflow-y-auto"
         >
+          <div className="flex items-center justify-between gap-2 pb-2.5 mb-1.5 border-b border-[#E5D3A3]">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#6A0D01] truncate min-w-0">
+              {t("Menu", "ಮೆನು")}
+            </span>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                aria-label={
+                  language === "en" ? "Read in Kannada" : "Read in English"
+                }
+                className="inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-full bg-[#F0AE3B] hover:bg-[#e09d28] px-3 py-1.5 text-xs font-bold text-[#1C1C1C] border border-[#6A0D01]/30 shadow-xs active:scale-[0.98] transition duration-200 cursor-pointer leading-snug whitespace-nowrap shrink-0"
+              >
+                <Languages className="w-3.5 h-3.5 shrink-0" />
+                <span>{language === "en" ? "ಅ/A ಕನ್ನಡ" : "ಅ/A English"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label={t("Close navigation menu", "ಮೆನು ಮುಚ್ಚಿರಿ")}
+                className="inline-flex items-center justify-center min-h-[38px] min-w-[38px] p-1.5 rounded-xl border border-[#E5D3A3] bg-[#FFFDF8] text-[#6A0D01] hover:bg-[#FFF6DC] active:scale-[0.98] transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#F0AE3B] cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
           {siteData.navigation.map((item) => (
             <Link
               key={item.href}
